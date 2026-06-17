@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MINSA - Sistema Inteligente | Reportes</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ba1a1a", "surface-background": "#f8fafc", "on-primary-fixed": "#00201d", "warning-amber": "#f59e0b", "on-secondary-container": "#006f64", "outline-variant": "#bdc9c6", "on-surface-variant": "#3e4947", "on-surface": "#0b1c30", "primary-fixed-dim": "#80d5cb", "on-error-container": "#93000a", "error-rose": "#e11d48", "surface-container-low": "#eff4ff", "on-primary-container": "#a3faef", "info-sky": "#0ea5e9", "background": "#f8f9ff", "on-background": "#0b1c30", "inverse-primary": "#80d5cb", "tertiary-fixed": "#ffdbce", "inverse-on-surface": "#eaf1ff", "surface-tint": "#006a63", "secondary-container": "#6df5e1", "on-error": "#ffffff", "surface-container-high": "#dce9ff", "on-secondary-fixed": "#00201c", "on-tertiary-fixed": "#370e00", "surface-container": "#e5eeff", "secondary": "#006b5f", "surface-bright": "#f8f9ff", "secondary-fixed": "#71f8e4", "outline": "#6e7977", "on-tertiary-container": "#ffe5db", "primary-fixed": "#9cf2e8", "tertiary-container": "#9c573a", "surface": "#f8f9ff", "on-secondary-fixed-variant": "#005048", "primary-container": "#0f766e", "on-secondary": "#ffffff", "tertiary": "#7f4025", "secondary-fixed-dim": "#4fdbc8", "on-tertiary-fixed-variant": "#72361b", "surface-dim": "#cbdbf5", "surface-container-highest": "#d3e4fe", "success-emerald": "#10b981", "primary": "#005c55", "on-primary-fixed-variant": "#00504a", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "tertiary-fixed-dim": "#ffb598", "surface-card": "#ffffff", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-variant": "#d3e4fe", "inverse-surface": "#213145" }, "borderRadius": { "DEFAULT": "8px", "lg": "8px", "xl": "8px", "full": "9999px", "clinical": "8px" }, "spacing": { "stack-md": "16px", "gutter": "24px", "stack-lg": "32px", "container-max": "1440px", "stack-sm": "8px", "margin-mobile": "16px", "margin-desktop": "32px", "base": "4px" }, "fontFamily": { "body-sm": ["Hanken Grotesk"], "label-md": ["Hanken Grotesk"], "headline-lg-mobile": ["Hanken Grotesk"], "headline-sm": ["Hanken Grotesk"], "headline-md": ["Hanken Grotesk"], "headline-lg": ["Hanken Grotesk"], "label-sm": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], "display-lg": ["Hanken Grotesk"], "label-lg": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"] } } } }
+    </script>
+    <style>
+        body {
+            background-color: #f8f9ff;
+            font-family: 'Hanken Grotesk', sans-serif;
+            color: #0b1c30;
+            min-height: 100vh;
+            padding-bottom: 100px;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0 4px 20px -5px rgba(15, 118, 110, 0.08);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .toast-enter {
+            transform: translate(50%, 100px);
+            opacity: 0;
+        }
+
+        .toast-active {
+            transform: translate(50%, 0);
+            opacity: 1;
+        }
+
+        @media (min-width: 768px) {
+            .bottom-nav-container {
+                max-width: 600px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-radius: 20px 20px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-surface">
+    <div class="fixed bottom-28 right-1/2 translate-x-1/2 z-[100] bg-on-surface text-white px-6 py-4 rounded-xl shadow-xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none"
+        id="toast">
+        <span class="material-symbols-outlined text-success-emerald">check_circle</span>
+        <span class="font-label-md" id="toast-message">Reporte generado correctamente</span>
+    </div>
+    <header class="bg-white border-b border-outline-variant/30 sticky top-0 z-50">
+        <div
+            class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-sm max-w-container-max mx-auto">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-primary/10">
+                    <img alt="Clinician Profile" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBS8HeneZEeue4j4jsGHETOCYZVaEALpp6CpwLVbQTDRkglI5ipK0J9pwNvz2QARbVT4UhusfVGNa96tQJITc-KVQNerVk6mMZhYsXo95efex-VqRuD3Zbw_bKeDcHKYAnbhkRSwZ3ah-QF2QCoHzUN0IaBUlQY6QvgCoutxy1nfuyGswrFAUhdTYgHO0zmiWSyKY4EbjgezlXwW7BulF2xczGCSEO2-ulo1XDSpdgL8Vz-Mb45zD5nND8v1cr80hZiUTxjNuV4Nldj" />
+                </div>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary">MINSA - Sistema Inteligente</h1>
+            </div>
+            <div class="flex items-center gap-stack-md">
+                <button class="p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-95">
+                    <span class="material-symbols-outlined text-primary">settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+        <section class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Análisis Operativo</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Monitoreo en tiempo real de logística
+                    farmacéutica e inventario.</p>
+            </div>
+            <button
+                class="flex items-center justify-center gap-2 px-8 py-3 bg-primary text-white font-bold rounded-clinical hover:bg-primary-container active:scale-95 transition-all shadow-lg shadow-primary/20"
+                id="downloadBtn">
+                <span class="material-symbols-outlined">download</span> Descargar Reporte
+            </button>
+        </section>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <div class="lg:col-span-8 flex flex-col gap-gutter">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-stack-md">
+                    <div
+                        class="bg-surface-card rounded-clinical p-gutter clinical-shadow border border-outline-variant/30">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="p-2 bg-primary/10 text-primary rounded-lg"><i
+                                    class="ti ti-chart-arrows text-2xl"></i></span>
+                            <span class="text-success-emerald font-label-md text-label-md" id="stat-trend-1">+12% vs
+                                ayer</span>
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+                            Despachos Totales</p>
+                        <h3 class="font-display-lg text-display-lg text-on-surface" id="stat-val-1">1,482</h3>
+                    </div>
+                    <div
+                        class="bg-surface-card rounded-clinical p-gutter clinical-shadow border border-outline-variant/30">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="p-2 bg-secondary-container/20 text-secondary rounded-lg"><i
+                                    class="ti ti-package text-2xl"></i></span>
+                            <span class="text-warning-amber font-label-md text-label-md">Excelente</span>
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+                            Precisión Stock</p>
+                        <h3 class="font-display-lg text-display-lg text-on-surface" id="stat-val-2">99.8%</h3>
+                    </div>
+                    <div
+                        class="bg-surface-card rounded-clinical p-gutter clinical-shadow border border-outline-variant/30">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="p-2 bg-error-container/20 text-error rounded-lg"><i
+                                    class="ti ti-clock text-2xl"></i></span>
+                            <span class="text-on-surface-variant font-label-md text-label-md">-5m prom.</span>
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Tiempo
+                            Entrega</p>
+                        <h3 class="font-display-lg text-display-lg text-on-surface" id="stat-val-3">3.2 hrs</h3>
+                    </div>
+                </div>
+                <div class="bg-surface-card rounded-clinical p-gutter clinical-shadow border border-outline-variant/30">
+                    <div
+                        class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-stack-lg">
+                        <div>
+                            <h3 class="font-headline-sm text-headline-sm text-on-surface">Niveles de Stock Medicamentos
+                            </h3>
+                            <p class="font-label-md text-label-md text-on-surface-variant">Unidades disponibles en red
+                                nacional</p>
+                        </div>
+                        <button
+                            class="flex items-center gap-2 px-4 py-2 bg-surface-container-low text-primary font-bold rounded-lg hover:bg-surface-container transition-all active:scale-95"
+                            id="refreshChart">
+                            <span class="material-symbols-outlined text-[18px]" id="refresh-icon">refresh</span>
+                            <span id="refresh-text">Actualizar</span>
+                        </button>
+                    </div>
+                    <div class="relative h-80 w-full"><canvas id="stockChart"></canvas></div>
+                </div>
+            </div>
+            <div class="lg:col-span-4">
+                <div
+                    class="bg-surface-card rounded-clinical p-gutter clinical-shadow border border-outline-variant/30 h-full flex flex-col">
+                    <div class="flex justify-between items-center mb-gutter">
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface">Historial Reciente</h3>
+                        <i class="ti ti-history text-2xl text-primary/40"></i>
+                    </div>
+                    <div class="space-y-3 flex-1 overflow-y-auto no-scrollbar" id="movementList"></div>
+                    <button
+                        class="w-full mt-gutter py-3 rounded-clinical border border-primary/20 text-primary font-bold hover:bg-primary/5 active:bg-primary/10 transition-all text-sm"
+                        id="viewLogBtn">Ver Log Detallado</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <nav class="fixed bottom-0 left-0 right-0 w-full z-[100] pb-4 px-4 pointer-events-none">
+        <div
+            class="bottom-nav-container mx-auto w-full pointer-events-auto backdrop-blur-xl bg-white/80 border border-outline-variant/20 px-4 py-3 flex justify-between items-center shadow-2xl">
+            <a class="flex flex-col items-center gap-1 group transition-all active:scale-90 flex-1" href="index.html">
+                <i class="ti ti-layout-grid text-[22px] text-on-surface-variant group-hover:text-primary"></i>
+                <span class="font-label-sm text-[10px] text-on-surface-variant">Dashboard</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 group transition-all active:scale-90 flex-1" href="citasA.html">
+                <i class="ti ti-calendar text-[22px] text-on-surface-variant group-hover:text-primary"></i>
+                <span class="font-label-sm text-[10px] text-on-surface-variant">Citas</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 group transition-all active:scale-90 flex-1"
+                href="inventarioA.html">
+                <i class="ti ti-package text-[22px] text-on-surface-variant group-hover:text-primary"></i>
+                <span class="font-label-sm text-[10px] text-on-surface-variant">Inventario</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 group transition-all active:scale-90 flex-1"
+                href="alertasA.html">
+                <i class="ti ti-bell text-[22px] text-on-surface-variant group-hover:text-primary"></i>
+                <span class="font-label-sm text-[10px] text-on-surface-variant">Alertas</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 bg-primary text-white px-4 py-2 rounded-xl shadow-lg shadow-primary/30 scale-110 transition-all flex-1"
+                href="reportesA.html">
+                <i class="ti ti-chart-bar text-[22px]"></i>
+                <span class="font-label-sm text-[10px] font-bold">Reportes</span>
+            </a>
+            <a class="flex flex-col items-center gap-1 group transition-all active:scale-90 flex-1" href="perfilA.html">
+                <i class="ti ti-user text-[22px] text-on-surface-variant group-hover:text-primary"></i>
+                <span class="font-label-sm text-[10px] text-on-surface-variant">Perfil</span>
+            </a>
+        </div>
+    </nav>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let stockChartInstance = null;
+            let isLogExpanded = false;
+
+            const pharmaData = {
+                medicines: ['Paracetamol', 'Amoxicilina', 'Ibuprofeno', 'Insulina', 'Metformina', 'Omeprazol'],
+                stock: [1240, 850, 2100, 320, 1450, 980],
+                movements: [
+                    { medicine: 'Paracetamol 500mg', detail: 'Entrada: 500 uds - Lote A22', time: '10:24 AM', type: 'IN', area: 'ALMACÉN A' },
+                    { medicine: 'Amoxicilina Jarabe', detail: 'Despacho: 120 uds a Hosp.', time: '09:15 AM', type: 'OUT', area: 'DIST.' },
+                    { medicine: 'Insulina Lantus', detail: 'Transf: Almacén a Frío B', time: '08:45 AM', type: 'TRANS', area: 'INTERNO' },
+                    { medicine: 'Ibuprofeno 400mg', detail: 'Ajuste inventario', time: '07:30 AM', type: 'IN', area: 'FARMACIA' }
+                ]
+            };
+
+            function initChart() {
+                const ctx = document.getElementById('stockChart').getContext('2d');
+                stockChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: { labels: pharmaData.medicines, datasets: [{ label: 'Stock', data: pharmaData.stock, backgroundColor: '#0f766e', borderRadius: 6, barThickness: 32 }] },
+                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } } } }
+                });
+            }
+
+            function renderMovements() {
+                const container = document.getElementById('movementList');
+                const listToRender = isLogExpanded ? pharmaData.movements : pharmaData.movements.slice(0, 4);
+                container.innerHTML = listToRender.map(m => {
+                    let icon = 'add_circle', color = 'text-success-emerald', bg = 'bg-success-emerald/10';
+                    if (m.type === 'OUT') { icon = 'remove_circle'; color = 'text-error-rose'; bg = 'bg-error-rose/10'; }
+                    if (m.type === 'TRANS') { icon = 'swap_horiz'; color = 'text-warning-amber'; bg = 'bg-warning-amber/10'; }
+                    return `
+                    <div class="flex gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-all cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg ${bg} ${color} flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-[20px]">${icon}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-label-lg text-on-surface font-bold">${m.medicine}</h4>
+                                <span class="text-[10px] font-bold text-on-surface-variant uppercase">${m.time}</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant line-clamp-1 mb-1">${m.detail}</p>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+            }
+
+            document.getElementById('refreshChart').addEventListener('click', function () {
+                const btn = this, icon = document.getElementById('refresh-icon'), text = document.getElementById('refresh-text');
+                btn.disabled = true; icon.classList.add('animate-spin'); text.textContent = 'Actualizando...';
+                setTimeout(() => {
+                    pharmaData.stock = pharmaData.stock.map(s => s + Math.floor(Math.random() * 200 - 100));
+                    stockChartInstance.update();
+                    btn.disabled = false; icon.classList.remove('animate-spin'); text.textContent = 'Actualizar';
+                    showToast('Datos actualizados');
+                }, 1200);
+            });
+
+            document.getElementById('downloadBtn').addEventListener('click', function () {
+                const btn = this, originalContent = btn.innerHTML;
+                btn.disabled = true; btn.classList.add('opacity-80'); btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Generando...`;
+                setTimeout(() => { showToast('Reporte Descargado'); btn.disabled = false; btn.classList.remove('opacity-80'); btn.innerHTML = originalContent; }, 2000);
+            });
+
+            document.getElementById('viewLogBtn').addEventListener('click', function () {
+                isLogExpanded = !isLogExpanded; this.textContent = isLogExpanded ? 'Ver menos' : 'Ver Log Detallado'; renderMovements();
+            });
+
+            function showToast(message) {
+                const toast = document.getElementById('toast'); document.getElementById('toast-message').textContent = message;
+                toast.classList.add('opacity-100'); toast.classList.remove('translate-y-10');
+                setTimeout(() => { toast.classList.remove('opacity-100'); toast.classList.add('translate-y-10'); }, 3000);
+            }
+
+            initChart(); renderMovements();
+        });
+    </script>
+</body>
+
+</html>

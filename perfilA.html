@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MINSA - Perfil de Usuario</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            min-height: max(884px, 100dvh);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0 20px 40px -10px rgba(15, 118, 110, 0.06);
+        }
+
+        .glass-card {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .modal-overlay {
+            backdrop-filter: blur(4px);
+            transition: opacity 0.3s ease-out;
+        }
+
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-hidden .modal-content {
+            transform: scale(0.95) translateY(10px);
+        }
+
+        .toast-enter {
+            transform: translateY(100px);
+            opacity: 0;
+        }
+
+        .toast-show {
+            transform: translateY(0);
+            opacity: 1;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#00201c", "primary": "#005c55", "on-primary-fixed": "#00201d", "on-primary-fixed-variant": "#00504a",
+                        "error": "#ba1a1a", "surface-tint": "#006a63", "error-container": "#ffdad6", "surface-background": "#f8fafc",
+                        "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#80d5cb", "surface-variant": "#d3e4fe",
+                        "info-sky": "#0ea5e9", "error-rose": "#e11d48", "on-surface": "#0b1c30", "surface-container": "#e5eeff",
+                        "secondary-container": "#6df5e1", "warning-amber": "#f59e0b", "secondary-fixed-dim": "#4fdbc8", "primary-container": "#0f766e",
+                        "on-secondary-fixed-variant": "#005048", "success-emerald": "#10b981", "surface-dim": "#cbdbf5", "on-primary-container": "#a3faef",
+                        "on-tertiary-fixed-variant": "#72361b", "on-secondary": "#ffffff", "surface-bright": "#f8f9ff", "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-container": "#006f64", "inverse-primary": "#80d5cb", "surface-container-highest": "#d3e4fe", "on-error": "#ffffff",
+                        "tertiary": "#7f4025", "on-tertiary-fixed": "#370e00", "on-surface-variant": "#3e4947", "on-background": "#0b1c30",
+                        "surface": "#f8f9ff", "inverse-surface": "#213145", "on-error-container": "#93000a", "secondary-fixed": "#71f8e4",
+                        "primary-fixed": "#9cf2e8", "secondary": "#006b5f", "surface-card": "#ffffff", "surface-container-high": "#dce9ff",
+                        "surface-container-low": "#eff4ff", "outline-variant": "#bdc9c6", "background": "#f8f9ff", "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdbce", "tertiary-container": "#9c573a", "on-tertiary-container": "#ffe5db", "outline": "#6e7977",
+                        "tertiary-fixed-dim": "#ffb598"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": { "margin-desktop": "32px", "stack-lg": "32px", "gutter": "24px", "stack-sm": "8px", "margin-mobile": "16px", "stack-md": "16px", "container-max": "1440px", "base": "4px" },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"], "label-md": ["Hanken Grotesk"], "body-sm": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"], "headline-md": ["Hanken Grotesk"], "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"], "label-sm": ["Hanken Grotesk"], "label-lg": ["Hanken Grotesk"], "headline-sm": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-32" style="padding-bottom: 100px;">
+    <div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[150] bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full flex items-center gap-3 shadow-lg pointer-events-none toast-enter"
+        id="toast">
+        <span class="material-symbols-outlined text-success-emerald" id="toast-icon">check_circle</span>
+        <span class="font-label-lg" id="toast-message">Perfil actualizado</span>
+    </div>
+
+    <div class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/40 modal-overlay modal-hidden"
+        id="modal-container" onclick="closeAllModals(event)">
+
+        <div class="bg-surface-card w-full max-w-md rounded-[28px] p-8 clinical-shadow border border-outline-variant/30 modal-content hidden"
+            id="modal-password" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3 mb-6 text-primary">
+                <span class="material-symbols-outlined text-2xl">lock</span>
+                <h3 class="font-headline-sm">Cambiar Contraseña</h3>
+            </div>
+            <div class="space-y-4">
+                <div class="space-y-2">
+                    <label class="font-label-md text-on-surface-variant px-1">Contraseña Actual</label>
+                    <input
+                        class="w-full bg-surface-container-low border border-outline-variant/50 rounded-2xl py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent font-body-md"
+                        placeholder="••••••••" type="password" />
+                </div>
+                <div class="space-y-2">
+                    <label class="font-label-md text-on-surface-variant px-1">Nueva Contraseña</label>
+                    <input
+                        class="w-full bg-surface-container-low border border-outline-variant/50 rounded-2xl py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent font-body-md"
+                        placeholder="••••••••" type="password" />
+                </div>
+                <div class="space-y-2">
+                    <label class="font-label-md text-on-surface-variant px-1">Confirmar Nueva Contraseña</label>
+                    <input
+                        class="w-full bg-surface-container-low border border-outline-variant/50 rounded-2xl py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent font-body-md"
+                        placeholder="••••••••" type="password" />
+                </div>
+            </div>
+            <div class="flex gap-3 mt-8">
+                <button
+                    class="flex-1 px-6 py-3 rounded-2xl font-label-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                    onclick="closeAllModals()">Cancelar</button>
+                <button
+                    class="flex-1 px-6 py-3 rounded-2xl font-label-lg bg-primary text-on-primary hover:shadow-lg transition-all active:scale-95"
+                    onclick="submitPasswordChange()">Actualizar</button>
+            </div>
+        </div>
+
+        <div class="bg-surface-card w-full max-w-md rounded-[28px] p-8 clinical-shadow border border-outline-variant/30 modal-content hidden"
+            id="modal-security" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3 mb-6 text-primary">
+                <span class="material-symbols-outlined text-2xl">security</span>
+                <h3 class="font-headline-sm">Seguridad de la Cuenta</h3>
+            </div>
+            <div
+                class="p-6 rounded-3xl bg-secondary-container/10 border border-secondary-container/30 flex items-center justify-between">
+                <div class="flex-1">
+                    <h4 class="font-label-lg text-on-surface">Autenticación de Dos Factores</h4>
+                    <p class="text-body-sm text-on-surface-variant mt-1">Protege tu acceso institucional con un código
+                        adicional.</p>
+                </div>
+                <button aria-checked="true"
+                    class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-primary"
+                    id="2fa-toggle" onclick="toggle2FA()" role="switch">
+                    <span
+                        class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
+                        id="2fa-handle"></span>
+                </button>
+            </div>
+            <div class="mt-6">
+                <button
+                    class="w-full px-6 py-3 rounded-2xl font-label-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors"
+                    onclick="closeAllModals()">Cerrar</button>
+            </div>
+        </div>
+
+        <div class="bg-surface-card w-full max-w-sm rounded-[28px] p-8 clinical-shadow border border-outline-variant/30 modal-content hidden"
+            id="modal-logout" onclick="event.stopPropagation()">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-error/10 text-error flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-3xl">logout</span>
+                </div>
+                <h3 class="font-headline-sm text-on-surface mb-2">¿Cerrar Sesión?</h3>
+                <p class="text-body-md text-on-surface-variant">¿Estás seguro que deseas finalizar tu sesión actual en
+                    el sistema MINSA?</p>
+            </div>
+            <div class="flex flex-col gap-3 mt-8">
+                <button
+                    class="w-full px-6 py-3 rounded-2xl font-label-lg bg-error text-on-error hover:shadow-lg transition-all active:scale-95"
+                    onclick="processLogout()">Sí, cerrar sesión</button>
+                <button
+                    class="w-full px-6 py-3 rounded-2xl font-label-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                    onclick="closeAllModals()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <header
+        class="bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline shadow-sm docked full-width top-0 sticky z-50">
+        <div
+            class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-sm max-w-container-max mx-auto">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+                    <img alt="Clínico" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPCTL6i7u-o2A0VzhAFRSHhkzI7h9MG3BRSQtLU2gqXaZTuEN18J_fbXjJ5ONlYRHfQrWPDMlJKwTqxpcIbC1t91AV5h-7b9nq_T2epLOYMvKe48N5ma8z42rJjxZhuF5Qre-pudxQiFO5mEqL_zD_guauxKj0LmtD_BuOzuRN6_wC9PCADeNsl4IYMbStH2gSmlyMIwrbVvTz8CWGMbS2PwQv9e-4Pj1m6y93TI45xIEJpTDhzshU0zii0t1T0mKAnbMl97eWzYbO" />
+                </div>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">MINSA -
+                    Sistema Inteligente</h1>
+            </div>
+            <div class="flex items-center gap-stack-md">
+                <button
+                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors text-on-surface-variant dark:text-surface-variant"
+                    onclick="toggleDarkMode()">
+                    <span class="material-symbols-outlined" id="dark-mode-icon">dark_mode</span>
+                </button>
+                <button
+                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors text-on-surface-variant dark:text-surface-variant">
+                    <span class="material-symbols-outlined">settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+        <div
+            class="relative mb-stack-lg rounded-[28px] overflow-hidden bg-primary-container h-56 md:h-72 clinical-shadow">
+            <div class="absolute inset-0 opacity-10"
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBVwn_B3IQUYI37T8hyvKfannJggzFPRnXbwbhw2DHO2fioR4EtDcDU18hlXJGSKRE_jAEGn90oWOEqlXptGWXMdd-okWYwZdq3YRudx0FxwFwaIbKmEUZ-qdooWMmzR6Rk2aEemiJV0K9hDTZNN-1borm4iQHUypjctqSDh_pumLmc0NMPqccb1C_la9aoyCnEQLYcWK6b38VW8359WOdM465f5EpoLZ5EypXP6ew-Py6yNKcY7r84ywrVeI-iEeJ9DtY8GswEYl69');">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div
+                class="absolute bottom-0 left-0 w-full p-margin-mobile md:p-margin-desktop flex flex-col md:flex-row items-end md:items-center gap-stack-md">
+                <div class="relative group">
+                    <div
+                        class="w-32 h-32 md:w-44 md:h-44 rounded-3xl border-4 border-surface bg-surface overflow-hidden shadow-2xl transition-transform duration-300 group-hover:scale-[1.02]">
+                        <img alt="Carlos Mendoza" class="w-full h-full object-cover" id="profile-img"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_2K2v13jDFOkEK3xpzI4iSzvDtWLsTAB8h_ej53A2h-vjCIwpL_7PnSrAXCvCDJ5b1rvzuslflGCe8udlxo7rGJXVynIhImXXBDqPui3x1hhNqXAdOWfrhlJ_mTjx54Of9c4pdeEIjw3dQqmg1paG3nJQvOMeVPpszga_96SMZHflMAq_plwRf_MpfaBJT6yOSjawsF8FhfgRIngKmy7wRyHzIePOAyxF4xoAB3tqE924jiFOBv3D_R-2KKtrYknJrVTiJfnvGEE0" />
+                    </div>
+                    <label
+                        class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer rounded-3xl"
+                        for="upload-photo">
+                        <span class="material-symbols-outlined text-white text-3xl font-light">edit_square</span>
+                        <input accept="image/*" class="hidden" id="upload-photo" type="file" />
+                    </label>
+                </div>
+                <div class="flex-1 text-white pb-2">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span
+                            class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter">Verificado</span>
+                    </div>
+                    <h2 class="font-headline-lg text-3xl md:text-4xl font-bold">Carlos Mendoza</h2>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 opacity-90">
+                        <div class="flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-base">medical_services</span>
+                            <span class="font-body-md text-sm md:text-base"> Médico Especialista Senior</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-base">location_on</span>
+                            <span class="font-body-md text-sm md:text-base">Hospital Loayza</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pt-8">
+            <div class="md:col-span-8 space-y-gutter">
+                <div class="bg-surface-card rounded-[28px] p-8 clinical-shadow border border-outline-variant/30">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+                        <div>
+                            <h3 class="font-headline-sm text-primary flex items-center gap-3">
+                                <span class="material-symbols-outlined text-2xl">person</span>
+                                Información Personal
+                            </h3>
+                            <p class="text-body-sm text-on-surface-variant mt-1">Actualiza tus datos de contacto y
+                                detalles profesionales</p>
+                        </div>
+                        <button
+                            class="w-full sm:w-auto bg-primary text-on-primary px-8 py-3 rounded-2xl font-label-lg hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2"
+                            onclick="showUpdateToast('Perfil actualizado con éxito')">
+                            <span class="material-symbols-outlined text-lg">save</span> Guardar Cambios
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-6">
+                        <div class="space-y-2">
+                            <label class="font-label-md text-on-surface-variant px-1 flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">badge</span> Nombre Completo</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-2xl py-3.5 px-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body-md text-on-surface"
+                                type="text" value="Carlos Mendoza" />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-md text-on-surface-variant px-1 flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">alternate_email</span> Correo
+                                Institucional</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-2xl py-3.5 px-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body-md text-on-surface"
+                                type="email" value="carlos@minsa.gob.pe" />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-md text-on-surface-variant px-1 flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">work</span> Cargo / Posición</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-2xl py-3.5 px-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body-md text-on-surface appearance-none">
+                                    <option selected=""> Médico Especialista</option>
+                                    <option> Director de Logística</option>
+                                    <option> Administrador de Inventario</option>
+                                    <option> Jefe de Guardia</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-md text-on-surface-variant px-1 flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">apartment</span> Ubicación
+                                Hospitalaria</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-2xl py-3.5 px-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all font-body-md text-on-surface"
+                                type="text" value="Hospital Nacional Arzobispo Loayza" />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-md text-on-surface-variant px-1 flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">schedule</span> Turno Asignado</label>
+                            <div class="flex gap-3" id="shift-selector">
+                                <button
+                                    class="flex-1 bg-secondary-container text-on-secondary-container rounded-2xl py-3 font-label-md transition-all ring-1 ring-secondary-container/50"
+                                    onclick="selectShift(this)"> Mañana</button>
+                                <button
+                                    class="flex-1 bg-surface-container-lowest text-on-surface-variant rounded-2xl py-3 font-label-md border border-outline-variant transition-all hover:bg-surface-container-low"
+                                    onclick="selectShift(this)"> Tarde</button>
+                                <button
+                                    class="flex-1 bg-surface-container-lowest text-on-surface-variant rounded-2xl py-3 font-label-md border border-outline-variant transition-all hover:bg-surface-container-low"
+                                    onclick="selectShift(this)"> Noche</button>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-md text-on-surface-variant px-1 flex items-center gap-1"><span
+                                    class="material-symbols-outlined text-sm">admin_panel_settings</span> Nivel de
+                                Acceso</label>
+                            <div
+                                class="flex items-center gap-3 bg-info-sky/5 text-info-sky rounded-2xl py-3.5 px-4 border border-info-sky/20">
+                                <span class="material-symbols-outlined text-2xl">verified_user</span>
+                                <div>
+                                    <span class="font-label-lg uppercase tracking-wider block leading-none"> NIVEL
+                                        4</span>
+                                    <span class="text-[10px] uppercase font-bold opacity-70"> Administrador del
+                                        Sistema</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-card rounded-[28px] p-8 clinical-shadow border border-outline-variant/30">
+                    <h3 class="font-headline-sm text-primary flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-2xl">settings_accessibility</span> Centro de
+                        Acciones
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <button
+                            class="flex items-center gap-3 p-4 rounded-2xl bg-surface-container-low hover:bg-primary/5 transition-colors border border-outline-variant/30 text-left group"
+                            onclick="openModal('password')">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined">key</span>
+                            </div>
+                            <div>
+                                <span class="font-label-lg block text-on-surface"> Cambiar Contraseña</span>
+                                <span class="text-[10px] text-on-surface-variant"> Última vez: hace 30 días</span>
+                            </div>
+                        </button>
+                        <button
+                            class="flex items-center gap-3 p-4 rounded-2xl bg-surface-container-low hover:bg-primary/5 transition-colors border border-outline-variant/30 text-left group"
+                            onclick="openModal('security')">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:text-white transition-colors">
+                                <span class="material-symbols-outlined">security</span>
+                            </div>
+                            <div>
+                                <span class="font-label-lg block text-on-surface"> Seguridad</span>
+                                <span class="text-[10px] text-on-surface-variant"> Doble factor activo</span>
+                            </div>
+                        </button>
+                        <button
+                            class="flex items-center gap-3 p-4 rounded-2xl bg-surface-container-low hover:bg-error/5 transition-colors border border-outline-variant/30 text-left group"
+                            onclick="openModal('logout')">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm group-hover:bg-error group-hover:text-white transition-colors text-error">
+                                <span class="material-symbols-outlined">logout</span>
+                            </div>
+                            <div>
+                                <span class="font-label-lg block text-error"> Cerrar Sesión</span>
+                                <span class="text-[10px] text-on-surface-variant"> Finalizar actividad actual</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-gutter">
+                <div class="bg-surface-card rounded-[28px] p-6 clinical-shadow border border-outline-variant/30">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-label-lg text-primary uppercase tracking-widest"> Actividad Reciente</h4>
+                        <button class="text-primary hover:underline text-[10px] font-bold"> Ver todo</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="relative flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-success-emerald/10 text-success-emerald flex items-center justify-center z-10">
+                                    <span class="material-symbols-outlined text-sm">check</span>
+                                </div>
+                                <div class="w-0.5 flex-1 bg-outline-variant/30 my-1"></div>
+                            </div>
+                            <div class="pb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-label-md text-on-surface"> Inventario Actualizado</span>
+                                    <span
+                                        class="text-[8px] px-1.5 py-0.5 bg-surface-container rounded-full text-on-surface-variant">HACE
+                                        2H</span>
+                                </div>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5 leading-tight"> Registro de 500
+                                    unidades de Paracetamol en Almacén Central.</p>
+                            </div>
+                        </div>
+                        <div class="relative flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-warning-amber/10 text-warning-amber flex items-center justify-center z-10">
+                                    <span class="material-symbols-outlined text-sm">warning</span>
+                                </div>
+                                <div class="w-0.5 flex-1 bg-outline-variant/30 my-1"></div>
+                            </div>
+                            <div class="pb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-label-md text-on-surface"> Alerta de Stock Crítico</span>
+                                    <span
+                                        class="text-[8px] px-1.5 py-0.5 bg-surface-container rounded-full text-on-surface-variant">HACE
+                                        5H</span>
+                                </div>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5 leading-tight"> Solicitud de
+                                    reabastecimiento generada para Farmacia B.</p>
+                            </div>
+                        </div>
+                        <div class="relative flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-info-sky/10 text-info-sky flex items-center justify-center z-10">
+                                    <span class="material-symbols-outlined text-sm">login</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-label-md text-on-surface"> Inicio de Sesión</span>
+                                    <span
+                                        class="text-[8px] px-1.5 py-0.5 bg-surface-container rounded-full text-on-surface-variant">AYER</span>
+                                </div>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5 leading-tight"> Acceso detectado
+                                    desde IP 192.168.1.45 en Lima.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-gradient-to-br from-primary to-primary-container rounded-[28px] p-6 text-white clinical-shadow">
+                    <span class="material-symbols-outlined text-3xl mb-4">support_agent</span>
+                    <h5 class="font-headline-sm mb-1"> ¿Necesitas ayuda?</h5>
+                    <p class="text-body-sm opacity-90 mb-6"> Contacta al soporte técnico de MINSA para resolver dudas
+                        con tu cuenta.</p>
+                    <button
+                        class="w-full bg-white/20 backdrop-blur-md py-2.5 rounded-xl font-label-lg hover:bg-white/30 transition-colors">Contactar
+                        Soporte</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-screen-xl z-[100] px-4 pb-4">
+        <div
+            class="flex justify-around items-center h-20 px-4 rounded-[32px] bg-white/80 backdrop-blur-xl border border-white/40 shadow-2xl">
+            <a class="flex flex-col items-center justify-center w-full text-on-surface-variant transition-all hover:text-primary active:scale-90 group"
+                href="index.html">
+                <span class="material-symbols-outlined text-2xl">grid_view</span>
+                <span class="text-[10px] font-bold mt-1 uppercase tracking-tighter opacity-70"> Dashboard</span>
+            </a>
+            <a class="flex flex-col items-center justify-center w-full text-on-surface-variant transition-all hover:text-primary active:scale-90 group"
+                href="citasA.html">
+                <span class="material-symbols-outlined text-2xl">calendar_today</span>
+                <span class="text-[10px] font-bold mt-1 uppercase tracking-tighter opacity-70"> Citas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center w-full text-on-surface-variant transition-all hover:text-primary active:scale-90 group"
+                href="inventarioA.html">
+                <span class="material-symbols-outlined text-2xl">inventory_2</span>
+                <span class="text-[10px] font-bold mt-1 uppercase tracking-tighter opacity-70"> Inventario</span>
+            </a>
+            <a class="flex flex-col items-center justify-center w-full text-on-surface-variant transition-all hover:text-primary active:scale-90 group"
+                href="alertasA.html">
+                <span class="material-symbols-outlined text-2xl">notifications_active</span>
+                <span class="text-[10px] font-bold mt-1 uppercase tracking-tighter opacity-70"> Alertas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center w-full text-on-surface-variant transition-all hover:text-primary active:scale-90 group"
+                href="reportesA.html">
+                <span class="material-symbols-outlined text-2xl">bar_chart</span>
+                <span class="text-[10px] font-bold mt-1 uppercase tracking-tighter opacity-70"> Reportes</span>
+            </a>
+            <a class="flex flex-col items-center justify-center w-full text-primary active:scale-90"
+                href="perfilA.html">
+                <div class="relative flex flex-col items-center">
+                    <div class="absolute -inset-2 bg-primary/10 rounded-2xl blur-sm -z-10"></div>
+                    <span class="material-symbols-outlined text-2xl">account_circle</span>
+                    <span class="text-[10px] font-bold mt-1 uppercase tracking-tighter"> Perfil</span>
+                    <div class="w-1 h-1 bg-primary rounded-full mt-0.5"></div>
+                </div>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('dark-mode-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.textContent = 'dark_mode';
+            } else {
+                html.classList.add('dark');
+                icon.textContent = 'light_mode';
+            }
+        }
+
+        function showUpdateToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+
+            if (type === 'success') {
+                toastIcon.textContent = 'check_circle';
+                toastIcon.className = 'material-symbols-outlined text-success-emerald';
+            } else {
+                toastIcon.textContent = 'error';
+                toastIcon.className = 'material-symbols-outlined text-error';
+            }
+
+            toast.classList.remove('toast-enter');
+            toast.classList.add('toast-show');
+
+            setTimeout(() => {
+                toast.classList.remove('toast-show');
+                toast.classList.add('toast-enter');
+            }, 3000);
+        }
+
+        function selectShift(button) {
+            const selector = document.getElementById('shift-selector');
+            const buttons = selector.querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                btn.className = 'flex-1 bg-surface-container-lowest text-on-surface-variant rounded-2xl py-3 font-label-md border border-outline-variant transition-all hover:bg-surface-container-low';
+            });
+
+            button.className = 'flex-1 bg-secondary-container text-on-secondary-container rounded-2xl py-3 font-label-md transition-all ring-1 ring-secondary-container/50';
+        }
+
+        function openModal(modalId) {
+            const container = document.getElementById('modal-container');
+            const modals = container.querySelectorAll('.modal-content');
+
+            modals.forEach(m => m.classList.add('hidden'));
+
+            const targetModal = document.getElementById(`modal-${modalId}`);
+            if (targetModal) {
+                targetModal.classList.remove('hidden');
+                container.classList.remove('modal-hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeAllModals() {
+            const container = document.getElementById('modal-container');
+            container.classList.add('modal-hidden');
+            document.body.style.overflow = '';
+        }
+
+        function submitPasswordChange() {
+            closeAllModals();
+            showUpdateToast('Contraseña actualizada correctamente');
+        }
+
+        let is2FAEnabled = true;
+        function toggle2FA() {
+            const button = document.getElementById('2fa-toggle');
+            const handle = document.getElementById('2fa-handle');
+
+            is2FAEnabled = !is2FAEnabled;
+
+            if (is2FAEnabled) {
+                button.classList.add('bg-primary');
+                button.classList.remove('bg-outline-variant');
+                handle.classList.add('translate-x-5');
+                handle.classList.remove('translate-x-0');
+                showUpdateToast('2FA activado');
+            } else {
+                button.classList.remove('bg-primary');
+                button.classList.add('bg-outline-variant');
+                handle.classList.remove('translate-x-5');
+                handle.classList.add('translate-x-0');
+                showUpdateToast('2FA desactivado', 'warning');
+            }
+        }
+
+        function processLogout() {
+            // 1. Cierra todos los modales abiertos
+            closeAllModals();
+
+            // 2. Muestra el toast confirmando el inicio del cierre
+            showUpdateToast('Cerrando sesión de forma segura...', 'success');
+
+            // 3. Crea un overlay para el efecto visual de cierre
+            const logoutOverlay = document.createElement('div');
+            logoutOverlay.className = 'fixed inset-0 z-[200] bg-background transition-opacity duration-700 ease-in-out opacity-0 flex items-center justify-center';
+            logoutOverlay.innerHTML = `
+                <div class="flex flex-col items-center gap-4 text-primary transition-all duration-500 transform scale-95 opacity-0" id="logout-animation">
+                    <span class="material-symbols-outlined text-5xl animate-spin">sync</span>
+                    <span class="font-headline-sm font-bold tracking-wide">Desconectando...</span>
+                </div>
+            `;
+            document.body.appendChild(logoutOverlay);
+
+            // 4. Dispara las animaciones CSS
+            setTimeout(() => {
+                logoutOverlay.classList.replace('opacity-0', 'opacity-100');
+
+                const animationContent = document.getElementById('logout-animation');
+                animationContent.classList.replace('opacity-0', 'opacity-100');
+                animationContent.classList.replace('scale-95', 'scale-100');
+            }, 150);
+
+            // 5. Redirige a index.html después de que termine la animación
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // Image upload preview micro-interaction
+        document.getElementById('upload-photo').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('profile-img').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Hover scale interaction for cards
+        const cards = document.querySelectorAll('.clinical-shadow');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                if (!card.classList.contains('modal-content')) {
+                    card.style.transform = 'translateY(-2px)';
+                    card.style.transition = 'transform 0.3s ease-out';
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                if (!card.classList.contains('modal-content')) {
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

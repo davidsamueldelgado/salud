@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>MINSA - Sistema Inteligente</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#0b1c30",
+            "surface-container-highest": "#d3e4fe",
+            "on-background": "#0b1c30",
+            "warning-amber": "#f59e0b",
+            "on-tertiary": "#ffffff",
+            "info-sky": "#0ea5e9",
+            "on-secondary-container": "#006f64",
+            "surface-card": "#ffffff",
+            "secondary-container": "#6df5e1",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "background": "#f8f9ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#00201d",
+            "surface-container": "#e5eeff",
+            "inverse-primary": "#80d5cb",
+            "surface-variant": "#d3e4fe",
+            "secondary-fixed-dim": "#4fdbc8",
+            "surface-background": "#f8fafc",
+            "surface-dim": "#cbdbf5",
+            "tertiary-fixed": "#ffdbce",
+            "surface-bright": "#f8f9ff",
+            "surface-tint": "#006a63",
+            "primary-fixed": "#9cf2e8",
+            "outline-variant": "#bdc9c6",
+            "tertiary-fixed-dim": "#ffb598",
+            "inverse-surface": "#213145",
+            "outline": "#6e7977",
+            "success-emerald": "#10b981",
+            "on-primary-container": "#a3faef",
+            "on-secondary-fixed": "#00201c",
+            "surface-container-high": "#dce9ff",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#eaf1ff",
+            "on-primary-fixed-variant": "#00504a",
+            "secondary": "#006b5f",
+            "surface": "#f8f9ff",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#ffe5db",
+            "on-secondary-fixed-variant": "#005048",
+            "tertiary": "#7f4025",
+            "error-container": "#ffdad6",
+            "primary-container": "#0f766e",
+            "tertiary-container": "#9c573a",
+            "primary": "#005c55",
+            "on-surface-variant": "#3e4947",
+            "secondary-fixed": "#71f8e4",
+            "error-rose": "#e11d48",
+            "on-tertiary-fixed": "#370e00",
+            "on-tertiary-fixed-variant": "#72361b",
+            "primary-fixed-dim": "#80d5cb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.5rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px",
+            "card": "22px"
+          },
+          "spacing": {
+            "stack-lg": "32px",
+            "stack-sm": "8px",
+            "gutter": "24px",
+            "stack-md": "16px",
+            "base": "4px",
+            "container-max": "1440px",
+            "margin-desktop": "32px",
+            "margin-mobile": "16px"
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .clinical-shadow {
+      box-shadow: 0 20px 40px -10px rgba(15, 118, 110, 0.06);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    body {
+      min-height: max(884px, 100dvh);
+    }
+
+    .modal-backdrop {
+      background-color: rgba(11, 28, 48, 0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .animate-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .fade-out {
+      animation: fadeOut 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      to {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, #e5eeff 25%, #d3e4fe 50%, #e5eeff 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0
+      }
+
+      100% {
+        background-position: -200% 0
+      }
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-available {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-low {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-out {
+      background: #fecdd3;
+      color: #9f1239;
+    }
+
+    .status-expiring {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .search-highlight {
+      background: #9cf2e8;
+      border-radius: 2px;
+    }
+
+    tr.fade-out-row {
+      animation: fadeOut 0.4s ease-out forwards;
+    }
+
+    .inventory-table-row:hover {
+      background: #eff4ff;
+      transition: background 0.15s;
+    }
+  </style>
+</head>
+
+<body class="bg-surface-background text-on-surface font-body-md min-h-screen">
+
+  <div class="fixed top-24 right-8 z-[110] flex flex-col gap-2 pointer-events-none" id="toastContainer"></div>
+
+  <div class="hidden fixed inset-0 z-[100] flex items-center justify-center p-margin-mobile" id="registerModal">
+    <div class="modal-backdrop absolute inset-0" onclick="closeModal('registerModal')"></div>
+    <div class="bg-surface-card w-full max-w-md rounded-card clinical-shadow z-10 overflow-hidden relative animate-in">
+      <div class="p-gutter border-b border-outline-variant flex justify-between items-center">
+        <h2 class="font-headline-sm text-primary">Registrar Medicamento</h2>
+        <button class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full"
+          onclick="closeModal('registerModal')">close</button>
+      </div>
+      <form class="p-gutter space-y-stack-md" id="medicineForm">
+        <div>
+          <label class="block font-label-md text-on-surface-variant mb-1">Nombre del Medicamento</label>
+          <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary" name="name"
+            placeholder="Ej: Paracetamol 500mg" required type="text" />
+        </div>
+        <div class="grid grid-cols-2 gap-stack-md">
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Categoría</label>
+            <select class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+              name="category">
+              <option>Analgésicos</option>
+              <option>Antibióticos</option>
+              <option>Antidiabéticos</option>
+              <option>Antiinflamatorios</option>
+              <option>Antivirales</option>
+              <option>Cardiovascular</option>
+              <option>Otros</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Stock Mínimo</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary" min="1"
+              name="minStock" placeholder="10" required type="number" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-stack-md">
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Cantidad Inicial</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary" min="0"
+              name="amount" placeholder="0" required type="number" />
+          </div>
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Lote Inicial</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary" name="batch"
+              placeholder="LOT-123" required type="text" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-label-md text-on-surface-variant mb-1">Fecha de Vencimiento</label>
+          <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+            name="expiryDate" required type="date" />
+        </div>
+        <div>
+          <label class="block font-label-md text-on-surface-variant mb-1">Proveedor</label>
+          <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+            name="supplier" placeholder="Ej: Laboratorio Perufarma" type="text" />
+        </div>
+        <button
+          class="w-full bg-primary text-white py-stack-md rounded-xl font-label-lg hover:bg-primary-container transition-all mt-gutter"
+          type="submit">
+          Confirmar Registro
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="hidden fixed inset-0 z-[100] flex items-center justify-center p-margin-mobile" id="updateStockModal">
+    <div class="modal-backdrop absolute inset-0" onclick="closeModal('updateStockModal')"></div>
+    <div class="bg-surface-card w-full max-w-md rounded-card clinical-shadow z-10 overflow-hidden relative animate-in">
+      <div class="p-gutter border-b border-outline-variant flex justify-between items-center">
+        <h2 class="font-headline-sm text-primary">Actualizar Stock</h2>
+        <button class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full"
+          onclick="closeModal('updateStockModal')">close</button>
+      </div>
+      <form class="p-gutter space-y-stack-md" id="updateStockForm">
+        <div>
+          <label class="block font-label-md text-on-surface-variant mb-1">Buscar Medicamento</label>
+          <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary mb-2"
+            id="updateStockSearch" oninput="filterUpdateSelect()" placeholder="Filtrar por nombre..." type="text" />
+          <select class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+            id="updateStockSelect" name="medicineId" required onchange="updateStockPreview()"></select>
+        </div>
+        <div id="stockPreview" class="hidden bg-surface-container-low rounded-xl p-stack-md">
+          <p class="font-label-md text-on-surface-variant">Stock actual: <span class="text-primary font-bold"
+              id="previewStock">0</span> unidades</p>
+          <p class="font-label-md text-on-surface-variant">Lote: <span class="text-on-surface font-bold"
+              id="previewBatch">—</span></p>
+        </div>
+        <div class="grid grid-cols-2 gap-stack-md">
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Tipo de Movimiento</label>
+            <select class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+              name="moveType">
+              <option value="add">Entrada (+)</option>
+              <option value="sub">Salida (-)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Cantidad</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary" min="1"
+              name="quantity" required type="number" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-label-md text-on-surface-variant mb-1">Actualizar Lote (opcional)</label>
+          <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+            id="updateLoteField" name="newBatch" placeholder="Dejar vacío para mantener actual" type="text" />
+        </div>
+        <button
+          class="w-full bg-primary text-white py-stack-md rounded-xl font-label-lg hover:bg-primary-container transition-all mt-gutter"
+          type="submit">
+          Actualizar Inventario
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="hidden fixed inset-0 z-[100] flex items-center justify-center p-margin-mobile" id="registerLotModal">
+    <div class="modal-backdrop absolute inset-0" onclick="closeModal('registerLotModal')"></div>
+    <div class="bg-surface-card w-full max-w-md rounded-card clinical-shadow z-10 overflow-hidden relative animate-in">
+      <div class="p-gutter border-b border-outline-variant flex justify-between items-center">
+        <h2 class="font-headline-sm text-primary">Registrar Nuevo Lote</h2>
+        <button class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full"
+          onclick="closeModal('registerLotModal')">close</button>
+      </div>
+      <form class="p-gutter space-y-stack-md" id="registerLotForm">
+        <div>
+          <label class="block font-label-md text-on-surface-variant mb-1">Medicamento</label>
+          <select class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+            id="lotMedicineSelect" name="medicineId" required></select>
+        </div>
+        <div class="grid grid-cols-2 gap-stack-md">
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Código de Lote</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+              name="batchCode" placeholder="LOT-XXX" required type="text" />
+          </div>
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Vencimiento</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+              name="expiryDate" required type="date" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-stack-md">
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Proveedor</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+              name="supplier" placeholder="Proveedor" type="text" />
+          </div>
+          <div>
+            <label class="block font-label-md text-on-surface-variant mb-1">Cantidad</label>
+            <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary" min="1"
+              name="quantity" placeholder="0" required type="number" />
+          </div>
+        </div>
+        <button
+          class="w-full bg-primary text-white py-stack-md rounded-xl font-label-lg hover:bg-primary-container transition-all mt-gutter"
+          type="submit">
+          Vincular Lote
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="hidden fixed inset-0 z-[100] flex items-center justify-center p-margin-mobile" id="deleteProductModal">
+    <div class="modal-backdrop absolute inset-0" onclick="closeModal('deleteProductModal')"></div>
+    <div class="bg-surface-card w-full max-w-md rounded-card clinical-shadow z-10 overflow-hidden relative animate-in">
+      <div class="p-gutter border-b border-outline-variant flex justify-between items-center">
+        <h2 class="font-headline-sm text-error">Eliminar del Catálogo</h2>
+        <button class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full"
+          onclick="closeModal('deleteProductModal')">close</button>
+      </div>
+      <form class="p-gutter space-y-stack-md" id="deleteProductForm">
+        <div>
+          <label class="block font-label-md text-on-surface-variant mb-1">Buscar Producto</label>
+          <input class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary mb-2"
+            id="deleteSearchInput" oninput="filterDeleteSelect()" placeholder="Filtrar por nombre..." type="text" />
+          <label class="block font-label-md text-on-surface-variant mb-1">Seleccionar Producto</label>
+          <select class="w-full rounded-xl border-outline-variant focus:ring-primary focus:border-primary"
+            id="deleteProductSelect" name="medicineId" required></select>
+        </div>
+        <div class="bg-error-container/30 rounded-xl p-stack-md border border-error/20">
+          <p class="text-error font-label-md flex items-center gap-2"><span
+              class="material-symbols-outlined text-[18px]">warning</span> Acción irreversible</p>
+          <p class="text-on-surface-variant font-body-sm mt-1">Se eliminarán todos los registros y lotes asociados a
+            este producto.</p>
+        </div>
+        <div id="deleteConfirmStep" class="hidden space-y-stack-md">
+          <p class="text-on-surface font-label-md text-center">Escriba <strong>CONFIRMAR</strong> para continuar:</p>
+          <input
+            class="w-full rounded-xl border-outline-variant focus:ring-error focus:border-error text-center font-bold tracking-widest uppercase"
+            id="deleteConfirmInput" placeholder="CONFIRMAR" type="text" />
+        </div>
+        <button
+          class="w-full bg-error text-white py-stack-md rounded-xl font-label-lg hover:bg-error/90 transition-all mt-gutter"
+          id="deleteBtn" type="button" onclick="handleDeleteStep()">
+          Continuar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <header class="bg-surface sticky top-0 z-50 border-b border-outline-variant shadow-sm w-full">
+    <div
+      class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-sm max-w-container-max mx-auto">
+      <div class="flex items-center gap-stack-md">
+        <img alt="Foto de perfil del clínico" class="w-10 h-10 rounded-full border-2 border-primary-fixed"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDarG8uvV7Qq0NapKUn4eIIZMSW9VBu-x1uF4NrcUE4ffRLOEVywYxbgyo3ia-6GMhlw7NoWM5Ylup9F_5dYorZnCSAOCUyAY7hbG5G46qqxg5dW4eYUPM9l511waEyUltNTHbd06pzGSG81UVQVvMPfSySS7QqBCz8jYtvG71ZEKs-SvgbVxevZ4xAyAf5yoixEDVl40AEXzpvC8jJo2ybm41bgz4Skxp7rwg5tW-7uyiJbEoiRi-nmRuXJLOf7jIj3UreQoDBXWeb" />
+        <span class="font-headline-md text-headline-md font-bold text-primary">MINSA - Sistema Inteligente</span>
+      </div>
+      <div class="flex items-center gap-stack-sm">
+        <button
+          class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150">settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg pb-32">
+
+    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-stack-lg gap-gutter">
+      <div>
+        <h1 class="font-headline-lg text-headline-lg text-on-surface">Panel Farmacéutico</h1>
+        <p class="text-on-surface-variant font-body-md">Supervisión de inventario para el Depósito Central Farmacéutico
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:flex gap-stack-sm w-full lg:w-auto">
+        <button
+          class="bg-primary hover:bg-primary-container text-white px-gutter py-stack-md rounded-xl font-label-lg transition-all flex items-center justify-center gap-2 active:scale-95"
+          onclick="openModal('registerModal')">
+          <span class="material-symbols-outlined text-[20px]">add_circle</span>Registrar medicamento
+        </button>
+        <button
+          class="bg-surface-container-lowest border border-success-emerald text-success-emerald hover:bg-success-emerald/10 px-gutter py-stack-md rounded-xl font-label-lg transition-all flex items-center justify-center gap-2 active:scale-95"
+          onclick="openUpdateStock()">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>Actualizar stock
+        </button>
+        <button
+          class="bg-surface-container-lowest border border-outline text-primary hover:bg-primary/5 px-gutter py-stack-md rounded-xl font-label-lg transition-all flex items-center justify-center gap-2 active:scale-95"
+          onclick="openRegisterLot()">
+          <span class="material-symbols-outlined text-[20px]">package_2</span>Registrar lote
+        </button>
+        <button
+          class="bg-surface-container-lowest border border-error-rose text-error-rose hover:bg-error-rose/5 px-gutter py-stack-md rounded-xl font-label-lg transition-all flex items-center justify-center gap-2 active:scale-95"
+          onclick="openDeleteProduct()">
+          <span class="material-symbols-outlined text-[20px]">delete</span>Eliminar producto
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-stack-lg">
+      <div
+        class="bg-surface-container-lowest clinical-shadow p-gutter rounded-card border border-outline-variant group hover:border-primary transition-all duration-300">
+        <div class="flex justify-between items-start">
+          <div class="p-3 bg-primary-fixed text-on-primary-fixed-variant rounded-xl">
+            <span class="material-symbols-outlined text-[32px]">medication</span>
+          </div>
+          <span class="text-success-emerald font-label-md bg-success-emerald/10 px-2 py-1 rounded-full">Catálogo</span>
+        </div>
+        <div class="mt-stack-md">
+          <p class="font-label-md text-on-surface-variant uppercase tracking-wider">Total medicamentos</p>
+          <h2 class="font-display-lg text-display-lg text-on-surface mt-1 transition-all duration-500" id="kpi-total">0
+          </h2>
+          <p class="text-on-surface-variant font-body-sm mt-2">Artículos activos en catálogo</p>
+        </div>
+      </div>
+      <div
+        class="bg-surface-container-lowest clinical-shadow p-gutter rounded-card border border-outline-variant group hover:border-warning-amber transition-all duration-300">
+        <div class="flex justify-between items-start">
+          <div class="p-3 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl">
+            <span class="material-symbols-outlined text-[32px]">warning</span>
+          </div>
+          <span class="text-warning-amber font-label-md bg-warning-amber/10 px-2 py-1 rounded-full"
+            id="label-critical">0 Items</span>
+        </div>
+        <div class="mt-stack-md">
+          <p class="font-label-md text-on-surface-variant uppercase tracking-wider">Stock crítico</p>
+          <h2 class="font-display-lg text-display-lg text-on-surface mt-1 transition-all duration-500"
+            id="kpi-critical">0</h2>
+          <p class="text-on-surface-variant font-body-sm mt-2">Por debajo del umbral de seguridad</p>
+        </div>
+      </div>
+      <div
+        class="bg-surface-container-lowest clinical-shadow p-gutter rounded-card border border-outline-variant group hover:border-error-rose transition-all duration-300">
+        <div class="flex justify-between items-start">
+          <div class="p-3 bg-error-container text-on-error-container rounded-xl">
+            <span class="material-symbols-outlined text-[32px]">block</span>
+          </div>
+          <span class="text-error-rose font-label-md bg-error-rose/10 px-2 py-1 rounded-full">Prioridad Alta</span>
+        </div>
+        <div class="mt-stack-md">
+          <p class="font-label-md text-on-surface-variant uppercase tracking-wider">Agotados</p>
+          <h2 class="font-display-lg text-display-lg text-on-surface mt-1 transition-all duration-500" id="kpi-out">0
+          </h2>
+          <p class="text-on-surface-variant font-body-sm mt-2">Pedido inmediato requerido</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-grid mb-stack-lg">
+      <div
+        class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-card clinical-shadow border border-outline-variant overflow-hidden">
+        <div class="p-gutter border-b border-outline-variant flex justify-between items-center">
+          <h3 class="font-headline-sm text-headline-sm">Distribución de Inventario</h3>
+          <div class="flex gap-2">
+            <span class="flex items-center gap-1 font-label-md text-on-surface-variant"><span
+                class="w-3 h-3 rounded-full bg-primary"></span> Almacén A</span>
+            <span class="flex items-center gap-1 font-label-md text-on-surface-variant ml-4"><span
+                class="w-3 h-3 rounded-full bg-secondary-container"></span> Almacén B</span>
+          </div>
+        </div>
+        <div class="h-[400px] bg-surface-container-low relative flex items-center justify-center">
+          <img alt="Mapa de calor digital del almacén farmacéutico" class="w-full h-full object-cover opacity-80"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOLsg2w5YayxbULXy9HdbcM1CgJKkkMeN-2-4QdWmCRnYclKGlGasIqAHmzdLjhEO0g0-xErHVkHBq2bOi8K1GOy0hgbmqx4tgBhNjZ11xsxtBdGPfqq4z7FsYtfEbihfvfsvAjCIBCBsKcCexeabYHOMr224LaMTr7IpILFIKvOZ39vEHzx0INIjhxt1lKTGQfd1BM4-SVvINRH9hEz5qhhJelWp91C9XNGgG0q4gVwlcJ-5oJCK4IpVCQm9t4q2tx4lE0eCbAsjT" />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent pointer-events-none">
+          </div>
+          <div
+            class="absolute bottom-gutter left-gutter p-stack-md bg-white/90 backdrop-blur-md border border-white/20 rounded-xl clinical-shadow">
+            <p class="font-label-md text-primary">Estado en vivo</p>
+            <p class="font-body-sm">Zonas de temperatura dentro de límites seguros</p>
+          </div>
+        </div>
+      </div>
+      <div
+        class="col-span-12 lg:col-span-4 bg-surface-container-lowest rounded-card clinical-shadow border border-outline-variant p-gutter">
+        <div class="flex justify-between items-center mb-gutter">
+          <h3 class="font-headline-sm text-headline-sm">Alertas del Sistema</h3>
+          <span class="material-symbols-outlined text-warning-amber">notifications_active</span>
+        </div>
+        <div class="space-y-stack-md overflow-y-auto max-h-[320px] no-scrollbar" id="alertsList"></div>
+        <button class="w-full mt-gutter py-stack-md text-primary font-label-lg hover:underline transition-all">Ver todas
+          las alertas</button>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest rounded-card clinical-shadow border border-outline-variant overflow-hidden">
+      <div
+        class="p-gutter border-b border-outline-variant flex flex-col sm:flex-row justify-between items-start sm:items-center gap-stack-md">
+        <h3 class="font-headline-sm text-headline-sm">Inventario Completo</h3>
+        <div class="flex gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <span
+              class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+            <input
+              class="w-full pl-9 pr-4 py-2 rounded-xl border border-outline-variant focus:ring-primary focus:border-primary font-body-md text-sm bg-surface"
+              id="globalSearch" oninput="renderInventory()" placeholder="Buscar medicamento, lote, categoría..."
+              type="text" />
+          </div>
+          <select
+            class="rounded-xl border border-outline-variant focus:ring-primary focus:border-primary font-body-md text-sm bg-surface px-3"
+            id="categoryFilter" onchange="renderInventory()">
+            <option value="">Todas las categorías</option>
+            <option>Analgésicos</option>
+            <option>Antibióticos</option>
+            <option>Antidiabéticos</option>
+            <option>Antiinflamatorios</option>
+            <option>Antivirales</option>
+            <option>Cardiovascular</option>
+            <option>Otros</option>
+          </select>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-outline-variant bg-surface-container-low">
+              <th class="text-left p-4 font-label-md text-on-surface-variant">Medicamento</th>
+              <th class="text-left p-4 font-label-md text-on-surface-variant">Categoría</th>
+              <th class="text-left p-4 font-label-md text-on-surface-variant">Stock</th>
+              <th class="text-left p-4 font-label-md text-on-surface-variant">Mínimo</th>
+              <th class="text-left p-4 font-label-md text-on-surface-variant">Lote</th>
+              <th class="text-left p-4 font-label-md text-on-surface-variant">Vencimiento</th>
+              <th class="text-left p-4 font-label-md text-on-surface-variant">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody">
+            <tr>
+              <td colspan="7" class="text-center p-8 text-on-surface-variant">Cargando inventario...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p-4 border-t border-outline-variant flex justify-between items-center">
+        <p class="font-body-sm text-on-surface-variant" id="inventoryCount">0 productos</p>
+        <p class="font-body-sm text-on-surface-variant">Última actualización: <span id="lastUpdate">—</span></p>
+      </div>
+    </div>
+
+  </main>
+
+  <nav
+    class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-[0_-4px_20px_0_rgba(15,118,110,0.06)] flex justify-around items-center px-gutter py-stack-sm overflow-x-auto no-scrollbar">
+    <a href="index.html"
+      class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1 active:scale-90 transition-all duration-200 min-w-[72px]">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="font-label-sm">Dashboard</span>
+    </a>
+    <a href="citasA.html"
+      class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container transition-colors min-w-[72px]">
+      <span class="material-symbols-outlined">calendar_month</span>
+      <span class="font-label-sm">Citas</span>
+    </a>
+    <a href="inventarioA.html"
+      class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container transition-colors min-w-[72px]">
+      <span class="material-symbols-outlined">inventory_2</span>
+      <span class="font-label-sm">Inventario</span>
+    </a>
+    <a href="alertasA.html"
+      class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container transition-colors min-w-[72px]">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="font-label-sm">Alertas</span>
+    </a>
+    <a href="reportesA.html"
+      class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container transition-colors min-w-[72px]">
+      <span class="material-symbols-outlined">assessment</span>
+      <span class="font-label-sm">Reportes</span>
+    </a>
+    <a href="perfilA.html"
+      class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container transition-colors min-w-[72px]">
+      <span class="material-symbols-outlined">person</span>
+      <span class="font-label-sm">Perfil</span>
+    </a>
+  </nav>
+
+  <script>
+    let medicines = [];
+    let lots = [];
+
+    const STORAGE_KEY_MEDS = 'minsa_meds_v2';
+    const STORAGE_KEY_LOTS = 'minsa_lots_v2';
+
+    function loadData() {
+      const savedMeds = localStorage.getItem(STORAGE_KEY_MEDS);
+      const savedLots = localStorage.getItem(STORAGE_KEY_LOTS);
+      if (savedMeds) {
+        medicines = JSON.parse(savedMeds);
+      } else {
+        medicines = [
+          { id: '1', name: 'Amoxicilina 500mg', category: 'Antibióticos', stock: 500, minStock: 100, lastBatch: 'AMX-442', expiryDate: '2026-12-31', supplier: 'Laboratorio Perufarma', registeredAt: new Date().toISOString() },
+          { id: '2', name: 'Ibuprofeno 400mg', category: 'Analgésicos', stock: 12, minStock: 50, lastBatch: 'IBU-102', expiryDate: '2026-03-15', supplier: 'MedSur S.A.', registeredAt: new Date().toISOString() },
+          { id: '3', name: 'Insulina Lantus', category: 'Antidiabéticos', stock: 0, minStock: 20, lastBatch: 'INS-009', expiryDate: '2026-08-01', supplier: 'Sanofi Perú', registeredAt: new Date().toISOString() },
+          { id: '4', name: 'Paracetamol 500mg', category: 'Analgésicos', stock: 350, minStock: 80, lastBatch: 'PCT-301', expiryDate: '2027-06-30', supplier: 'Laboratorio Perufarma', registeredAt: new Date().toISOString() },
+          { id: '5', name: 'Atorvastatina 20mg', category: 'Cardiovascular', stock: 45, minStock: 60, lastBatch: 'ATV-078', expiryDate: '2026-10-20', supplier: 'Pfizer Andina', registeredAt: new Date().toISOString() }
+        ];
+        saveData();
+      }
+      if (savedLots) lots = JSON.parse(savedLots);
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY_MEDS, JSON.stringify(medicines));
+      localStorage.setItem(STORAGE_KEY_LOTS, JSON.stringify(lots));
+    }
+
+    function getMedStatus(med) {
+      if (med.stock <= 0) return 'out';
+      if (med.stock <= med.minStock) return 'low';
+      if (med.expiryDate) {
+        const daysUntilExpiry = Math.ceil((new Date(med.expiryDate) - new Date()) / (1000 * 60 * 60 * 24));
+        if (daysUntilExpiry <= 90 && daysUntilExpiry > 0) return 'expiring';
+        if (daysUntilExpiry <= 0) return 'expired';
+      }
+      return 'available';
+    }
+
+    function getStatusBadge(status) {
+      const map = {
+        available: ['status-available', 'Disponible'],
+        low: ['status-low', 'Stock Bajo'],
+        out: ['status-out', 'Agotado'],
+        expiring: ['status-expiring', 'Por Vencer'],
+        expired: ['status-out', 'Vencido']
+      };
+      const [cls, label] = map[status] || map.available;
+      return `<span class="status-badge ${cls}">${label}</span>`;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const configs = {
+        success: { bg: 'bg-success-emerald', text: 'text-white', icon: 'check_circle' },
+        error: { bg: 'bg-error-rose', text: 'text-white', icon: 'error' },
+        info: { bg: 'bg-white border border-outline-variant', text: 'text-on-surface', icon: 'info' }
+      };
+      const c = configs[type] || configs.info;
+      toast.className = `${c.bg} ${c.text} p-4 rounded-xl shadow-lg flex items-center gap-3 min-w-[280px] animate-in pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `<span class="material-symbols-outlined">${c.icon}</span><span class="font-label-md">${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function updateKPIs() {
+      const total = medicines.length;
+      const critical = medicines.filter(m => m.stock > 0 && m.stock <= m.minStock).length;
+      const out = medicines.filter(m => m.stock <= 0).length;
+
+      animateNumber('kpi-total', total);
+      animateNumber('kpi-critical', critical);
+      animateNumber('kpi-out', out);
+      document.getElementById('label-critical').textContent = `${critical} Items`;
+    }
+
+    function animateNumber(id, target) {
+      const el = document.getElementById(id);
+      const current = parseInt(el.textContent) || 0;
+      if (current === target) return;
+      const step = target > current ? 1 : -1;
+      let val = current;
+      const interval = setInterval(() => {
+        val += step;
+        el.textContent = val.toLocaleString();
+        if (val === target) clearInterval(interval);
+      }, 30);
+    }
+
+    function renderAlerts() {
+      const alertsList = document.getElementById('alertsList');
+      alertsList.innerHTML = '';
+      const today = new Date();
+
+      const outOfStock = medicines.filter(m => m.stock <= 0);
+      const criticalStock = medicines.filter(m => m.stock > 0 && m.stock <= m.minStock);
+      const expiringSoon = medicines.filter(m => {
+        if (!m.expiryDate) return false;
+        const days = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+        return days > 0 && days <= 90;
+      });
+      const expired = medicines.filter(m => {
+        if (!m.expiryDate) return false;
+        return new Date(m.expiryDate) < today;
+      });
+
+      if (outOfStock.length === 0 && criticalStock.length === 0 && expiringSoon.length === 0 && expired.length === 0) {
+        alertsList.innerHTML = '<p class="text-on-surface-variant text-center py-4 font-body-sm">✓ No hay alertas activas</p>';
+        return;
+      }
+
+      expired.slice(0, 2).forEach(m => {
+        alertsList.innerHTML += `
+      <div class="flex items-start gap-stack-md p-stack-md bg-error-container/20 rounded-xl border-l-4 border-error animate-in">
+        <span class="material-symbols-outlined text-error text-[20px] mt-0.5">dangerous</span>
+        <div><p class="font-label-lg text-on-surface">${m.name} — Lote Vencido</p>
+        <p class="text-on-surface-variant font-body-sm">Lote ${m.lastBatch}. Retirar del almacén.</p></div>
+      </div>`;
+      });
+
+      outOfStock.slice(0, 2).forEach(m => {
+        alertsList.innerHTML += `
+      <div class="flex items-start gap-stack-md p-stack-md bg-error-container/20 rounded-xl border-l-4 border-error-rose animate-in">
+        <span class="material-symbols-outlined text-error-rose text-[20px] mt-0.5">emergency</span>
+        <div><p class="font-label-lg text-on-surface">${m.name} — Agotado</p>
+        <p class="text-on-surface-variant font-body-sm">Almacén Central. Reabastecimiento urgente.</p></div>
+      </div>`;
+      });
+
+      criticalStock.slice(0, 2).forEach(m => {
+        alertsList.innerHTML += `
+      <div class="flex items-start gap-stack-md p-stack-md bg-tertiary-container/10 rounded-xl border-l-4 border-warning-amber animate-in">
+        <span class="material-symbols-outlined text-warning-amber text-[20px] mt-0.5">schedule</span>
+        <div><p class="font-label-lg text-on-surface">Stock bajo: ${m.name}</p>
+        <p class="text-on-surface-variant font-body-sm">Solo ${m.stock} uds. disponibles. Lote ${m.lastBatch}.</p></div>
+      </div>`;
+      });
+
+      expiringSoon.slice(0, 2).forEach(m => {
+        const days = Math.ceil((new Date(m.expiryDate) - today) / (1000 * 60 * 60 * 24));
+        alertsList.innerHTML += `
+      <div class="flex items-start gap-stack-md p-stack-md bg-surface-container rounded-xl border-l-4 border-info-sky animate-in">
+        <span class="material-symbols-outlined text-info-sky text-[20px] mt-0.5">hourglass_top</span>
+        <div><p class="font-label-lg text-on-surface">Por vencer: ${m.name}</p>
+        <p class="text-on-surface-variant font-body-sm">Vence en ${days} días. Lote ${m.lastBatch}.</p></div>
+      </div>`;
+      });
+    }
+
+    function renderInventory() {
+      const query = (document.getElementById('globalSearch')?.value || '').toLowerCase();
+      const catFilter = document.getElementById('categoryFilter')?.value || '';
+      const tbody = document.getElementById('inventoryTableBody');
+
+      let filtered = medicines.filter(m => {
+        const matchesQuery = !query ||
+          m.name.toLowerCase().includes(query) ||
+          (m.lastBatch || '').toLowerCase().includes(query) ||
+          (m.category || '').toLowerCase().includes(query) ||
+          (m.supplier || '').toLowerCase().includes(query);
+        const matchesCat = !catFilter || m.category === catFilter;
+        return matchesQuery && matchesCat;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center p-8 text-on-surface-variant font-body-sm">No se encontraron medicamentos</td></tr>`;
+        document.getElementById('inventoryCount').textContent = '0 productos';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const status = getMedStatus(m);
+        const expDisplay = m.expiryDate ? new Date(m.expiryDate).toLocaleDateString('es-PE') : '—';
+        const highlight = (text) => {
+          if (!query) return text;
+          const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+          return text.replace(regex, '<mark class="search-highlight">$1</mark>');
+        };
+        return `
+      <tr class="border-b border-outline-variant inventory-table-row" data-id="${m.id}">
+        <td class="p-4 font-label-md">${highlight(m.name)}</td>
+        <td class="p-4 text-on-surface-variant">${highlight(m.category || '—')}</td>
+        <td class="p-4 font-bold ${m.stock <= 0 ? 'text-error-rose' : m.stock <= m.minStock ? 'text-warning-amber' : 'text-success-emerald'}">${m.stock.toLocaleString()}</td>
+        <td class="p-4 text-on-surface-variant">${m.minStock}</td>
+        <td class="p-4 text-on-surface-variant font-mono text-xs">${highlight(m.lastBatch || '—')}</td>
+        <td class="p-4 text-on-surface-variant">${expDisplay}</td>
+        <td class="p-4">${getStatusBadge(status)}</td>
+      </tr>`;
+      }).join('');
+
+      document.getElementById('inventoryCount').textContent = `${filtered.length} producto${filtered.length !== 1 ? 's' : ''}`;
+      document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('es-PE');
+    }
+
+    function renderDashboard() {
+      updateKPIs();
+      renderAlerts();
+      renderInventory();
+    }
+
+    document.getElementById('medicineForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+
+      if (!data.name.trim()) { showToast('El nombre es obligatorio', 'error'); return; }
+      if (parseInt(data.amount) < 0) { showToast('La cantidad no puede ser negativa', 'error'); return; }
+      if (parseInt(data.minStock) < 1) { showToast('El stock mínimo debe ser al menos 1', 'error'); return; }
+      if (medicines.some(m => m.name.toLowerCase() === data.name.toLowerCase().trim())) {
+        showToast('Ya existe un medicamento con ese nombre', 'error'); return;
+      }
+
+      const newMed = {
+        id: Date.now().toString(),
+        name: data.name.trim(),
+        category: data.category,
+        stock: parseInt(data.amount) || 0,
+        minStock: parseInt(data.minStock),
+        lastBatch: data.batch.trim(),
+        expiryDate: data.expiryDate || null,
+        supplier: data.supplier?.trim() || '',
+        registeredAt: new Date().toISOString()
+      };
+
+      medicines.push(newMed);
+      saveData();
+      renderDashboard();
+      closeModal('registerModal');
+      showToast(`${newMed.name} registrado exitosamente`, 'success');
+      this.reset();
+    });
+
+    function openUpdateStock() {
+      const select = document.getElementById('updateStockSelect');
+      select.innerHTML = medicines.map(m =>
+        `<option value="${m.id}">${m.name} (Stock: ${m.stock})</option>`
+      ).join('');
+      document.getElementById('stockPreview').classList.remove('hidden');
+      updateStockPreview();
+      openModal('updateStockModal');
+    }
+
+    function filterUpdateSelect() {
+      const q = document.getElementById('updateStockSearch').value.toLowerCase();
+      const select = document.getElementById('updateStockSelect');
+      select.innerHTML = medicines
+        .filter(m => m.name.toLowerCase().includes(q))
+        .map(m => `<option value="${m.id}">${m.name} (Stock: ${m.stock})</option>`)
+        .join('');
+      updateStockPreview();
+    }
+
+    function updateStockPreview() {
+      const select = document.getElementById('updateStockSelect');
+      const id = select.value;
+      const med = medicines.find(m => m.id === id);
+      if (med) {
+        document.getElementById('previewStock').textContent = med.stock;
+        document.getElementById('previewBatch').textContent = med.lastBatch || '—';
+        document.getElementById('stockPreview').classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('updateStockForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+      const med = medicines.find(m => m.id === data.medicineId);
+      if (!med) { showToast('Medicamento no encontrado', 'error'); return; }
+      const qty = parseInt(data.quantity);
+      if (isNaN(qty) || qty <= 0) { showToast('La cantidad debe ser mayor a 0', 'error'); return; }
+      if (data.moveType === 'sub' && med.stock < qty) {
+        showToast(`Stock insuficiente. Disponible: ${med.stock}`, 'error'); return;
+      }
+
+      med.stock = data.moveType === 'add' ? med.stock + qty : med.stock - qty;
+      if (data.newBatch?.trim()) med.lastBatch = data.newBatch.trim();
+
+      saveData();
+      renderDashboard();
+      closeModal('updateStockModal');
+      showToast(`Stock de ${med.name} actualizado correctamente`, 'success');
+      this.reset();
+      document.getElementById('updateStockSearch').value = '';
+    });
+
+    function openRegisterLot() {
+      const select = document.getElementById('lotMedicineSelect');
+      select.innerHTML = medicines.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+      openModal('registerLotModal');
+    }
+
+    document.getElementById('registerLotForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this));
+      const med = medicines.find(m => m.id === data.medicineId);
+      if (!med) { showToast('Medicamento no encontrado', 'error'); return; }
+      if (!data.batchCode.trim()) { showToast('El código de lote es obligatorio', 'error'); return; }
+      const qty = parseInt(data.quantity) || 0;
+      if (qty < 1) { showToast('La cantidad debe ser mayor a 0', 'error'); return; }
+
+      const batchExists = lots.some(l => l.code === data.batchCode.trim() && l.medicineId === data.medicineId);
+      if (batchExists) { showToast('Ya existe un lote con ese código para este medicamento', 'error'); return; }
+
+      const newLot = {
+        id: Date.now().toString(),
+        medicineId: data.medicineId,
+        code: data.batchCode.trim(),
+        expiryDate: data.expiryDate || null,
+        supplier: data.supplier?.trim() || '',
+        quantity: qty,
+        registeredAt: new Date().toISOString()
+      };
+
+      lots.push(newLot);
+      med.lastBatch = newLot.code;
+      if (newLot.expiryDate) med.expiryDate = newLot.expiryDate;
+      med.stock += qty;
+
+      saveData();
+      renderDashboard();
+      closeModal('registerLotModal');
+      showToast(`Lote ${newLot.code} registrado y ${qty} unidades añadidas a ${med.name}`, 'success');
+      this.reset();
+    });
+
+    let deleteStep = 1;
+
+    function openDeleteProduct() {
+      deleteStep = 1;
+      document.getElementById('deleteConfirmStep').classList.add('hidden');
+      document.getElementById('deleteBtn').textContent = 'Continuar';
+      document.getElementById('deleteBtn').className = document.getElementById('deleteBtn').className.replace('bg-error', 'bg-on-surface-variant').replace('hover:bg-error/90', '');
+      document.getElementById('deleteBtn').className += ' bg-on-surface-variant hover:bg-on-surface-variant/90';
+      document.getElementById('deleteSearchInput').value = '';
+
+      const select = document.getElementById('deleteProductSelect');
+      select.innerHTML = medicines.map(m => `<option value="${m.id}">${m.name} (${m.stock} uds.)</option>`).join('');
+      openModal('deleteProductModal');
+    }
+
+    function filterDeleteSelect() {
+      const q = document.getElementById('deleteSearchInput').value.toLowerCase();
+      const select = document.getElementById('deleteProductSelect');
+      select.innerHTML = medicines
+        .filter(m => m.name.toLowerCase().includes(q))
+        .map(m => `<option value="${m.id}">${m.name} (${m.stock} uds.)</option>`)
+        .join('');
+    }
+
+    function handleDeleteStep() {
+      const select = document.getElementById('deleteProductSelect');
+      const id = select.value;
+      const med = medicines.find(m => m.id === id);
+      if (!med) { showToast('Seleccione un producto', 'error'); return; }
+
+      if (deleteStep === 1) {
+        deleteStep = 2;
+        document.getElementById('deleteConfirmStep').classList.remove('hidden');
+        const btn = document.getElementById('deleteBtn');
+        btn.textContent = 'Confirmar Eliminación';
+        btn.className = 'w-full bg-error text-white py-stack-md rounded-xl font-label-lg hover:bg-error/90 transition-all mt-gutter';
+      } else {
+        const confirmInput = document.getElementById('deleteConfirmInput').value.trim().toUpperCase();
+        if (confirmInput !== 'CONFIRMAR') {
+          showToast('Escriba CONFIRMAR para continuar', 'error'); return;
+        }
+        const index = medicines.findIndex(m => m.id === id);
+        const name = medicines[index].name;
+        lots = lots.filter(l => l.medicineId !== id);
+
+        const row = document.querySelector(`tr[data-id="${id}"]`);
+        if (row) row.classList.add('fade-out-row');
+
+        setTimeout(() => {
+          medicines.splice(index, 1);
+          saveData();
+          renderDashboard();
+        }, 350);
+
+        closeModal('deleteProductModal');
+        document.getElementById('deleteConfirmInput').value = '';
+        showToast(`${name} eliminado del catálogo`, 'error');
+        deleteStep = 1;
+      }
+    }
+
+    window.onload = function () {
+      loadData();
+      renderDashboard();
+    };
+  </script>
+</body>
+
+</html>

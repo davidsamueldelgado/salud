@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+  <title>MINSA Salud - Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script data-purpose="tailwind-config" id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#7d9eee", "surface-container": "#eeedf2", "surface": "#faf9fe",
+            "on-tertiary-fixed-variant": "#930013", "on-tertiary": "#ffffff", "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#004494", "on-secondary": "#ffffff", "outline": "#757780",
+            "on-primary": "#ffffff", "on-success-container": "#009e3d", "surface-container-high": "#e8e7ec",
+            "primary-container": "#001e52", "inverse-on-surface": "#f1f0f5", "on-surface-variant": "#44464f",
+            "error": "#ba1a1a", "tertiary": "#210001", "surface-dim": "#dad9de", "secondary": "#095bbf",
+            "on-tertiary-fixed": "#410004", "primary-fixed": "#dae2ff", "outline-variant": "#c5c6d1",
+            "on-tertiary-container": "#fc4042", "on-secondary-container": "#002f6a", "error-container": "#ffdad6",
+            "success": "#2D8A39", "secondary-fixed-dim": "#adc6ff", "on-primary-fixed-variant": "#2e457a",
+            "surface-variant": "#e3e2e7", "inverse-surface": "#2f3034", "tertiary-fixed-dim": "#ffb3ad",
+            "background": "#faf9fe", "surface-container-highest": "#e3e2e7", "on-error": "#ffffff",
+            "inverse-primary": "#b1c5ff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#b1c5ff",
+            "secondary-container": "#5e97fe", "secondary-fixed": "#d8e2ff", "success-container": "#002809",
+            "primary": "#000924", "tertiary-container": "#4c0005", "on-primary-fixed": "#001946",
+            "surface-card": "#FFFFFF", "on-surface": "#1a1c1f", "on-secondary-fixed": "#001a41",
+            "on-background": "#1a1c1f", "surface-bright": "#faf9fe", "surface-tint": "#475d93",
+            "tertiary-fixed": "#ffdad7", "surface-container-low": "#f4f3f8"
+          },
+          "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+          "spacing": { "margin-tablet": "32px", "gutter": "16px", "xs": "4px", "sm": "8px", "md": "16px", "margin-mobile": "16px", "base": "8px", "xl": "32px", "lg": "24px" },
+          "fontFamily": {
+            "headline-lg": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "subtitle-lg": ["Inter"],
+            "headline-xl": ["Inter"], "headline-lg-mobile": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+            "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+            "subtitle-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500" }],
+            "headline-xl": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "0", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style data-purpose="custom-styles">
+    /* OCULTAR BARRA DE DESLIZAMIENTO (Mantenimiento de scroll nativo por toque) */
+    html,
+    body {
+      -ms-overflow-style: none;
+      /* IE y Edge */
+      scrollbar-width: none;
+      /* Firefox */
+      overflow-y: auto;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      /* Chrome, Safari y Opera */
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf9fe;
+      -webkit-overflow-scrolling: touch;
+      /* Suavizado de scroll en iOS */
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .clinical-shadow {
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .gradient-bg {
+      background: radial-gradient(circle at top right, #dae2ff 0%, transparent 40%), radial-gradient(circle at bottom left, #d8e2ff 0%, transparent 40%);
+    }
+
+    .hidden-section {
+      display: none;
+    }
+
+    .loader {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #FFF;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      box-sizing: border-box;
+      animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .shimmer-zinc {
+      background: linear-gradient(90deg, #b8b8b8 25%, #cfcfcf 50%, #b8b8b8 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+
+    .shimmer-white {
+      background: linear-gradient(90deg, #ffffff 25%, #eaeaea 50%, #ffffff 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-on-surface selection:bg-secondary-container/30">
+
+  <!-- SKELETON SCREEN (Calco idénticoToda la razón. En una interfaz móvil o emulada, las barras de desplazamiento estorban visualmente y rompen la estética limpia del diseño basado en **`image_ce0827.png`**. El scroll táctil debe ser nativo y fluido sin necesidad de mostrar elementos mecánicos de escritorio.
+
+He aplicado una regla global en los estilos personalizados para fulminar por completo la barra de deslice (tanto en Chrome/Safari como en Firefox y Edge), manteniendo intacto el soporte de scroll con el dedo.
+
+Aquí tienes el código actualizado:
+
+```html
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>MINSA Salud - Login</title>
+    <script src="[https://cdn.tailwindcss.com?plugins=forms,container-queries](https://cdn.tailwindcss.com?plugins=forms,container-queries)"></script>
+    <link href="[https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap](https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap)" rel="stylesheet" />
+    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap)" rel="stylesheet" />
+    <script data-purpose="tailwind-config" id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7d9eee", "surface-container": "#eeedf2", "surface": "#faf9fe",
+                        "on-tertiary-fixed-variant": "#930013", "on-tertiary": "#ffffff", "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004494", "on-secondary": "#ffffff", "outline": "#757780",
+                        "on-primary": "#ffffff", "on-success-container": "#009e3d", "surface-container-high": "#e8e7ec",
+                        "primary-container": "#001e52", "inverse-on-surface": "#f1f0f5", "on-surface-variant": "#44464f",
+                        "error": "#ba1a1a", "tertiary": "#210001", "surface-dim": "#dad9de", "secondary": "#095bbf",
+                        "on-tertiary-fixed": "#410004", "primary-fixed": "#dae2ff", "outline-variant": "#c5c6d1",
+                        "on-tertiary-container": "#fc4042", "on-secondary-container": "#002f6a", "error-container": "#ffdad6",
+                        "success": "#2D8A39", "secondary-fixed-dim": "#adc6ff", "on-primary-fixed-variant": "#2e457a",
+                        "surface-variant": "#e3e2e7", "inverse-surface": "#2f3034", "tertiary-fixed-dim": "#ffb3ad",
+                        "background": "#faf9fe", "surface-container-highest": "#e3e2e7", "on-error": "#ffffff",
+                        "inverse-primary": "#b1c5ff", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#b1c5ff",
+                        "secondary-container": "#5e97fe", "secondary-fixed": "#d8e2ff", "success-container": "#002809",
+                        "primary": "#000924", "tertiary-container": "#4c0005", "on-primary-fixed": "#001946",
+                        "surface-card": "#FFFFFF", "on-surface": "#1a1c1f", "on-secondary-fixed": "#001a41",
+                        "on-background": "#1a1c1f", "surface-bright": "#faf9fe", "surface-tint": "#475d93",
+                        "tertiary-fixed": "#ffdad7", "surface-container-low": "#f4f3f8"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": { "margin-tablet": "32px", "gutter": "16px", "xs": "4px", "sm": "8px", "md": "16px", "margin-mobile": "16px", "base": "8px", "xl": "32px", "lg": "24px" },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "subtitle-lg": ["Inter"],
+                        "headline-xl": ["Inter"], "headline-lg-mobile": ["Inter"], "label-md": ["Inter"], "label-sm": ["Inter"], "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "subtitle-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-xl": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style data-purpose="custom-styles">
+        /* Ocultar barra de desplazamiento de manera global (mantiene el scroll táctil) */
+        * {
+            -ms-overflow-style: none;  /* IE y Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        *::-webkit-scrollbar {
+            display: none; /* Chrome, Safari y Opera */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9fe;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .gradient-bg {
+            background: radial-gradient(circle at top right, #dae2ff 0%, transparent 40%), radial-gradient(circle at bottom left, #d8e2ff 0%, transparent 40%);
+        }
+
+        .hidden-section {
+            display: none;
+        }
+
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #FFF;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .shimmer-zinc {
+            background: linear-gradient(90deg, #b8b8b8 25%, #cfcfcf 50%, #b8b8b8 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+
+        .shimmer-white {
+            background: linear-gradient(90deg, #ffffff 25%, #eaeaea 50%, #ffffff 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-on-surface selection:bg-secondary-container/30">
+    
+    <!-- SKELETON SCREEN (Calco idéntico de formas basado en image_ce0827.png) -->
+  <div id="skeleton-screen"
+    class="transition-opacity duration-500 flex-grow flex flex-col items-center justify-center p-margin-mobile md:p-margin-tablet bg-[#1a1a1a] relative overflow-hidden min-h-screen w-full">
+    <!-- Tarjeta Única Tipo Dispositivo -->
+    <div
+      class="w-full max-w-[360px] bg-[#d2d2d2] rounded-[44px] p-6 pb-8 flex flex-col items-center shadow-2xl border border-neutral-400/20">
+
+      <!-- Logo Superior (Cuadrado redondeado) -->
+      <div class="w-14 h-14 bg-[#b8b8b8] rounded-xl mb-5 shimmer-zinc"></div>
+
+      <!-- Título Principal (Píldora ancha) -->
+      <div class="h-6 w-44 bg-[#b8b8b8] rounded-full mb-2.5 shimmer-zinc"></div>
+
+      <!-- Subtítulo (Línea delgada) -->
+      <div class="h-1.5 w-32 bg-[#b8b8b8] rounded-full mb-8 shimmer-zinc"></div>
+
+      <!-- Inputs y Controles Formulario -->
+      <div class="w-full space-y-5">
+        <!-- Input 1 (DNI) -->
+        <div class="space-y-2">
+          <div class="h-2.5 w-32 bg-[#b8b8b8] rounded-full ml-1"></div>
+          <div class="h-11 w-full bg-[#b8b8b8] rounded-xl opacity-80"></div>
+        </div>
+
+        <!-- Input 2 (Contraseña) -->
+        <div class="space-y-2">
+          <div class="flex justify-between px-1">
+            <div class="h-2.5 w-16 bg-[#b8b8b8] rounded-full"></div>
+            <div class="h-2.5 w-24 bg-[#b8b8b8] rounded-full"></div>
+          </div>
+          <div class="h-11 w-full bg-[#b8b8b8] rounded-xl opacity-80"></div>
+        </div>
+
+        <!-- Botón de Login (Con indicador central claro) -->
+        <div class="h-11 w-full bg-[#b8b8b8] rounded-xl flex items-center justify-center mt-3 shimmer-zinc">
+          <div class="w-24 h-3.5 bg-[#e0e0e0] rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Indicadores Inferiores 1 (Enlaces de Cuenta) -->
+      <div class="flex gap-4 mt-6">
+        <div class="h-2.5 w-16 bg-[#b8b8b8] rounded-full"></div>
+        <div class="h-2.5 w-16 bg-[#b8b8b8] rounded-full"></div>
+      </div>
+
+      <!-- Indicadores Inferiores 2 (Validación SSL / Datos) -->
+      <div class="flex gap-4 mt-8">
+        <div class="h-2.5 w-20 bg-[#b8b8b8] rounded-full"></div>
+        <div class="h-2.5 w-20 bg-[#b8b8b8] rounded-full"></div>
+      </div>
+
+      <!-- Tarjeta de Acceso Administrador -->
+      <div class="w-full bg-[#b8b8b8] rounded-xl p-3 flex items-center gap-3 mt-8 border border-neutral-400/10">
+        <div class="w-9 h-9 bg-white rounded-lg flex-shrink-0 shimmer-white"></div>
+        <div class="flex-grow space-y-2">
+          <div class="h-2.5 w-28 bg-white rounded-full shimmer-white"></div>
+          <div class="h-1.5 w-36 bg-white rounded-full opacity-75 shimmer-white"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT WRAPPER (Interfaz Real) -->
+  <div id="main-content" class="hidden opacity-0 transition-opacity duration-500 flex-grow flex flex-col">
+    <main
+      class="flex-grow flex flex-col items-center justify-center p-margin-mobile md:p-margin-tablet gradient-bg relative overflow-hidden">
+      <div class="absolute top-[-100px] left-[-100px] w-96 h-96 bg-primary-fixed/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-[-100px] right-[-100px] w-96 h-96 bg-secondary-fixed/20 rounded-full blur-3xl"></div>
+
+      <!-- Login Card -->
+      <div
+        class="w-full max-w-md bg-surface-card rounded-xl clinical-shadow border border-outline-variant/30 overflow-hidden relative z-10 transition-all duration-300"
+        id="login-section">
+        <div class="pt-10 pb-6 px-lg text-center">
+          <div class="inline-flex items-center justify-center p-3 rounded-full bg-surface-container-low mb-lg">
+            <img alt="MINSA Logo" class="w-12 h-12"
+              src="[https://lh3.googleusercontent.com/aida-public/AB6AXuBJHPp7G5SrzFyRZ9qyTuNfKk-NxCEJv4DafT9sBmjLwpu-zKmgsowcHjOH62OqjK235OyJgPg6QDINYCm4DWNxHIKmbPP3eVO27kJsghRTXTROoIrjP78lVJccafhPxcWuazPr61kQqYZ1vD4dIsRKmvZ19I5u1apt8L8L5mrkokp9SAqDeVQo262RGn0cqnQi0ecTkD-GQR1-N-Oe6RTy3Ld0p8CfHsIH19PQqkKwOsDnlPKSZ2FxuLUhDwopoT454WQhFT8xVJAJ](https://lh3.googleusercontent.com/aida-public/AB6AXuBJHPp7G5SrzFyRZ9qyTuNfKk-NxCEJv4DafT9sBmjLwpu-zKmgsowcHjOH62OqjK235OyJgPg6QDINYCm4DWNxHIKmbPP3eVO27kJsghRTXTROoIrjP78lVJccafhPxcWuazPr61kQqYZ1vD4dIsRKmvZ19I5u1apt8L8L5mrkokp9SAqDeVQo262RGn0cqnQi0ecTkD-GQR1-N-Oe6RTy3Ld0p8CfHsIH19PQqkKwOsDnlPKSZ2FxuLUhDwopoT454WQhFT8xVJAJ)" />
+          </div>
+          <h1
+            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-xs">
+            Bienvenido de nuevo</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Portal Oficial de Salud MINSA</p>
+        </div>
+        <form class="px-lg pb-10 space-y-lg" id="login-form">
+          <div class="space-y-xs">
+            <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="dni">Documento de Identidad
+              (DNI)</label>
+            <div class="relative group">
+              <div
+                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline group-focus-within:text-secondary transition-colors">
+                <span class="material-symbols-outlined">badge</span>
+              </div>
+              <input
+                class="block w-full pl-10 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md placeholder:text-outline-variant/70"
+                id="dni" maxlength="8" placeholder="Ingrese su DNI" required="" type="text"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+            </div>
+          </div>
+          <div class="space-y-xs">
+            <div class="flex justify-between items-center px-1">
+              <label class="font-label-md text-label-md text-on-surface-variant" for="password">Contraseña</label>
+              <button
+                class="font-label-sm text-label-sm text-secondary hover:text-on-secondary-fixed-variant transition-all cursor-pointer"
+                onclick="showModal('forgot-password-modal')" type="button">¿Olvidaste tu contraseña?</button>
+            </div>
+            <div class="relative group">
+              <div
+                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-outline group-focus-within:text-secondary transition-colors">
+                <span class="material-symbols-outlined">lock</span>
+              </div>
+              <input
+                class="block w-full pl-10 pr-10 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md placeholder:text-outline-variant/70"
+                id="password" placeholder="••••••••" required="" type="password" />
+              <button
+                class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline-variant hover:text-on-surface-variant transition-colors"
+                id="toggle-password" type="button">
+                <span class="material-symbols-outlined" id="toggle-password-icon">visibility</span>
+              </button>
+            </div>
+          </div>
+          <button
+            class="w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3.5 px-4 rounded-xl font-body-lg text-body-lg clinical-shadow hover:bg-on-secondary-fixed-variant active:scale-[0.98] transition-all group disabled:opacity-70 cursor-pointer"
+            id="login-submit" type="submit">
+            <span class="button-text">Iniciar Sesión</span>
+            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </button>
+          <div class="pt-4 text-center">
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              ¿No tienes una cuenta?
+              <button
+                class="font-label-md text-label-md text-secondary font-bold hover:text-on-secondary-fixed-variant transition-all"
+                onclick="toggleRegistration(true)" type="button">Regístrate aquí</button>
+            </p>
+          </div>
+        </form>
+        <div
+          class="bg-surface-container-low/50 px-lg py-4 border-t border-outline-variant/20 flex items-center justify-center gap-4">
+          <div class="flex items-center gap-1.5 text-outline text-label-sm font-label-sm">
+            <span class="material-symbols-outlined text-[18px]">verified_user</span>
+            <span>Conexión Segura SSL</span>
+          </div>
+          <div class="w-1 h-1 rounded-full bg-outline-variant"></div>
+          <div class="flex items-center gap-1.5 text-outline text-label-sm font-label-sm">
+            <span class="material-symbols-outlined text-[18px]">gpp_good</span>
+            <span>Protección de Datos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Card -->
+      <div
+        class="w-full max-w-md bg-surface-card rounded-xl clinical-shadow border border-outline-variant/30 overflow-hidden relative z-10 hidden-section transition-all duration-300"
+        id="register-section">
+        <div class="pt-10 pb-6 px-lg text-center">
+          <h1
+            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-xs">
+            Crear Cuenta</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Únase al portal de salud nacional</p>
+        </div>
+        <form class="px-lg pb-10 space-y-md" id="register-form">
+          <div class="space-y-xs">
+            <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="reg-dni">Documento de Identidad
+              (DNI)</label>
+            <input
+              class="block w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md"
+              id="reg-dni" maxlength="8" placeholder="8 dígitos" required="" type="text"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+          </div>
+          <div class="space-y-xs">
+            <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="reg-name">Nombre
+              Completo</label>
+            <input
+              class="block w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md"
+              id="reg-name" placeholder="Nombres y Apellidos" required="" type="text" />
+          </div>
+          <div class="space-y-xs">
+            <label class="font-label-md text-label-md text-on-surface-variant ml-1" for="reg-phone">Teléfono de
+              Contacto</label>
+            <input
+              class="block w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md text-body-md"
+              id="reg-phone" placeholder="987 654 321" required="" type="tel" />
+          </div>
+          <button
+            class="w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3.5 px-4 rounded-xl font-body-lg text-body-lg clinical-shadow hover:bg-on-secondary-fixed-variant active:scale-[0.98] transition-all cursor-pointer"
+            type="submit">
+            Registrarse Ahora
+          </button>
+          <div class="pt-4 text-center">
+            <button
+              class="font-label-md text-label-md text-secondary hover:text-on-secondary-fixed-variant transition-all cursor-pointer"
+              onclick="toggleRegistration(false)" type="button">Volver al Inicio de Sesión</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Admin Toggle Area -->
+      <div class="mt-8 z-10 w-full max-w-md" id="admin-access-container">
+        <button
+          class="w-full group flex items-center justify-between p-4 bg-surface-container-high/60 hover:bg-surface-container-high border border-outline-variant/30 rounded-xl transition-all clinical-shadow cursor-pointer"
+          id="admin-cta-btn"
+          onclick="document.getElementById('admin-cta-btn').classList.add('hidden'); document.getElementById('admin-login-form-container').classList.remove('hidden');">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+              <span class="material-symbols-outlined">admin_panel_settings</span>
+            </div>
+            <div class="text-left">
+              <h3 class="font-label-md text-label-md text-primary font-bold">Acceso Administrador</h3>
+              <p class="font-label-sm text-label-sm text-on-surface-variant">Gestión de red hospitalaria</p>
+            </div>
+          </div>
+          <span
+            class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">chevron_right</span>
+        </button>
+
+        <div
+          class="hidden bg-primary-container text-white p-6 rounded-xl border border-primary/20 clinical-shadow transition-all"
+          id="admin-login-form-container">
+          <div class="mb-6 flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-lg bg-on-primary-container text-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined">security</span>
+            </div>
+            <h3 class="font-headline-md text-headline-md text-white">Acceso Administrativo</h3>
+          </div>
+          <form class="space-y-4" id="admin-login-form">
+            <div class="space-y-1">
+              <label class="font-label-sm ml-1 text-white/90" for="admin-email">Correo institucional</label>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary">mail</span>
+                <input
+                  class="block w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-secondary/20 outline-none transition-all text-body-md"
+                  id="admin-email" placeholder="usuario@minsa.gob.pe" required="" type="email" />
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="font-label-sm ml-1 text-white/90" for="admin-pass">Contraseña</label>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary">lock</span>
+                <input
+                  class="block w-full pl-10 pr-10 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-secondary/20 outline-none transition-all text-body-md"
+                  id="admin-pass" placeholder="••••••••" required="" type="password" />
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="font-label-sm ml-1 text-white/90" for="admin-id">ID administrativo o código interno</label>
+              <div class="relative">
+                <span
+                  class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary">badge</span>
+                <input
+                  class="block w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface focus:ring-2 focus:ring-secondary/20 outline-none transition-all text-body-md"
+                  id="admin-id" placeholder="MINSA-1234" required="" type="text" />
+              </div>
+            </div>
+            <button
+              class="w-full flex items-center justify-center gap-2 bg-secondary text-white py-3 rounded-lg font-body-lg font-bold hover:bg-opacity-90 transition-opacity clinical-shadow mt-2 disabled:opacity-70 cursor-pointer"
+              id="admin-submit-btn" type="submit">
+              <span class="admin-button-text">Ingresar al Panel</span>
+            </button>
+            <div class="text-center pt-2">
+              <button class="font-label-sm underline text-white/80 hover:text-white transition-opacity cursor-pointer"
+                onclick="document.getElementById('admin-login-form-container').classList.add('hidden'); document.getElementById('admin-cta-btn').classList.remove('hidden');"
+                type="button">
+                Volver al inicio de sesión ciudadano
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Forgot Password -->
+    <div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-[100] hidden-section overflow-y-auto"
+      id="forgot-password-modal" role="dialog">
+      <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+        <div aria-hidden="true" class="fixed inset-0 transition-opacity bg-on-background/40 backdrop-blur-sm"
+          onclick="hideModal('forgot-password-modal')"></div>
+        <span aria-hidden="true" class="hidden sm:inline-block sm:align-middle sm:h-screen">​</span>
+        <div
+          class="inline-block overflow-hidden text-left align-bottom transition-all transform bg-surface-card rounded-2xl shadow-xl sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+          <div class="px-6 pt-6 pb-4 sm:p-8 sm:pb-4">
+            <div class="sm:flex sm:items-start">
+              <div
+                class="flex items-center justify-center flex-shrink-0 w-12 h-12 mx-auto bg-primary-fixed rounded-full sm:mx-0 sm:h-10 sm:w-10">
+                <span class="material-symbols-outlined text-on-primary-fixed-variant">lock_reset</span>
+              </div>
+              <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left">
+                <h3 class="font-headline-md text-headline-md leading-6 text-primary" id="modal-title">¿Olvidaste tu
+                  contraseña?</h3>
+                <div class="mt-2">
+                  <p class="text-body-md text-on-surface-variant">Ingrese su DNI o correo electrónico asociado para
+                    enviarle un enlace de recuperación.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-6">
+              <label class="sr-only" for="recovery-input">DNI o Email</label>
+              <input
+                class="block w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all font-body-md"
+                id="recovery-input" placeholder="DNI o correo@ejemplo.com" type="text" />
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-surface-container-low/50 sm:px-8 sm:flex sm:flex-row-reverse gap-3">
+            <button
+              class="w-full sm:w-auto inline-flex justify-center px-6 py-2.5 bg-secondary text-on-secondary font-label-md rounded-lg hover:bg-on-secondary-fixed-variant transition-colors clinical-shadow"
+              onclick="handleRecovery()" type="button">Enviar enlace</button>
+            <button
+              class="mt-3 w-full sm:w-auto sm:mt-0 inline-flex justify-center px-6 py-2.5 bg-surface-container-high text-on-surface-variant font-label-md rounded-lg hover:bg-surface-dim transition-colors"
+              onclick="hideModal('forgot-password-modal')" type="button">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer
+      class="bg-surface px-margin-mobile md:px-margin-tablet py-8 border-t border-outline-variant/30 relative z-10">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-label-md text-label-md text-primary font-bold">MINSA Salud</span>
+          <span class="text-outline-variant font-body-md">|</span>
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Ministerio de Salud del Perú</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            href="#">Términos y Condiciones</a>
+          <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            href="#">Privacidad</a>
+          <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-secondary transition-colors"
+            href="#">Ayuda</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- LOGICA DE INTERACCION Y CARGA -->
+  <script data-purpose="interaction-logic">
+    function handleAuthRedirect(role, url) {
+      sessionStorage.setItem('user_role', role);
+      window.location.href = url;
+    }
+
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('login-submit');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span class="loader"></span> Validando...';
+        }
+        setTimeout(() => { handleAuthRedirect('patient', 'home.html'); }, 1500);
+      });
+    }
+
+    const adminLoginForm = document.getElementById('admin-login-form');
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('admin-submit-btn');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span class="loader border-white"></span> Validando...';
+        }
+        setTimeout(() => { handleAuthRedirect('admin', 'dashboardA.html'); }, 1500);
+      });
+    }
+
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+
+    if (togglePasswordBtn && passwordInput && toggleIcon) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        toggleIcon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const skeleton = document.getElementById('skeleton-screen');
+      const mainContent = document.getElementById('main-content');
+
+      setTimeout(() => {
+        if (skeleton) skeleton.classList.add('opacity-0');
+        if (mainContent) {
+          mainContent.classList.remove('hidden');
+          setTimeout(() => {
+            mainContent.classList.remove('opacity-0');
+            mainContent.classList.add('opacity-100');
+            setTimeout(() => { if (skeleton) skeleton.style.display = 'none'; }, 500);
+          }, 50);
+        }
+      }, 1800);
+    });
+
+    function toggleRegistration(show) {
+      const loginSection = document.getElementById('login-section');
+      const registerSection = document.getElementById('register-section');
+      if (loginSection && registerSection) {
+        if (show) {
+          loginSection.classList.add('hidden-section');
+          registerSection.classList.remove('hidden-section');
+        } else {
+          loginSection.classList.remove('hidden-section');
+          registerSection.classList.add('hidden-section');
+        }
+      }
+    }
+
+    function showModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden-section');
+    }
+
+    function hideModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden-section');
+    }
+
+    function handleRecovery() {
+      const recoveryInput = document.getElementById('recovery-input');
+      if (recoveryInput) {
+        const input = recoveryInput.value;
+        if (input.trim() === '') {
+          alert('Por favor, ingrese su DNI o correo electrónico.');
+          return;
+        }
+        alert('Se ha enviado un enlace de recuperación a: ' + input);
+        hideModal('forgot-password-modal');
+      }
+    }
+  </script>
+</body>
+
+</html>

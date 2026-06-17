@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Citas - MINSA</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "warning-amber": "#f59e0b",
+                        "secondary-fixed-dim": "#4fdbc8",
+                        "secondary-container": "#6df5e1",
+                        "on-secondary-fixed-variant": "#005048",
+                        "primary-container": "#0f766e",
+                        "on-tertiary-fixed-variant": "#72361b",
+                        "success-emerald": "#10b981",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-container": "#a3faef",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed-dim": "#80d5cb",
+                        "info-sky": "#0ea5e9",
+                        "error-rose": "#e11d48",
+                        "surface-container": "#e5eeff",
+                        "on-surface": "#0b1c30",
+                        "surface-tint": "#006a63",
+                        "error-container": "#ffdad6",
+                        "surface-background": "#f8fafc",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#00201c",
+                        "primary": "#005c55",
+                        "on-primary-fixed": "#00201d",
+                        "on-primary-fixed-variant": "#00504a",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f8f9ff",
+                        "tertiary-fixed": "#ffdbce",
+                        "outline": "#6e7977",
+                        "tertiary-container": "#9c573a",
+                        "on-tertiary-container": "#ffe5db",
+                        "tertiary-fixed-dim": "#ffb598",
+                        "primary-fixed": "#9cf2e8",
+                        "secondary-fixed": "#71f8e4",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006b5f",
+                        "surface-card": "#ffffff",
+                        "outline-variant": "#bdc9c6",
+                        "surface": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#006f64",
+                        "inverse-primary": "#80d5cb",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary": "#7f4025",
+                        "on-tertiary-fixed": "#370e00",
+                        "on-surface-variant": "#3e4947"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "2xl": "22px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "label-lg": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0 10px 30px -5px rgba(15, 118, 110, 0.05);
+        }
+
+        .date-chip-active {
+            background-color: #0f766e;
+            color: white !important;
+            transform: scale(1.05);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .view-content {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+        }
+
+        .view-hidden {
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            display: none;
+        }
+
+        #toast {
+            transform: translateY(100px);
+            transition: transform 0.3s ease-out;
+        }
+
+        #toast.show {
+            transform: translateY(0);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-day:hover:not(.empty) {
+            background-color: #f1f5f9;
+        }
+
+        .calendar-day.selected {
+            background-color: #005c55;
+            color: white;
+        }
+
+        .calendar-day.has-appointment::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            width: 4px;
+            height: 4px;
+            background-color: #0f766e;
+            border-radius: 50%;
+        }
+
+        .calendar-day.selected.has-appointment::after {
+            background-color: white;
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-surface-background text-on-surface antialiased min-h-screen pb-28 md:pb-32 overflow-x-hidden">
+    <div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[200] bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-lg flex items-center gap-2 pointer-events-none opacity-0"
+        id="toast">
+        <span class="material-symbols-outlined text-success-emerald">check_circle</span>
+        <span class="font-label-lg" id="toast-message">Cita confirmada con éxito</span>
+    </div>
+    <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm hidden"
+        id="reprogramModal">
+        <div
+            class="bg-surface-card w-full max-w-sm rounded-2xl p-6 shadow-2xl clinical-shadow border border-outline-variant">
+            <h3 class="font-headline-sm text-on-surface mb-2">Reprogramar Cita</h3>
+            <p class="font-body-sm text-on-surface-variant mb-6">Seleccione una nueva fecha y hora para la atención del
+                paciente.</p>
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="block font-label-md text-on-surface-variant mb-1">Nueva Fecha</label>
+                    <input
+                        class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary text-body-md"
+                        id="repro-date" type="date" value="2026-05-27" />
+                </div>
+                <div>
+                    <label class="block font-label-md text-on-surface-variant mb-1">Nueva Hora</label>
+                    <input
+                        class="w-full rounded-lg border-outline-variant focus:border-primary focus:ring-primary text-body-md"
+                        id="repro-time" type="time" value="10:00" />
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button
+                    class="flex-1 py-2.5 font-label-lg border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                    onclick="closeModal()">Cancelar</button>
+                <button
+                    class="flex-1 py-2.5 font-label-lg bg-primary text-on-primary rounded-lg hover:bg-primary-container transition-colors"
+                    onclick="confirmReprogram()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+    <header
+        class="bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline shadow-sm sticky top-0 z-50">
+        <div
+            class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-stack-sm max-w-container-max mx-auto">
+            <div class="flex items-center gap-stack-md">
+                <div
+                    class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+                    <img alt="Clinician Profile" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpTp3FBYQDRcrcz3loIKbGJc-KjGZcxymEcBDwiMYmzC-E35qIMhTx49gr3D2Rc8H2k4ObXC-qP5RRph6mJ8uODBFvVdod1KF1g0PdUO67cuv4abYRl50skYoM_yf4Pkv8PwoOe-7UixETGbBhSqBaBGZbByhtbG7FwKQoG5bvcoKonE6GRsWAWcYGL56t33bmjChCmDDpI5n6XsOnwR_zWjQC2CG8dSlTW6NEhmaZxMO5_1RKyU_T-dOeY_viGqdPUIPOZ5tEMpAr" />
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">MINSA -
+                        Sistema Inteligente</h1>
+                    <span class="font-label-md text-label-md text-on-surface-variant">Gestión de Citas</span>
+                </div>
+            </div>
+            <button
+                class="p-2 rounded-full hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors">
+                <span class="material-symbols-outlined text-primary">settings</span>
+            </button>
+        </div>
+    </header>
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md relative">
+        <div class="view-content" id="dailyView">
+            <section class="mb-stack-lg">
+                <div class="flex items-center justify-between mb-stack-sm">
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface" id="current-month-display">Mayo 2026
+                    </h2>
+                    <button
+                        class="flex items-center gap-1 text-primary font-label-lg hover:opacity-80 transition-opacity"
+                        onclick="toggleCalendarView()">
+                        <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                        Ver Calendario Completo
+                    </button>
+                </div>
+                <div class="flex gap-stack-sm overflow-x-auto pb-2 no-scrollbar" id="date-selector">
+                </div>
+            </section>
+            <section class="grid grid-cols-3 gap-stack-sm mb-stack-lg">
+                <div
+                    class="bg-surface-card p-stack-md rounded-2xl clinical-shadow border-l-4 border-warning-amber transition-transform hover:scale-[1.02]">
+                    <span class="font-label-sm text-on-surface-variant block mb-1">Citas Pendientes</span>
+                    <span class="font-headline-md text-on-surface" id="pendingCounter">12</span>
+                </div>
+                <div
+                    class="bg-surface-card p-stack-md rounded-2xl clinical-shadow border-l-4 border-info-sky transition-transform hover:scale-[1.02]">
+                    <span class="font-label-sm text-on-surface-variant block mb-1">Confirmadas</span>
+                    <span class="font-headline-md text-on-surface" id="confirmedCounter">28</span>
+                </div>
+                <div
+                    class="bg-surface-card p-stack-md rounded-2xl clinical-shadow border-l-4 border-success-emerald transition-transform hover:scale-[1.02]">
+                    <span class="font-label-sm text-on-surface-variant block mb-1">Completadas</span>
+                    <span class="font-headline-md text-on-surface" id="completedCounter">45</span>
+                </div>
+            </section>
+            <section class="space-y-stack-md" id="appointment-list-container">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface">Solicitudes <span class=""
+                            id="filter-date-text">para el 27 Mayo</span></h3>
+                    <span
+                        class="font-label-md text-primary bg-primary-container/10 px-2 py-1 rounded-lg">Recientes</span>
+                </div>
+                <div class="space-y-stack-md" id="appointments-list">
+                </div>
+            </section>
+        </div>
+        <div class="view-content view-hidden" id="monthlyView">
+            <section class="bg-surface-card rounded-2xl clinical-shadow border border-outline-variant p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex flex-col">
+                        <h2 class="font-headline-md text-on-surface">Calendario</h2>
+                        <span class="font-body-sm text-on-surface-variant">Seleccione un día para ver la agenda</span>
+                    </div>
+                    <button
+                        class="p-2 bg-surface-container rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                        onclick="toggleCalendarView()">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div class="mb-4 flex items-center justify-center gap-4">
+                    <span class="material-symbols-outlined text-outline cursor-not-allowed">chevron_left</span>
+                    <h3 class="font-headline-sm text-on-surface min-w-[120px] text-center">Mayo 2026</h3>
+                    <span class="material-symbols-outlined text-outline cursor-not-allowed">chevron_right</span>
+                </div>
+                <div class="calendar-grid mb-2">
+                    <div class="text-center font-label-md text-on-surface-variant py-2">Dom</div>
+                    <div class="text-center font-label-md text-on-surface-variant py-2">Lun</div>
+                    <div class="text-center font-label-md text-on-surface-variant py-2">Mar</div>
+                    <div class="text-center font-label-md text-on-surface-variant py-2">Mié</div>
+                    <div class="text-center font-label-md text-on-surface-variant py-2">Jue</div>
+                    <div class="text-center font-label-md text-on-surface-variant py-2">Vie</div>
+                    <div class="text-center font-label-md text-on-surface-variant py-2">Sáb</div>
+                </div>
+                <div class="calendar-grid gap-1" id="calendar-days-container">
+                </div>
+                <div class="mt-8 flex gap-4 text-label-md text-on-surface-variant">
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                        <span class="">Seleccionado</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+                        <span class="">Con Citas</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="fixed bottom-0 left-0 w-full z-50 px-4 pb-4 md:pb-6 pointer-events-none">
+        <nav
+            class="max-w-[600px] mx-auto w-full bg-white/80 backdrop-blur-xl border border-outline-variant/30 shadow-[0_8px_32px_rgba(0,0,0,0.1)] rounded-2xl md:rounded-3xl flex items-stretch justify-between p-1.5 md:p-2 pointer-events-auto">
+            <a class="flex flex-1 flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 group"
+                href="index.html">
+                <i class="ti ti-layout-grid text-xl md:text-2xl group-hover:scale-110 transition-transform"></i>
+                <span class="font-label-sm mt-1">Dashboard</span>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center py-2 px-1 rounded-xl bg-primary text-on-primary shadow-sm transition-all duration-200"
+                href="citasA.html">
+                <i class="ti ti-calendar text-xl md:text-2xl"></i>
+                <span class="font-label-sm font-bold mt-1">Citas</span>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 group"
+                href="inventarioA.html">
+                <i class="ti ti-package text-xl md:text-2xl group-hover:scale-110 transition-transform"></i>
+                <span class="font-label-sm mt-1">Inventario</span>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 group relative"
+                href="alertasA.html">
+                <i class="ti ti-bell text-xl md:text-2xl group-hover:scale-110 transition-transform"></i>
+                <span class="font-label-sm mt-1">Alertas</span>
+                <span class="absolute top-2 right-1/4 w-2 h-2 bg-error-rose rounded-full border border-white"></span>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 group"
+                href="reportesA.html">
+                <i class="ti ti-chart-bar text-xl md:text-2xl group-hover:scale-110 transition-transform"></i>
+                <span class="font-label-sm mt-1">Reportes</span>
+            </a>
+            <a class="flex flex-1 flex-col items-center justify-center py-2 px-1 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 group"
+                href="perfilA.html">
+                <i class="ti ti-user text-xl md:text-2xl group-hover:scale-110 transition-transform"></i>
+                <span class="font-label-sm mt-1">Perfil</span>
+            </a>
+        </nav>
+    </footer>
+    <script>
+        let pendingCount = 12;
+        let confirmedCount = 28;
+        let completedCount = 45;
+        let selectedDate = 27;
+        let currentMonth = 'Mayo';
+        let currentView = 'daily';
+
+        const appointmentsData = [
+            { id: 1, name: 'Carlos Mendoza', age: 42, reason: 'Chequeo General', date: 27, monthLabel: 'Mayo', time: '09:30 AM', status: 'Pendiente' },
+            { id: 2, name: 'Elena Rodriguez', age: 29, reason: 'Seguimiento Tratamiento', date: 27, monthLabel: 'Mayo', time: '11:00 AM', status: 'Pendiente' },
+            { id: 3, name: 'Carlos Ortiz', age: 65, reason: 'Consulta Cardiología', date: 28, monthLabel: 'Mayo', time: '08:45 AM', status: 'Pendiente' },
+            { id: 4, name: 'Ana Belén', age: 34, reason: 'Pediatría', date: 29, monthLabel: 'Mayo', time: '10:15 AM', status: 'Pendiente' },
+            { id: 5, name: 'Juan Pérez', age: 50, reason: 'Dermatología', date: 30, monthLabel: 'Mayo', time: '04:00 PM', status: 'Pendiente' },
+            { id: 6, name: 'María Garcia', age: 28, reason: 'Prenatal', date: 31, monthLabel: 'Mayo', time: '09:00 AM', status: 'Confirmada' },
+            { id: 7, name: 'Roberto Gómez', age: 55, reason: 'Gastroenterología', date: 1, monthLabel: 'Junio', time: '10:30 AM', status: 'Pendiente' },
+            { id: 8, name: 'Sofía Lara', age: 7, reason: 'Vacunación', date: 27, monthLabel: 'Mayo', time: '02:15 PM', status: 'Pendiente' },
+            { id: 9, name: 'Luis Torres', age: 12, reason: 'Control', date: 2, monthLabel: 'Junio', time: '11:30 AM', status: 'Pendiente' }
+        ];
+
+        function updateUI() {
+            document.getElementById('pendingCounter').innerText = pendingCount;
+            document.getElementById('confirmedCounter').innerText = confirmedCount;
+            document.getElementById('completedCounter').innerText = completedCount;
+            renderAppointments();
+            renderDateSelector();
+            renderMonthlyCalendar();
+        }
+
+        function toggleCalendarView() {
+            const daily = document.getElementById('dailyView');
+            const monthly = document.getElementById('monthlyView');
+
+            if (currentView === 'daily') {
+                daily.classList.add('view-hidden');
+                setTimeout(() => {
+                    daily.style.display = 'none';
+                    monthly.style.display = 'block';
+                    setTimeout(() => {
+                        monthly.classList.remove('view-hidden');
+                    }, 50);
+                }, 400);
+                currentView = 'monthly';
+            } else {
+                monthly.classList.add('view-hidden');
+                setTimeout(() => {
+                    monthly.style.display = 'none';
+                    daily.style.display = 'block';
+                    setTimeout(() => {
+                        daily.classList.remove('view-hidden');
+                    }, 50);
+                }, 400);
+                currentView = 'daily';
+            }
+        }
+
+        function renderDateSelector() {
+            const selector = document.getElementById('date-selector');
+            selector.innerHTML = '';
+            const days = [
+                { d: 27, l: 'Mié', m: 'Mayo' }, { d: 28, l: 'Jue', m: 'Mayo' }, { d: 29, l: 'Vie', m: 'Mayo' },
+                { d: 30, l: 'Sáb', m: 'Mayo' }, { d: 31, l: 'Dom', m: 'Mayo' }, { d: 1, l: 'Lun', m: 'Junio' },
+                { d: 2, l: 'Mar', m: 'Junio' }
+            ];
+
+            days.forEach(day => {
+                const isActive = day.d === selectedDate && (selectedDate > 10 ? day.m === 'Mayo' : day.m === 'Junio');
+                const chip = document.createElement('button');
+                chip.className = `date-chip flex flex-col items-center justify-center min-w-[56px] py-3 rounded-xl clinical-shadow transition-all ${isActive ? 'date-chip-active' : 'bg-surface-card border border-outline-variant hover:bg-surface-container-low'}`;
+                chip.onclick = () => filterByDate(day.d, day.m);
+                chip.innerHTML = `
+                <span class="font-label-md ${isActive ? 'opacity-80' : 'text-on-surface-variant'}">${day.l}</span>
+                <span class="font-headline-sm ${isActive ? '' : 'text-on-surface'}">${day.d}</span>
+            `;
+                selector.appendChild(chip);
+            });
+        }
+
+        function renderMonthlyCalendar() {
+            const container = document.getElementById('calendar-days-container');
+            container.innerHTML = '';
+            const offset = 5;
+            const totalDays = 31;
+
+            for (let i = 0; i < offset; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'calendar-day empty';
+                container.appendChild(empty);
+            }
+
+            for (let d = 1; d <= totalDays; d++) {
+                const dayEl = document.createElement('div');
+                const hasAppts = appointmentsData.some(a => a.date === d && a.monthLabel === 'Mayo');
+                const isSelected = d === selectedDate && currentMonth === 'Mayo';
+
+                dayEl.className = `calendar-day relative font-label-lg ${isSelected ? 'selected' : 'text-on-surface'} ${hasAppts ? 'has-appointment' : ''}`;
+                dayEl.innerText = d;
+
+                dayEl.onclick = () => {
+                    filterByDate(d, 'Mayo');
+                    if (currentView === 'monthly') {
+                        toggleCalendarView();
+                    }
+                };
+
+                container.appendChild(dayEl);
+            }
+        }
+
+        function renderAppointments() {
+            const list = document.getElementById('appointments-list');
+            const filtered = appointmentsData.filter(a => a.date === selectedDate && a.monthLabel === currentMonth);
+
+            list.innerHTML = '';
+
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                <div class="py-12 flex flex-col items-center justify-center text-on-surface-variant opacity-60">
+                    <span class="material-symbols-outlined text-6xl mb-2">event_busy</span>
+                    <p class="font-body-md">No hay citas para este día</p>
+                </div>
+            `;
+                return;
+            }
+
+            filtered.forEach(app => {
+                const card = document.createElement('div');
+                card.className = `appointment-card transition-all duration-300 bg-surface-card p-stack-md rounded-2xl clinical-shadow border border-outline-variant ${app.status === 'Confirmada' ? 'bg-info-sky/5 ring-1 ring-info-sky/30' : ''}`;
+                card.innerHTML = `
+                <div class="flex items-start gap-stack-md mb-stack-md">
+                    <div class="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined text-[32px]">person</span>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-headline-sm text-on-surface">${app.name}</h4>
+                            <span class="status-badge ${app.status === 'Pendiente' ? 'bg-warning-amber/10 text-warning-amber' : 'bg-info-sky/10 text-info-sky'} font-label-md px-2 py-0.5 rounded-full">${app.status}</span>
+                        </div>
+                        <p class="font-body-sm text-on-surface-variant">${app.age} años • ${app.reason}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-stack-sm mb-stack-md text-on-surface-variant">
+                    <div class="flex items-center gap-1 bg-surface-container rounded-lg px-2 py-1">
+                        <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                        <span class="font-label-md">${app.date} de ${app.monthLabel}, 2026</span>
+                    </div>
+                    <div class="flex items-center gap-1 bg-surface-container rounded-lg px-2 py-1">
+                        <span class="material-symbols-outlined text-[18px]">schedule</span>
+                        <span class="font-label-md">${app.time}</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-stack-sm">
+                    <button class="py-2.5 px-4 rounded-lg bg-primary text-on-primary font-label-lg transition-all hover:bg-primary-container active:scale-95 disabled:opacity-50 disabled:pointer-events-none" 
+                            onclick="handleAccept(${app.id})" ${app.status === 'Confirmada' ? 'disabled' : ''}>
+                        ${app.status === 'Confirmada' ? 'Confirmada' : 'Aceptar'}
+                    </button>
+                    <button class="py-2.5 px-4 rounded-lg border border-primary text-primary font-label-lg transition-all hover:bg-primary/5 active:scale-95 ${app.status === 'Confirmada' ? 'opacity-50 pointer-events-none' : ''}" 
+                            onclick="openReprogram(${app.id})">
+                        Reprogramar
+                    </button>
+                </div>
+            `;
+                list.appendChild(card);
+            });
+        }
+
+        function filterByDate(day, month) {
+            selectedDate = day;
+            currentMonth = month || 'Mayo';
+            document.getElementById('filter-date-text').innerText = `para el ${day} ${currentMonth}`;
+            updateUI();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('show', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('show', 'opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        function handleAccept(id) {
+            const app = appointmentsData.find(a => a.id === id);
+            if (app && app.status === 'Pendiente') {
+                app.status = 'Confirmada';
+                pendingCount--;
+                confirmedCount++;
+                showToast('Cita confirmada con éxito');
+                updateUI();
+            }
+        }
+
+        let activeReprogramId = null;
+        function openReprogram(id) {
+            activeReprogramId = id;
+            document.getElementById('repro-date').value = '2026-05-27';
+            document.getElementById('reprogramModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('reprogramModal').classList.add('hidden');
+            activeReprogramId = null;
+        }
+
+        function confirmReprogram() {
+            const app = appointmentsData.find(a => a.id === activeReprogramId);
+            if (app) {
+                showToast('Cita reprogramada correctamente');
+                closeModal();
+                updateUI();
+            }
+        }
+
+        updateUI();
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!document.getElementById('reprogramModal').classList.contains('hidden')) closeModal();
+                if (currentView === 'monthly') toggleCalendarView();
+            }
+        });
+    </script>
+</body>
+
+</html>

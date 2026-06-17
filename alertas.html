@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Alertas - MINSA Salud</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface": "#faf9fe",
+                        "secondary-container": "#5e97fe",
+                        "surface-dim": "#dad9de",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-fixed": "#ffdad7",
+                        "success": "#2D8A39",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "background": "#faf9fe",
+                        "success-container": "#002809",
+                        "on-primary-fixed-variant": "#2e457a",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "surface-bright": "#faf9fe",
+                        "surface-container-low": "#f4f3f8",
+                        "on-success-container": "#009e3d",
+                        "primary-container": "#00327d",
+                        "tertiary-container": "#4c0005",
+                        "surface-variant": "#e3e2e7",
+                        "tertiary": "#210001",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#475d93",
+                        "secondary-fixed": "#d8e2ff",
+                        "outline": "#757780",
+                        "on-secondary-fixed": "#001a41",
+                        "secondary": "#095bbf",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#1a1c1f",
+                        "surface-container": "#eeedf2",
+                        "on-primary-container": "#7287c1",
+                        "surface-card": "#FFFFFF",
+                        "on-surface-variant": "#44464f",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "on-secondary-fixed-variant": "#004494",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-secondary-container": "#002f6a",
+                        "on-background": "#1a1c1f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000924",
+                        "inverse-primary": "#b1c5ff",
+                        "outline-variant": "#c4c6d3",
+                        "on-primary-fixed": "#001946",
+                        "surface-container-high": "#e8e7ec",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary-container": "#fc4042",
+                        "surface-container-highest": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "margin-tablet": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "subtitle-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "subtitle-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease forwards;
+        }
+
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple-effect {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen">
+
+    <header
+        class="fixed top-0 w-full h-[64px] z-50 bg-surface/90 dark:bg-surface-container/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+        <div
+            class="flex items-center justify-between px-margin-mobile md:px-margin-tablet h-full w-full max-w-7xl mx-auto relative">
+
+            <div id="skeleton-navbar"
+                class="flex items-center justify-between w-full animate-pulse absolute left-0 px-margin-mobile md:px-margin-tablet">
+                <div class="flex items-center gap-md">
+                    <div class="w-10 h-10 rounded-full bg-outline-variant/30"></div>
+                    <div class="h-6 bg-outline-variant/30 w-24 rounded"></div>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-outline-variant/30"></div>
+            </div>
+
+            <div id="content-navbar"
+                class="flex items-center justify-between w-full opacity-0 pointer-events-none transition-opacity duration-300">
+                <div class="flex items-center gap-md">
+                    <div
+                        class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant/20">
+                        <img alt="MINSA Logo" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuATG6yWu7DltN8xeckTSpbhlXbfI6YENqRSyDFNBuaEOvhQg3CzC3NjtwYWX_tXtfcmObqvolEu6YW-8u9nL3qafC4xPZCyuYzG1O7YY40qzaCEcGV8aA14n7Ryeo1uAgzwUUxP2WJxs4Br2b7IOG8EP93oGNu2ex-6IVXwhMzEoyKua8sMi7WRotLsndjvOYqRqWpWwvBtsTsLAAY--2XhZj31ZO7Y4h3Rlnqrs3mBDjR07mkQ8iNHkOCDhuFnsUl_0GW_XA4CWtQh" />
+                    </div>
+                    <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Alertas
+                    </h1>
+                </div>
+                <button
+                    class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:scale-95 ripple"
+                    id="notification-bell">
+                    <span class="material-symbols-outlined text-primary">notifications</span>
+                    <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"
+                        id="notif-badge"></span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="pt-[80px] pb-[100px] px-margin-mobile md:px-margin-tablet max-w-7xl mx-auto space-y-lg">
+
+        <div class="relative min-h-[62px]">
+            <div id="skeleton-header" class="animate-pulse space-y-xs absolute inset-0">
+                <div class="h-4 bg-outline-variant/30 w-24 rounded"></div>
+                <div class="h-8 bg-outline-variant/30 w-64 rounded-lg"></div>
+            </div>
+            <div id="content-header" class="opacity-0 pointer-events-none transition-opacity duration-300">
+                <p class="font-label-md text-label-md text-on-surface-variant">Estado de hoy</p>
+                <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface"
+                    id="summary-text">
+                    Tienes <span id="pending-count">2</span> avisos pendientes
+                </h2>
+            </div>
+        </div>
+
+        <section class="space-y-md">
+            <div class="flex items-center justify-between">
+                <h3 id="title-reminders"
+                    class="font-subtitle-lg text-subtitle-lg text-on-surface/20 animate-pulse select-none">Próximos
+                    recordatorios</h3>
+                <span id="toggle-reminders-btn"
+                    class="hidden font-label-md text-label-md text-secondary font-semibold cursor-pointer hover:underline"
+                    onclick="toggleExtraReminders()">Ver todos</span>
+            </div>
+
+            <div class="relative min-h-[190px]">
+                <div id="skeleton-reminders" class="grid grid-cols-1 md:grid-cols-2 gap-md absolute w-full">
+                    <div
+                        class="bg-surface-card rounded-xl p-md border border-outline-variant/20 flex gap-md items-start animate-pulse shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+                        <div class="w-12 h-12 rounded-full bg-outline-variant/30 shrink-0"></div>
+                        <div class="flex-1 space-y-sm">
+                            <div class="flex justify-between items-center">
+                                <div class="h-5 bg-outline-variant/30 w-20 rounded-full"></div>
+                                <div class="h-4 bg-outline-variant/30 w-14 rounded"></div>
+                            </div>
+                            <div class="h-6 bg-outline-variant/30 w-2/3 rounded"></div>
+                            <div class="h-4 bg-outline-variant/30 w-full rounded"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-card rounded-xl p-md border border-outline-variant/20 flex gap-md items-start animate-pulse shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+                        <div class="w-12 h-12 rounded-full bg-outline-variant/30 shrink-0"></div>
+                        <div class="flex-1 space-y-sm">
+                            <div class="flex justify-between items-center">
+                                <div class="h-5 bg-outline-variant/30 w-24 rounded-full"></div>
+                                <div class="h-4 bg-outline-variant/30 w-14 rounded"></div>
+                            </div>
+                            <div class="h-6 bg-outline-variant/30 w-1/2 rounded"></div>
+                            <div class="h-4 bg-outline-variant/30 w-full rounded"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-md opacity-0 pointer-events-none transition-opacity duration-300"
+                    id="reminders-container">
+                    <div class="reminder-card bg-surface-card rounded-xl p-md shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/20 flex gap-md items-start group hover:shadow-md transition-all duration-300"
+                        id="reminder-1">
+                        <div
+                            class="icon-bg w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-secondary">medication</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <span
+                                    class="time-badge font-label-sm text-label-sm text-secondary-container bg-on-secondary-container/10 px-2 py-0.5 rounded-full"
+                                    id="badge-1">En 15 min</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">08:00 AM</span>
+                            </div>
+                            <h4 class="font-body-lg text-body-lg text-on-surface mt-xs">Amoxicilina 500mg</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Tomar con abundante agua
+                                después del desayuno.</p>
+                            <button
+                                class="action-btn mt-md w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-all ripple"
+                                onclick="markAsTaken('1')">Marcar como tomado</button>
+                        </div>
+                    </div>
+                    <div class="reminder-card bg-surface-card rounded-xl p-md shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/20 flex gap-md items-start group hover:shadow-md transition-all duration-300"
+                        id="reminder-2">
+                        <div
+                            class="icon-bg w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-on-primary-container">water_drop</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <span
+                                    class="time-badge font-label-sm text-label-sm text-on-primary-container bg-primary-container/10 px-2 py-0.5 rounded-full"
+                                    id="badge-2">Cada 2 horas</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">10:00 AM</span>
+                            </div>
+                            <h4 class="font-body-lg text-body-lg text-on-surface mt-xs">Hidratación</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Recordatorio para beber
+                                250ml de agua pura.</p>
+                            <button
+                                class="action-btn mt-md w-full border border-outline text-secondary py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-all ripple"
+                                onclick="snooze('2')">Posponer 15m</button>
+                        </div>
+                    </div>
+                    <div class="hidden reminder-card bg-surface-card rounded-xl p-md shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/20 flex gap-md items-start group hover:shadow-md transition-all duration-300"
+                        id="reminder-3">
+                        <div
+                            class="icon-bg w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-secondary">medication</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <span
+                                    class="time-badge font-label-sm text-label-sm text-secondary-container bg-on-secondary-container/10 px-2 py-0.5 rounded-full"
+                                    id="badge-3">Próximo</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">12:00 PM</span>
+                            </div>
+                            <h4 class="font-body-lg text-body-lg text-on-surface mt-xs">Paracetamol 500mg</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Dosis programada para el
+                                mediodía.</p>
+                            <button
+                                class="action-btn mt-md w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-all ripple"
+                                onclick="markAsTaken('3')">Marcar como tomado</button>
+                        </div>
+                    </div>
+                    <div class="hidden reminder-card bg-surface-card rounded-xl p-md shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/20 flex gap-md items-start group hover:shadow-md transition-all duration-300"
+                        id="reminder-4">
+                        <div
+                            class="icon-bg w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-on-tertiary-fixed">pill</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start">
+                                <span
+                                    class="time-badge font-label-sm text-label-sm text-on-tertiary-fixed bg-tertiary-fixed/30 px-2 py-0.5 rounded-full"
+                                    id="badge-4">Programado</span>
+                                <span class="font-label-sm text-label-sm text-on-surface-variant">02:00 PM</span>
+                            </div>
+                            <h4 class="font-body-lg text-body-lg text-on-surface mt-xs">Vitamina C</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-xs">Refuerzo diario del
+                                sistema inmune.</p>
+                            <button
+                                class="action-btn mt-md w-full bg-secondary text-on-secondary py-2 rounded-lg font-label-md text-label-md active:scale-95 transition-all ripple"
+                                onclick="markAsTaken('4')">Marcar como tomado</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-md">
+            <h3 id="title-notices"
+                class="font-subtitle-lg text-subtitle-lg text-on-surface/20 animate-pulse select-none">Avisos
+                importantes</h3>
+
+            <div class="relative min-h-[88px]">
+                <div id="skeleton-notice"
+                    class="bg-outline-variant/10 w-full h-[88px] rounded-xl animate-pulse absolute"></div>
+
+                <div id="content-notice"
+                    class="opacity-0 pointer-events-none transition-opacity duration-300 absolute w-full">
+                    <div class="bg-error-container/10 border-l-4 border-error p-md rounded-r-xl flex items-center gap-md hover:bg-error-container/20 transition-colors cursor-pointer ripple"
+                        onclick="openRecipeModal()">
+                        <span class="material-symbols-outlined text-error"
+                            style="font-variation-settings: 'FILL' 1;">warning</span>
+                        <div class="flex-1">
+                            <h4 class="font-body-lg text-body-lg text-on-error-container font-semibold">Receta por
+                                vencer</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Atorvastatina 20mg (30 tabs) -
+                                Vence el 26 de Octubre. Médico: Dr. Ramírez.</p>
+                        </div>
+                        <button class="p-2 rounded-full hover:bg-error-container/20">
+                            <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-md">
+            <h3 id="title-appointments"
+                class="font-subtitle-lg text-subtitle-lg text-on-surface/20 animate-pulse select-none">Citas próximas
+            </h3>
+
+            <div class="relative min-h-[176px]">
+                <div id="skeleton-appointments" class="space-y-base absolute w-full">
+                    <div
+                        class="bg-surface-card border border-outline-variant/20 p-md rounded-xl animate-pulse h-[84px]">
+                    </div>
+                    <div
+                        class="bg-surface-card border border-outline-variant/20 p-md rounded-xl animate-pulse h-[84px]">
+                    </div>
+                </div>
+
+                <div id="content-appointments"
+                    class="opacity-0 pointer-events-none transition-opacity duration-300 space-y-base w-full absolute">
+                    <div class="bg-surface-card border border-outline-variant/30 p-md rounded-xl flex items-center gap-md shadow-sm hover:bg-surface-container-low transition-all cursor-pointer ripple"
+                        onclick="openAppointmentModal('cardiologia')">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-tertiary-fixed flex flex-col items-center justify-center shrink-0">
+                            <span class="font-label-sm text-label-sm text-on-tertiary-fixed font-bold">OCT</span>
+                            <span class="font-headline-md text-headline-md text-on-tertiary-fixed -mt-1">24</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Cardiología - Dr. Flores
+                            </h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Mañana, 09:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface-card border border-outline-variant/30 p-md rounded-xl flex items-center gap-md shadow-sm hover:bg-surface-container-low transition-all cursor-pointer ripple"
+                        onclick="openAppointmentModal('odontologia')">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-primary-fixed flex flex-col items-center justify-center shrink-0">
+                            <span class="font-label-sm text-label-sm text-on-primary-fixed font-bold">OCT</span>
+                            <span class="font-headline-md text-headline-md text-on-primary-fixed -mt-1">28</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-body-lg text-body-lg text-on-surface font-semibold">Odontología - Dra. Soto
+                            </h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant">28 Oct, 11:00 AM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-md pt-40 md:pt-48">
+            <h3 id="title-article"
+                class="font-subtitle-lg text-subtitle-lg text-on-surface/20 animate-pulse select-none">Consejos de salud
+            </h3>
+
+            <div class="relative min-h-[220px]">
+                <div id="skeleton-article"
+                    class="w-full aspect-[16/9] md:aspect-[21/9] bg-outline-variant/20 rounded-2xl animate-pulse absolute">
+                </div>
+
+                <div id="content-article"
+                    class="opacity-0 pointer-events-none transition-opacity duration-300 absolute w-full rounded-2xl overflow-hidden aspect-[16/9] md:aspect-[21/9] group cursor-pointer">
+                    <img alt="Prevención del Dengue"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuABB8e-wGR1Rr9lvCNtrfkvjkYbpi5ETOADaNs8bvRQVKiLG1QgA4P0985-A32jZyS2tqP7TyBTp-2oYXtCbb5B39IyOijqbefOt1BclK3mTDIgLA3OY1DWfjtE4hWesvbxFN70qoLOxZSVLG1vBiqdtgNr8rFduAP46k-GcVGjqbPInqx_61Ex8GFAxNZnbkAzQfKwuFyRH_Q9FmhkgjK3Ek9QCDMhZRXaN4am9wO0ehHnevfuBIMamd3-khZYqi8qzyfNlszrREvv" />
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-lg">
+                        <span
+                            class="inline-block bg-success text-on-secondary px-3 py-1 rounded-full font-label-sm text-label-sm w-fit mb-base">Campaña
+                            Nacional</span>
+                        <h4 class="font-headline-md text-headline-md text-white mb-xs">Prevención del Dengue</h4>
+                        <p class="font-body-md text-body-md text-white/90">Elimina los criaderos de zancudos en casa.
+                            Tapa, lava y voltea recipientes con agua.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="fixed inset-0 z-[100] hidden flex items-center justify-center p-margin-mobile" id="modal-recipe">
+        <div class="absolute inset-0 modal-backdrop" onclick="closeModal('modal-recipe')"></div>
+        <div class="relative w-full max-w-md bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up"
+            style="animation-duration: 0.3s;">
+            <div
+                class="p-lg bg-error-container/10 border-b border-outline-variant/30 flex items-center justify-between">
+                <h3 class="font-headline-md text-headline-md text-on-error-container">Detalles de Receta</h3>
+                <button
+                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors"
+                    onclick="closeModal('modal-recipe')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-lg space-y-md">
+                <div class="flex items-start gap-md">
+                    <div class="w-12 h-12 rounded-full bg-error-container/20 flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-error">medication</span>
+                    </div>
+                    <div>
+                        <h4 class="font-body-lg font-bold text-on-surface">Atorvastatina 20mg (30 tabs)</h4>
+                        <p class="font-body-md text-on-surface-variant">Dosis: 1 tableta diaria por la noche.</p>
+                    </div>
+                </div>
+                <button
+                    class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md font-bold hover:bg-primary-container transition-colors ripple"
+                    onclick="closeModal('modal-recipe'); showSnackbar('Solicitud de renovación enviada', 'task_alt')">Renovar
+                    Receta</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 z-[100] hidden flex items-center justify-center p-margin-mobile" id="modal-appointment">
+        <div class="absolute inset-0 modal-backdrop" onclick="closeModal('modal-appointment')"></div>
+        <div class="relative w-full max-w-md bg-surface-container-lowest rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up"
+            style="animation-duration: 0.3s;">
+            <div
+                class="p-lg bg-primary-container/10 border-b border-outline-variant/30 flex items-center justify-between">
+                <h3 class="font-headline-md text-headline-md text-primary" id="appt-title">Detalle de Cita</h3>
+                <button
+                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors"
+                    onclick="closeModal('modal-appointment')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="p-lg space-y-md">
+                <div class="flex items-start gap-md">
+                    <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-on-primary" id="appt-icon">calendar_month</span>
+                    </div>
+                    <div>
+                        <h4 class="font-body-lg font-bold text-on-surface" id="appt-doctor">Dr. Flores</h4>
+                        <p class="font-body-md text-on-surface-variant" id="appt-specialty">Cardiología</p>
+                    </div>
+                </div>
+                <div class="flex gap-md">
+                    <button
+                        class="flex-1 border border-outline text-on-surface py-3 rounded-xl font-label-md transition-colors ripple"
+                        onclick="closeModal('modal-appointment')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[60] bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-10 flex items-center gap-md"
+        id="snackbar">
+        <span class="material-symbols-outlined text-success" id="snackbar-icon">check_circle</span>
+        <span class="font-label-md" id="snackbar-msg">Acción completada</span>
+    </div>
+
+    <nav
+        class="fixed bottom-0 w-full h-[80px] z-50 pb-safe bg-surface/90 dark:bg-surface-container/90 backdrop-blur-md border-t border-outline-variant/30 shadow-lg">
+        <div class="w-full h-full max-w-7xl mx-auto relative flex items-center">
+
+            <div id="skeleton-tabs" class="absolute inset-0 flex justify-around items-center px-base animate-pulse">
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+            </div>
+
+            <div id="content-tabs"
+                class="w-full flex justify-around items-center px-base opacity-0 pointer-events-none transition-opacity duration-300">
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 ripple cursor-pointer"
+                    onclick="Maps('home.html')">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="font-label-sm text-label-sm mt-1">Inicio</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 ripple cursor-pointer"
+                    onclick="Maps('medica.html')">
+                    <span class="material-symbols-outlined">medication</span>
+                    <span class="font-label-sm text-label-sm mt-1">Medicinas</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 ripple cursor-pointer"
+                    onclick="Maps('citas.html')">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                    <span class="font-label-sm text-label-sm mt-1">Citas</span>
+                </a>
+                <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 ripple cursor-pointer"
+                    onclick="Maps('alertas.html')">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+                    <span class="font-label-sm text-label-sm mt-1">Alertas</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 ripple cursor-pointer"
+                    onclick="Maps('perfil.html')">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="font-label-sm text-label-sm mt-1">Perfil</span>
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <script>
+        function Maps(url) { window.location.href = url; }
+        let completedReminders = 0; let isExpanded = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll(".ripple").forEach(el => el.addEventListener("click", createRipple));
+
+            const bell = document.getElementById('notification-bell');
+            const badge = document.getElementById('notif-badge');
+            if (bell) {
+                bell.addEventListener('click', () => {
+                    badge.classList.toggle('hidden');
+                    showSnackbar(badge.classList.contains('hidden') ? 'Notificaciones silenciadas' : 'Notificaciones activadas', 'notifications');
+                });
+            }
+
+            // CONTROL CENTRALIZADO DE ESQUELETOS (1.5s)
+            setTimeout(() => {
+                // 1. Ocultar todos los Skeletons
+                document.getElementById('skeleton-navbar').classList.add('hidden');
+                document.getElementById('skeleton-header').classList.add('hidden');
+                document.getElementById('skeleton-reminders').classList.add('hidden');
+                document.getElementById('skeleton-notice').classList.add('hidden');
+                document.getElementById('skeleton-appointments').classList.add('hidden');
+                document.getElementById('skeleton-article').classList.add('hidden');
+                document.getElementById('skeleton-tabs').classList.add('hidden');
+
+                // 2. Corregir y Limpiar Textos Estáticos de los Títulos
+                ['title-reminders', 'title-notices', 'title-appointments', 'title-article'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.className = "font-subtitle-lg text-subtitle-lg text-on-surface";
+                });
+
+                // 3. Renderizado y Opacidades de Contenido Real
+                revealElement('content-navbar');
+                revealElement('content-header');
+                revealElement('reminders-container');
+                revealElement('content-notice');
+                revealElement('content-appointments');
+                revealElement('content-article');
+                revealElement('content-tabs');
+
+                document.getElementById('toggle-reminders-btn').classList.remove('hidden');
+                updateStats();
+            }, 1500);
+        });
+
+        function revealElement(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove('opacity-0', 'pointer-events-none');
+                el.classList.add('opacity-100', 'animate-fade-in-up');
+            }
+        }
+
+        function createRipple(event) {
+            const button = event.currentTarget; const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight); const radius = diameter / 2;
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple-effect");
+            const ripple = button.getElementsByClassName("ripple-effect")[0]; if (ripple) { ripple.remove(); }
+            button.appendChild(circle);
+        }
+
+        function showSnackbar(message, icon = 'check_circle') {
+            const snackbar = document.getElementById('snackbar');
+            document.getElementById('snackbar-msg').textContent = message;
+            document.getElementById('snackbar-icon').textContent = icon;
+            snackbar.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            snackbar.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                snackbar.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                snackbar.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        function toggleExtraReminders() {
+            const extraReminders = [document.getElementById('reminder-3'), document.getElementById('reminder-4')];
+            isExpanded = !isExpanded;
+            extraReminders.forEach(reminder => {
+                if (isExpanded) { reminder.classList.remove('hidden'); reminder.classList.add('flex', 'animate-fade-in-up'); }
+                else { reminder.classList.add('hidden'); reminder.classList.remove('flex', 'animate-fade-in-up'); }
+            });
+            event.currentTarget.textContent = isExpanded ? 'Ver menos' : 'Ver todos';
+        }
+
+        function markAsTaken(id) {
+            const card = document.getElementById(`reminder-${id}`);
+            const btn = card.querySelector('.action-btn');
+            if (btn.innerText === 'Tomado') return;
+            card.classList.add('opacity-60', 'grayscale-[0.5]');
+            btn.innerText = 'Tomado'; btn.className = 'action-btn mt-md w-full bg-success text-on-secondary py-2 rounded-lg font-label-md text-label-md pointer-events-none';
+            completedReminders++; updateStats();
+        }
+
+        function snooze(id) {
+            const badge = document.getElementById(`badge-${id}`);
+            badge.innerText = 'En 30 min';
+            showSnackbar('Recordatorio pospuesto 15 minutos', 'schedule');
+        }
+
+        function updateStats() {
+            const summaryText = document.getElementById('summary-text');
+            let currentPending = 3 - completedReminders;
+            if (currentPending > 0) summaryText.innerHTML = `Tienes <span id="pending-count">${currentPending}</span> avisos pendientes`;
+            else summaryText.innerHTML = '¡Todo al día! <span class="material-symbols-outlined text-success align-middle ml-1">verified</span>';
+        }
+
+        function openRecipeModal() { document.getElementById('modal-recipe').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+        function openAppointmentModal(type) { document.getElementById('modal-appointment').classList.remove('hidden'); document.body.classList.add('overflow-hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.body.classList.remove('overflow-hidden'); }
+    </script>
+</body>
+
+</html>

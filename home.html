@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>MINSA Salud - Portal del Paciente</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a", "surface": "#faf9fe", "secondary-container": "#5e97fe",
+                        "surface-dim": "#dad9de", "on-tertiary-fixed": "#410004", "tertiary-fixed": "#ffdad7",
+                        "success": "#2D8A39", "error-container": "#ffdad6", "on-secondary": "#ffffff",
+                        "background": "#faf9fe", "success-container": "#002809", "on-primary-fixed-variant": "#2e457a",
+                        "on-primary": "#ffffff", "inverse-on-surface": "#f1f0f5", "on-tertiary-fixed-variant": "#930013",
+                        "surface-bright": "#faf9fe", "surface-container-low": "#f4f3f8", "on-success-container": "#009e3d",
+                        "primary-container": "#001e52", "tertiary-container": "#4c0005", "surface-variant": "#e3e2e7",
+                        "tertiary": "#210001", "on-tertiary": "#ffffff", "surface-tint": "#475d93",
+                        "secondary-fixed": "#d8e2ff", "outline": "#757780", "on-secondary-fixed": "#001a41",
+                        "secondary": "#095bbf", "primary-fixed": "#dae2ff", "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#1a1c1f", "surface-container": "#eeedf2", "on-primary-container": "#7d9eee",
+                        "surface-card": "#FFFFFF", "on-surface-variant": "#44464f", "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b1c5ff", "on-secondary-fixed-variant": "#004494", "tertiary-fixed-dim": "#ffb3ad",
+                        "on-secondary-container": "#002f6a", "on-background": "#1a1c1f", "surface-container-lowest": "#ffffff",
+                        "primary": "#000924", "inverse-primary": "#b1c5ff", "outline-variant": "#c4c6d3",
+                        "on-primary-fixed": "#001946", "surface-container-high": "#e8e7ec", "error": "#ba1a1a",
+                        "inverse-surface": "#2f3034", "on-tertiary-container": "#fc4042", "surface-container-highest": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px", "sm": "8px", "xs": "4px", "margin-mobile": "16px", "gutter": "16px",
+                        "xl": "32px", "margin-tablet": "32px", "md": "16px", "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"], "headline-lg": ["Inter"], "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"], "label-md": ["Inter"], "headline-xl": ["Inter"],
+                        "subtitle-lg": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "subtitle-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Modal Animation */
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .modal-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .modal-hidden .modal-content {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen">
+
+    <!-- ================= ESQUELETO DE CARGA (SKELETON SCREEN) ================= -->
+    <!-- Fielmente estructurado basándose en el diseño analizado de image_cd9ec7.png -->
+    <div id="skeleton-screen"
+        class="fixed inset-0 z-[200] bg-surface overflow-y-auto pb-[80px] pt-[64px] hide-scrollbar transition-opacity duration-300">
+        <!-- Navbar Esqueleto -->
+        <div
+            class="fixed top-0 w-full h-[64px] bg-surface border-b border-outline-variant/30 flex items-center justify-between px-margin-mobile max-w-7xl mx-auto left-0 right-0">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-surface-container-highest animate-pulse"></div>
+                <div class="w-32 h-6 bg-surface-container-highest rounded-lg animate-pulse"></div>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-surface-container-highest animate-pulse"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet py-lg space-y-md">
+            <!-- Sección Saludo Esqueleto -->
+            <div class="flex justify-between items-center py-2">
+                <div class="space-y-2 w-2/3">
+                    <div class="w-3/4 h-7 bg-surface-container-highest rounded-lg animate-pulse"></div>
+                    <div class="w-1/2 h-4 bg-surface-container-highest rounded animate-pulse"></div>
+                </div>
+                <div class="hidden md:block w-36 h-10 bg-surface-container-highest rounded-xl animate-pulse"></div>
+            </div>
+
+            <!-- Sección Alerta Esqueleto (Bloque crítico de renovación) -->
+            <div
+                class="w-full h-20 bg-surface-container-highest rounded-xl border border-outline-variant/20 flex items-center justify-between p-md">
+                <div class="flex items-center gap-3 w-3/4">
+                    <div class="w-10 h-10 rounded-full bg-surface-dim/50 shrink-0 animate-pulse"></div>
+                    <div class="space-y-2 w-full">
+                        <div class="w-1/3 h-4 bg-surface-dim/50 rounded animate-pulse"></div>
+                        <div class="w-5/6 h-3 bg-surface-dim/50 rounded animate-pulse"></div>
+                    </div>
+                </div>
+                <div class="w-20 h-8 bg-surface-dim/50 rounded-lg animate-pulse"></div>
+            </div>
+
+            <!-- Sección Grid de 3 Tarjetas de Estado (Medicinas, Próxima Toma, Cita) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div
+                    class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-[160px] flex flex-col justify-between">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container-highest animate-pulse"></div>
+                        <div class="w-14 h-4 bg-surface-container-highest rounded-full animate-pulse"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-8 h-8 bg-surface-container-highest rounded animate-pulse"></div>
+                        <div class="w-28 h-4 bg-surface-container-highest rounded animate-pulse"></div>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-[160px] flex flex-col justify-between">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container-highest animate-pulse"></div>
+                        <div class="w-20 h-5 bg-surface-container-highest rounded-full animate-pulse"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-16 h-8 bg-surface-container-highest rounded animate-pulse"></div>
+                        <div class="w-36 h-4 bg-surface-container-highest rounded animate-pulse"></div>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-[160px] flex flex-col justify-between">
+                    <div class="flex justify-between items-start">
+                        <div class="w-10 h-10 rounded-lg bg-surface-container-highest animate-pulse"></div>
+                        <div class="w-16 h-4 bg-surface-container-highest rounded-full animate-pulse"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="w-20 h-8 bg-surface-container-highest rounded animate-pulse"></div>
+                        <div class="w-32 h-4 bg-surface-container-highest rounded animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subencabezado de Cumplimiento -->
+            <div class="flex justify-between items-center pt-2">
+                <div class="w-48 h-5 bg-surface-container-highest rounded animate-pulse"></div>
+                <div class="w-24 h-4 bg-surface-container-highest rounded animate-pulse"></div>
+            </div>
+
+            <!-- Lista de Cumplimiento (4 Filas Continuas de image_cd9ec7.png) -->
+            <div class="space-y-sm">
+                <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 flex items-center gap-md">
+                    <div class="w-12 h-12 rounded-full bg-surface-container-highest shrink-0 animate-pulse"></div>
+                    <div class="flex-grow space-y-2">
+                        <div class="w-1/3 h-5 bg-surface-container-highest rounded animate-pulse"></div>
+                        <div class="w-1/4 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                    </div>
+                    <div class="text-right space-y-2">
+                        <div class="w-10 h-4 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                        <div class="w-12 h-3 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                    </div>
+                </div>
+                <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 flex items-center gap-md">
+                    <div class="w-12 h-12 rounded-full bg-surface-container-highest shrink-0 animate-pulse"></div>
+                    <div class="flex-grow space-y-2">
+                        <div class="w-1/4 h-5 bg-surface-container-highest rounded animate-pulse"></div>
+                        <div class="w-1/3 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                    </div>
+                    <div class="text-right space-y-2">
+                        <div class="w-10 h-4 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                        <div class="w-12 h-3 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                    </div>
+                </div>
+                <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 flex items-center gap-md">
+                    <div class="w-12 h-12 rounded-full bg-surface-container-highest shrink-0 animate-pulse"></div>
+                    <div class="flex-grow space-y-2">
+                        <div class="w-1/3 h-5 bg-surface-container-highest rounded animate-pulse"></div>
+                        <div class="w-1/5 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                    </div>
+                    <div class="text-right space-y-2">
+                        <div class="w-10 h-4 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                        <div class="w-12 h-3 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                    </div>
+                </div>
+                <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 flex items-center gap-md">
+                    <div class="w-12 h-12 rounded-full bg-surface-container-highest shrink-0 animate-pulse"></div>
+                    <div class="flex-grow space-y-2">
+                        <div class="w-1/4 h-5 bg-surface-container-highest rounded animate-pulse"></div>
+                        <div class="w-1/4 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                    </div>
+                    <div class="text-right space-y-2">
+                        <div class="w-10 h-4 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                        <div class="w-12 h-3 bg-surface-container-highest rounded ml-auto animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Título Recomendaciones -->
+            <div class="w-40 h-5 bg-surface-container-highest rounded animate-pulse pt-2"></div>
+
+            <!-- Grid de Recomendaciones Inferiores (2 Columnas) -->
+            <div class="grid grid-cols-2 gap-md">
+                <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-24 space-y-2">
+                    <div class="w-12 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                    <div class="w-5/6 h-4 bg-surface-container-highest rounded animate-pulse"></div>
+                    <div class="w-2/3 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                </div>
+                <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-24 space-y-2">
+                    <div class="w-12 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                    <div class="w-3/4 h-4 bg-surface-container-highest rounded animate-pulse"></div>
+                    <div class="w-1/2 h-3 bg-surface-container-highest rounded animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Bar Navegación Inferior Esqueleto -->
+        <div
+            class="fixed bottom-0 w-full h-[80px] bg-surface border-t border-outline-variant/30 flex justify-around items-center left-0 right-0">
+            <div class="w-12 h-8 rounded-full bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+        </div>
+    </div>
+    <!-- ========================================================================= -->
+
+    <nav class="fixed top-0 w-full h-[64px] z-40 bg-surface/90 glass-nav border-b border-outline-variant/30 shadow-sm">
+        <div
+            class="flex items-center justify-between px-margin-mobile md:px-margin-tablet w-full max-w-7xl mx-auto h-full">
+            <div class="flex items-center gap-base">
+                <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+                    <img alt="MINSA Logo" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfZWolvm1oaRbK4oeESogwWbMDMgBxq--DSEkvZXVPJGvJyD3pgcRUNYr0rv5xV1QILOJmUHOikiHKIdCqKausSfivDpPxOyE9_175Vw1pKZj8paERs_uqzTW_qFnPgBHyDe757JnwmW3qWutpaZyQy8P5q--yTVJwllEwWAtAUchIY8kTJOTXb7s6bqBg28rSP4ALXO0JD6gwFafCTJ2eQy8KaFkNURmePyLaJ6WcZO-HqxKWZ5v1_CbjXuOsOUKoFO6RaRPNAYBa" />
+                </div>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary">MINSA Salud</h1>
+            </div>
+            <div class="flex items-center gap-md">
+                <button aria-label="Notificaciones"
+                    class="material-symbols-outlined text-primary p-xs hover:bg-surface-container-low rounded-full transition-all active:scale-90">notifications</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-[64px] pb-[80px] max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet">
+        <header class="py-lg animate-in fade-in slide-in-from-top-4 duration-700">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2
+                        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+                        ¡Buenos días, Carlos M!</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Tu salud está bajo control hoy.</p>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex items-center gap-sm bg-surface-container-low px-md py-sm rounded-xl">
+                        <span class="material-symbols-outlined text-success">verified_user</span>
+                        <span class="font-label-md text-label-md text-on-surface-variant">Cuenta Verificada</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="mb-lg">
+            <div
+                class="bg-error-container text-on-error-container p-md rounded-xl flex items-center gap-md border border-error/10 clinical-shadow animate-pulse">
+                <div class="w-12 h-12 rounded-full bg-on-error/20 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-error"
+                        style="font-variation-settings: 'FILL' 1;">warning</span>
+                </div>
+                <div class="flex-grow">
+                    <h3 class="font-label-md text-label-md font-bold">Renovación Crítica</h3>
+                    <p class="font-label-sm text-label-sm">Tu receta de Enalapril vence en 48 horas. Solicita una
+                        renovación para evitar interrupciones.</p>
+                </div>
+                <button
+                    class="bg-error text-on-error px-md py-xs rounded-lg font-label-md text-label-md shadow-sm active:scale-95 hover:brightness-110 transition-all"
+                    onclick="window.location.href='medica.html'">Gestionar</button>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-md mb-lg">
+            <div onclick="window.location.href='medica.html'"
+                class="bg-surface-card p-md rounded-xl clinical-shadow border border-outline-variant/30 flex flex-col justify-between h-[160px] group hover:border-secondary/30 transition-all cursor-pointer active:bg-surface-container-low">
+                <div class="flex justify-between items-start">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">medication</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm text-success flex items-center gap-xs">
+                        <span class="w-2 h-2 rounded-full bg-success"></span> Al día
+                    </span>
+                </div>
+                <div>
+                    <p class="font-headline-xl text-headline-xl text-primary">4</p>
+                    <p class="font-label-md text-label-md text-on-surface-variant">Medicamentos activos</p>
+                </div>
+            </div>
+            <div
+                class="bg-surface-card p-md rounded-xl clinical-shadow border border-outline-variant/30 flex flex-col justify-between h-[160px] group hover:border-secondary/30 transition-all cursor-pointer active:bg-surface-container-low">
+                <div class="flex justify-between items-start">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-tertiary-fixed/30 flex items-center justify-center text-on-tertiary-container">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">schedule</span>
+                    </div>
+                    <span
+                        class="font-label-sm text-label-sm text-on-tertiary-container bg-tertiary-fixed px-sm py-xs rounded-full">Próxima
+                        toma</span>
+                </div>
+                <div>
+                    <p class="font-headline-xl text-headline-xl text-primary">14:00</p>
+                    <p class="font-label-md text-label-md text-on-surface-variant">Paracetamol 500mg</p>
+                </div>
+            </div>
+            <div
+                class="bg-surface-card p-md rounded-xl clinical-shadow border border-outline-variant/30 flex flex-col justify-between h-[160px] group hover:border-secondary/30 transition-all cursor-pointer active:bg-surface-container-low">
+                <div class="flex justify-between items-start">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm text-on-primary-container">En 12 días</span>
+                </div>
+                <div>
+                    <p class="font-headline-xl text-headline-xl text-primary">24 Nov</p>
+                    <p class="font-label-md text-label-md text-on-surface-variant">Cardiología - Dr. Ruiz</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-lg">
+            <div class="flex items-center justify-between mb-md">
+                <h3 class="font-subtitle-lg text-subtitle-lg text-primary">Cumplimiento de Medicación</h3>
+                <button
+                    class="text-secondary font-label-md text-label-md flex items-center gap-xs hover:underline hover:opacity-80 active:scale-95 transition-all"
+                    id="viewHistoryBtn">Ver Historial <span
+                        class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+            </div>
+            <div class="space-y-sm">
+                <div
+                    class="bg-surface-card p-md rounded-xl border border-outline-variant/30 clinical-shadow flex items-center gap-md hover:bg-surface-container-low transition-all cursor-pointer active:scale-[0.98]">
+                    <div class="w-12 h-12 rounded-full bg-success-container/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-success-container">check_circle</span>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="font-body-lg text-body-lg text-primary">Metformina 850mg</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Mañana (08:00) • Tomada</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md text-label-md text-success font-bold">100%</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Semanal</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-card p-md rounded-xl border border-outline-variant/30 clinical-shadow flex items-center gap-md hover:bg-surface-container-low transition-all cursor-pointer active:scale-[0.98]">
+                    <div class="w-12 h-12 rounded-full bg-secondary-container/10 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-secondary">pending</span>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="font-body-lg text-body-lg text-primary">Enalapril 10mg</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Tarde (14:00) • Pendiente</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md text-label-md text-secondary font-bold">92%</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Semanal</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-card p-md rounded-xl border border-outline-variant/30 clinical-shadow flex items-center gap-md hover:bg-surface-container-low transition-all cursor-pointer active:scale-[0.98]">
+                    <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center">
+                        <span class="material-symbols-outlined text-outline">upcoming</span>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="font-body-lg text-body-lg text-primary">Atorvastatina 20mg</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Noche (21:00) • Próxima</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md text-label-md text-on-surface-variant font-bold">85%</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Semanal</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-card p-md rounded-xl border border-outline-variant/30 clinical-shadow flex items-center gap-md hover:bg-surface-container-low transition-all cursor-pointer active:scale-[0.98]">
+                    <div class="w-12 h-12 rounded-full bg-tertiary-fixed/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-tertiary-container">schedule</span>
+                    </div>
+                    <div class="flex-grow">
+                        <p class="font-body-lg text-body-lg text-primary">Paracetamol 500mg</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Tarde (14:00) • Programada</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-label-md text-label-md text-on-surface-variant font-bold">95%</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Semanal</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-lg overflow-hidden">
+            <h3 class="font-subtitle-lg text-subtitle-lg text-primary mb-md">Recomendaciones para ti</h3>
+            <div class="flex gap-md overflow-x-auto hide-scrollbar pb-sm">
+                <div
+                    class="min-w-[280px] bg-primary-container text-on-primary rounded-xl p-md relative overflow-hidden group cursor-pointer hover:brightness-110 active:scale-[0.98] transition-all">
+                    <div class="relative z-10">
+                        <span
+                            class="bg-white/20 text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded-full mb-base inline-block">Nutrición</span>
+                        <h4 class="font-body-lg text-body-lg font-bold mb-xs">Reduce el sodio en tu dieta</h4>
+                        <p class="font-label-sm text-label-sm opacity-80">Ideal para pacientes con Enalapril activo.</p>
+                    </div>
+                    <span
+                        class="material-symbols-outlined absolute bottom-[-10px] right-[-10px] text-white/10 text-[80px]">restaurant</span>
+                </div>
+                <div
+                    class="min-w-[280px] bg-secondary text-on-secondary rounded-xl p-md relative overflow-hidden group cursor-pointer hover:brightness-110 active:scale-[0.98] transition-all">
+                    <div class="relative z-10">
+                        <span
+                            class="bg-white/20 text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded-full mb-base inline-block">Actividad</span>
+                        <h4 class="font-body-lg text-body-lg font-bold mb-xs">Caminata de 30 minutos</h4>
+                        <p class="font-label-sm text-label-sm opacity-80">Mantén tu corazón saludable hoy.</p>
+                    </div>
+                    <span
+                        class="material-symbols-outlined absolute bottom-[-10px] right-[-10px] text-white/10 text-[80px]">directions_walk</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav
+        class="fixed bottom-0 w-full h-[80px] z-40 pb-safe bg-surface/90 glass-nav border-t border-outline-variant/30 shadow-lg">
+        <div class="flex justify-around items-center w-full h-full px-base max-w-7xl mx-auto">
+            <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-200"
+                href="home.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+                <span class="font-label-sm text-label-sm">Inicio</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-lg p-2 active:scale-90 transition-transform duration-200"
+                href="medica.html">
+                <span class="material-symbols-outlined">medication</span>
+                <span class="font-label-sm text-label-sm">Medicinas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-lg p-2 active:scale-90 transition-transform duration-200"
+                href="#">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <span class="font-label-sm text-label-sm">Citas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-lg p-2 active:scale-90 transition-transform duration-200"
+                href="#">
+                <span class="material-symbols-outlined">warning</span>
+                <span class="font-label-sm text-label-sm">Alertas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-lg p-2 active:scale-90 transition-transform duration-200"
+                href="login.html">
+                <span class="material-symbols-outlined">person</span>
+                <span class="font-label-sm text-label-sm">Perfil</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="fixed inset-0 z-50 flex items-end md:items-center justify-center modal-overlay modal-hidden bg-black/40 backdrop-blur-sm"
+        id="historyModal">
+        <div
+            class="bg-surface w-full max-w-md md:rounded-2xl rounded-t-2xl clinical-shadow overflow-hidden modal-content">
+            <div class="p-lg border-b border-outline-variant/30 flex items-center justify-between">
+                <h3 class="font-subtitle-lg text-subtitle-lg text-primary">Reporte Detallado</h3>
+                <button
+                    class="material-symbols-outlined text-on-surface-variant p-xs hover:bg-surface-container-low rounded-full transition-all active:scale-90"
+                    id="closeHistoryBtn">close</button>
+            </div>
+            <div class="p-lg space-y-lg">
+                <div class="grid grid-cols-2 gap-md">
+                    <div class="bg-surface-container-low p-md rounded-xl">
+                        <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Cumplimiento</p>
+                        <p class="font-headline-md text-headline-md text-success font-bold">92%</p>
+                    </div>
+                    <div class="bg-surface-container-low p-md rounded-xl">
+                        <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Tomas hoy</p>
+                        <p class="font-headline-md text-headline-md text-primary font-bold">3 / 4</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant mb-md flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[16px]">schedule</span> Última dosis: 8:00 AM
+                    </p>
+                    <div class="space-y-sm">
+                        <div class="flex items-center justify-between p-sm border-b border-outline-variant/20">
+                            <div class="flex items-center gap-md">
+                                <span class="material-symbols-outlined text-success text-[20px]">check_circle</span>
+                                <span class="font-body-md text-body-md text-primary">Paracetamol</span>
+                            </div>
+                            <span
+                                class="font-label-sm text-label-sm text-success bg-success/10 px-sm py-xs rounded-full">Tomado</span>
+                        </div>
+                        <div class="flex items-center justify-between p-sm border-b border-outline-variant/20">
+                            <div class="flex items-center gap-md">
+                                <span class="material-symbols-outlined text-secondary text-[20px]">pending</span>
+                                <span class="font-body-md text-body-md text-primary">Ibuprofeno</span>
+                            </div>
+                            <span
+                                class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-sm py-xs rounded-full">Pendiente</span>
+                        </div>
+                        <div class="flex items-center justify-between p-sm">
+                            <div class="flex items-center gap-md">
+                                <span class="material-symbols-outlined text-error text-[20px]">cancel</span>
+                                <span class="font-body-md text-body-md text-primary">Vitamina C</span>
+                            </div>
+                            <span
+                                class="font-label-sm text-label-sm text-error bg-error/10 px-sm py-xs rounded-full">Omitido</span>
+                        </div>
+                    </div>
+                </div>
+                <button
+                    class="w-full bg-primary text-on-primary py-md rounded-xl font-label-md text-label-md hover:brightness-125 active:scale-95 transition-all"
+                    id="closeHistoryBtn2">Cerrar Reporte</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONTROL DEL CICLO DE VIDA DEL ESQUELETO ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const skeletonScreen = document.getElementById('skeleton-screen');
+
+            // Simulación de delay de red / renderizado (1.4 segundos)
+            setTimeout(() => {
+                skeletonScreen.classList.add('opacity-0');
+                // Se retira del árbol de renderizado del DOM de forma limpia una vez finaliza el fade-out
+                setTimeout(() => {
+                    skeletonScreen.remove();
+                }, 300);
+            }, 1400);
+        });
+
+        // Modal logic
+        const historyBtn = document.getElementById('viewHistoryBtn');
+        const historyModal = document.getElementById('historyModal');
+        const closeBtn = document.getElementById('closeHistoryBtn');
+        const closeBtn2 = document.getElementById('closeHistoryBtn2');
+
+        function openModal() {
+            historyModal.classList.remove('modal-hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            historyModal.classList.add('modal-hidden');
+            document.body.style.overflow = '';
+        }
+
+        if (historyBtn) historyBtn.addEventListener('click', openModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (closeBtn2) closeBtn2.addEventListener('click', closeModal);
+
+        // Close on click outside
+        if (historyModal) {
+            historyModal.addEventListener('click', (e) => {
+                if (e.target === historyModal) closeModal();
+            });
+        }
+
+        // Generic micro-interactions for touch feedback
+        document.querySelectorAll('.active\\:scale-95, .active\\:scale-90, .active\\:scale-\\[0\\.98\\]').forEach(el => {
+            el.addEventListener('touchstart', () => {
+                el.classList.add('brightness-90');
+            });
+            el.addEventListener('touchend', () => {
+                el.classList.remove('brightness-90');
+            });
+        });
+    </script>
+</body>
+
+</html>

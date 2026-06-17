@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Citas - MINSA Salud</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#2e457a",
+                        "on-primary-container": "#7287c1",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004494",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeedf2",
+                        "on-tertiary-fixed": "#410004",
+                        "on-background": "#1a1c1f",
+                        "surface-container-low": "#f4f3f8",
+                        "tertiary-container": "#4c0005",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "primary-container": "#00327d",
+                        "on-secondary-fixed": "#001a41",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "success": "#2D8A39",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-highest": "#e3e2e7",
+                        "surface-container-high": "#e8e7ec",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "primary": "#000924",
+                        "surface-variant": "#e3e2e7",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1a1c1f",
+                        "on-error-container": "#93000a",
+                        "surface": "#faf9fe",
+                        "on-success-container": "#009e3d",
+                        "secondary-container": "#5e97fe",
+                        "error": "#ba1a1a",
+                        "secondary": "#095bbf",
+                        "outline": "#757780",
+                        "on-tertiary-container": "#fc4042",
+                        "on-surface-variant": "#44464f",
+                        "inverse-surface": "#2f3034",
+                        "surface-bright": "#faf9fe",
+                        "inverse-on-surface": "#f1f0f5",
+                        "surface-tint": "#475d93",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-primary-fixed": "#001946",
+                        "outline-variant": "#c5c6d1",
+                        "tertiary-fixed": "#ffdad7",
+                        "surface-card": "#FFFFFF",
+                        "surface-dim": "#dad9de",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-secondary-container": "#002f6a",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b1c5ff",
+                        "success-container": "#002809",
+                        "background": "#faf9fe",
+                        "tertiary": "#210001"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-tablet": "32px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "subtitle-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "subtitle-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-xl": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .pill-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            transition: opacity 0.2s ease-out;
+        }
+
+        @keyframes pulse-soft {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+        }
+
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        body {
+            min-height: 100dvh;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+            width: calc(100% - 32px);
+            max-width: 400px;
+        }
+
+        .toast {
+            pointer-events: auto;
+            animation: toast-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .toast-out {
+            animation: toast-out 0.2s ease-in forwards;
+        }
+
+        @keyframes toast-out {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.95);
+            }
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            font-size: 0.875rem;
+            position: relative;
+        }
+
+        .calendar-day:hover:not(.disabled) {
+            background-color: #f4f3f8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-day.selected {
+            background-color: #001e52 !important;
+            color: white !important;
+            font-weight: 600;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 30, 82, 0.3);
+        }
+
+        .calendar-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .calendar-day.today::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 4px;
+            height: 4px;
+            background-color: currentColor;
+            border-radius: 50%;
+        }
+
+        .time-chip {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .time-chip:active {
+            transform: scale(0.95);
+        }
+
+        .time-chip.selected {
+            background-color: #001e52;
+            color: #dae2ff;
+            border-color: #001e52;
+        }
+
+        @keyframes pulse-skeleton {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .animate-pulse .bg-surface-container-high {
+            animation: pulse-skeleton 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background pb-[80px]">
+    <div class="toast-container" id="toast-container"></div>
+    <header
+        class="fixed top-0 w-full h-[64px] z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+        <div
+            class="flex items-center justify-between px-margin-mobile md:px-margin-tablet w-full max-w-7xl mx-auto h-full">
+            <div class="flex items-center gap-base">
+                <div
+                    class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+                    <img alt="MINSA Logo" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuClP8u0fJAAVc7763rYfY9S8qtNKi4LUWApjymHRPTHCyi4ioqLljcOh0BxdbRbIvKMWDC9jtNBdMcLiKIRvmlgKcRUpV-yFfflxUPO7cMFftyXvERH8B9wWKcawmTQa7vriaOtqnOJ1aspwkJmNUYBL3l-5M8D_NUQA-5KDwMw61or_FZhjLYvYuKuLKmpKi7vRs3GwkL5mpsctN_v6K1Br85vX-o1Fuj3THPSV3zRagNaUEkY_eW2fgzdDDPOzd3Z4x5uTV6n7AM-" />
+                </div>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary">MINSA Salud</h1>
+            </div>
+            <div class="flex items-center gap-md">
+                <button
+                    class="material-symbols-outlined text-primary p-2 hover:bg-surface-container-low rounded-full transition-colors active:scale-95">notifications</button>
+            </div>
+        </div>
+    </header>
+    <main class="pt-[80px] px-margin-mobile md:px-margin-tablet max-w-7xl mx-auto pb-lg">
+        <div class="sticky top-[64px] bg-background/95 backdrop-blur-sm z-40 py-md mb-md">
+            <div class="flex gap-md overflow-x-auto hide-scrollbar pb-xs">
+                <button
+                    class="whitespace-nowrap px-lg py-sm rounded-full font-label-md text-label-md transition-all active:scale-95 bg-primary text-on-primary shadow-md"
+                    id="tab-proximas" onclick="switchTab('proximas')">Próximas</button>
+                <button
+                    class="whitespace-nowrap px-lg py-sm rounded-full font-label-md text-label-md transition-all active:scale-95 bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
+                    id="tab-historial" onclick="switchTab('historial')">Historial</button>
+                <button
+                    class="whitespace-nowrap px-lg py-sm rounded-full font-label-md text-label-md transition-all active:scale-95 bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
+                    id="tab-canceladas" onclick="switchTab('canceladas')">Canceladas</button>
+            </div>
+        </div>
+        <div class="mb-lg">
+            <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs"
+                id="page-title">Mis Citas Médicas</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant" id="page-subtitle">Gestiona tus consultas y
+                seguimiento de salud.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md transition-opacity duration-200"
+            id="appointments-grid">
+            <div
+                class="skeleton-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col gap-md animate-pulse">
+                <div class="flex justify-between items-start">
+                    <div class="flex gap-md w-full">
+                        <div class="w-14 h-14 rounded-xl bg-surface-container-high shrink-0"></div>
+                        <div class="flex-1 space-y-2 pt-1">
+                            <div class="h-4 bg-surface-container-high rounded w-3/4"></div>
+                            <div class="h-6 bg-surface-container-high rounded-md w-1/2"></div>
+                        </div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high rounded-full w-24 shrink-0"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm bg-surface-container-lowest rounded-lg p-sm">
+                    <div class="h-5 bg-surface-container-high rounded w-5/6"></div>
+                    <div class="h-5 bg-surface-container-high rounded w-5/6"></div>
+                </div>
+                <div class="flex gap-sm">
+                    <div class="h-9 bg-surface-container-high rounded-lg flex-1"></div>
+                    <div class="h-9 bg-surface-container-high rounded-lg w-28"></div>
+                </div>
+            </div>
+
+            <div
+                class="skeleton-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col gap-md animate-pulse hidden md:flex">
+                <div class="flex justify-between items-start">
+                    <div class="flex gap-md w-full">
+                        <div class="w-14 h-14 rounded-xl bg-surface-container-high shrink-0"></div>
+                        <div class="flex-1 space-y-2 pt-1">
+                            <div class="h-4 bg-surface-container-high rounded w-3/4"></div>
+                            <div class="h-6 bg-surface-container-high rounded-md w-1/2"></div>
+                        </div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high rounded-full w-24 shrink-0"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm bg-surface-container-lowest rounded-lg p-sm">
+                    <div class="h-5 bg-surface-container-high rounded w-5/6"></div>
+                    <div class="h-5 bg-surface-container-high rounded w-5/6"></div>
+                </div>
+                <div class="flex gap-sm">
+                    <div class="h-9 bg-surface-container-high rounded-lg flex-1"></div>
+                    <div class="h-9 bg-surface-container-high rounded-lg w-28"></div>
+                </div>
+            </div>
+
+            <div
+                class="skeleton-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col gap-md animate-pulse hidden lg:flex">
+                <div class="flex justify-between items-start">
+                    <div class="flex gap-md w-full">
+                        <div class="w-14 h-14 rounded-xl bg-surface-container-high shrink-0"></div>
+                        <div class="flex-1 space-y-2 pt-1">
+                            <div class="h-4 bg-surface-container-high rounded w-3/4"></div>
+                            <div class="h-6 bg-surface-container-high rounded-md w-1/2"></div>
+                        </div>
+                    </div>
+                    <div class="h-6 bg-surface-container-high rounded-full w-24 shrink-0"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-sm bg-surface-container-lowest rounded-lg p-sm">
+                    <div class="h-5 bg-surface-container-high rounded w-5/6"></div>
+                    <div class="h-5 bg-surface-container-high rounded w-5/6"></div>
+                </div>
+                <div class="flex gap-sm">
+                    <div class="h-9 bg-surface-container-high rounded-lg flex-1"></div>
+                    <div class="h-9 bg-surface-container-high rounded-lg w-28"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="fixed inset-0 z-[600] hidden" id="prepare-modal">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('prepare-modal')"></div>
+        <div
+            class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-xl md:h-[90dvh] bg-surface md:rounded-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300 shadow-2xl">
+            <div
+                class="p-lg border-b border-outline-variant/30 flex justify-between items-center bg-primary text-on-primary">
+                <div class="flex items-center gap-md">
+                    <span class="material-symbols-outlined">clinical_notes</span>
+                    <h3 class="font-headline-md text-headline-md">Prepárate para tu Cita</h3>
+                </div>
+                <button
+                    class="material-symbols-outlined p-2 hover:bg-white/10 rounded-full transition-colors active:scale-95"
+                    onclick="closeModal('prepare-modal')">close</button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-lg space-y-xl bg-surface-container-lowest">
+                <div class="bg-white rounded-xl p-md border border-outline-variant/20 shadow-sm">
+                    <div class="flex gap-md">
+                        <div class="w-16 h-16 rounded-xl overflow-hidden">
+                            <img alt="Dr. Mendoza" class="w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida/ADBb0ug2I1h9-qoOa7hSFlh5r0irZ9DO_gzVRE_uz7_py6Pn3ns4T9E6b2iKwl6rPIddj9_DNDPKoRzK1cLKdHPHBy82iy7w54gZAIdSEkoaw74xDCuJu-vMJo8HwbykfI-4D5zNPhJ0lLYrxme2EaCY1AsN3YsTk3D7k0Smp88MGGnyVbv2AG0YCUfWekDSLBB8vd73cEfPGI4p5J3LAAHc1EWmKryYT7zGi2f3Dt8yHBqUcD07JsNot89S1Pan" />
+                        </div>
+                        <div>
+                            <h4 class="font-subtitle-lg text-primary font-bold">Consulta de Cardiología</h4>
+                            <p class="font-body-md text-on-surface">Dr. Carlos Mendoza</p>
+                            <p class="font-label-md text-secondary font-semibold mt-1">24 Oct 2026 — 09:30 AM</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-on-primary-container/10 border-l-4 border-on-primary-container p-md rounded-r-xl flex items-center gap-md">
+                    <span class="material-symbols-outlined text-on-primary-container animate-pulse-soft">timer</span>
+                    <div>
+                        <p class="font-label-sm text-outline uppercase tracking-wider">Tiempo restante</p>
+                        <p class="font-subtitle-lg text-primary font-bold">Tu cita es en 2 días y 4 hours</p>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-label-md font-bold text-primary mb-md flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[20px]">fact_check</span> Indicaciones previas
+                    </h5>
+                    <div class="space-y-sm">
+                        <label
+                            class="flex items-center gap-md p-md bg-white border border-outline-variant/20 rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors">
+                            <input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                type="checkbox" />
+                            <span class="font-body-md text-on-surface">Llegar 15 minutos antes</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-md p-md bg-white border border-outline-variant/20 rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors">
+                            <input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                type="checkbox" />
+                            <span class="font-body-md text-on-surface">Llevar DNI</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-md p-md bg-white border border-outline-variant/20 rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors">
+                            <input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                type="checkbox" />
+                            <span class="font-body-md text-on-surface">No consumir alimentos 8 horas antes</span>
+                        </label>
+                        <label
+                            class="flex items-center gap-md p-md bg-white border border-outline-variant/20 rounded-xl cursor-pointer hover:bg-surface-container-low transition-colors">
+                            <input class="w-5 h-5 rounded border-outline text-primary focus:ring-primary"
+                                type="checkbox" />
+                            <span class="font-body-md text-on-surface">Llevar resultados de análisis anteriores</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-label-md font-bold text-primary mb-md flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[20px]">file_present</span> Documentos necesarios
+                    </h5>
+                    <div class="grid grid-cols-2 gap-md">
+                        <div
+                            class="p-md bg-surface-container rounded-xl border border-dashed border-outline-variant flex flex-col items-center text-center">
+                            <span class="material-symbols-outlined text-primary text-[32px] mb-2">badge</span>
+                            <p class="font-label-sm text-on-surface font-bold">Documento DNI</p>
+                            <p class="text-[10px] text-outline">Físico o Digital</p>
+                        </div>
+                        <div
+                            class="p-md bg-surface-container rounded-xl border border-dashed border-outline-variant flex flex-col items-center text-center">
+                            <span class="material-symbols-outlined text-primary text-[32px] mb-2">prescriptions</span>
+                            <p class="font-label-sm text-on-surface font-bold">Recetas Previas</p>
+                            <p class="text-[10px] text-outline">Últimos 6 meses</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-md">
+                    <h5 class="font-label-md font-bold text-primary flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-[20px]">location_on</span> Ubicación y acceso
+                    </h5>
+                    <div class="p-md bg-white border border-outline-variant/20 rounded-xl flex items-center gap-md">
+                        <div
+                            class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+                            <span class="material-symbols-outlined">apartment</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-body-md font-bold text-on-surface">Centro Salud Minsa - Talara</p>
+                            <p class="font-label-sm text-on-surface-variant">Av. Grau Centro</p>
+                            <div class="flex items-center gap-sm mt-1 text-secondary font-bold">
+                                <span class="material-symbols-outlined text-[16px]">door_open</span>
+                                <span class="font-label-sm uppercase">Consultorio 05</span>
+                            </div>
+                        </div>
+                        <button
+                            class="material-symbols-outlined p-2 text-primary border border-primary/20 rounded-lg hover:bg-primary/5">directions</button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-lg bg-surface-container-highest flex gap-md">
+                <button
+                    class="flex-1 bg-primary text-on-primary py-md rounded-xl font-label-md font-bold shadow-md active:scale-95 transition-all flex items-center justify-center gap-sm"
+                    onclick="closeModal('prepare-modal'); showToast('success', '¡Indicaciones guardadas!')">
+                    <span class="material-symbols-outlined text-[20px]">check</span> Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="fixed inset-0 z-[700] hidden" id="prescription-modal">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('prescription-modal')"></div>
+        <div
+            class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-lg md:h-auto bg-surface md:rounded-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in duration-200 shadow-2xl">
+            <div
+                class="p-lg border-b border-outline-variant/30 flex justify-between items-center bg-primary text-on-primary">
+                <div class="flex items-center gap-md">
+                    <span class="material-symbols-outlined">prescriptions</span>
+                    <h3 class="font-headline-md text-headline-md">Receta Médica Digital</h3>
+                </div>
+                <button class="material-symbols-outlined p-2 hover:bg-white/10 rounded-full transition-colors"
+                    onclick="closeModal('prescription-modal')">close</button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-lg bg-white">
+                <div class="mb-lg border-b border-outline-variant/20 pb-md">
+                    <div class="flex justify-between items-start mb-md">
+                        <div>
+                            <span
+                                class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Paciente</span>
+                            <p class="font-subtitle-lg text-subtitle-lg text-primary font-bold">David S. Delgado Checco
+                            </p>
+                        </div>
+                        <div class="text-right">
+                            <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Fecha</span>
+                            <p class="font-body-md text-body-md text-on-surface">16 de Octubre, 2023</p>
+                        </div>
+                    </div>
+                    <div>
+                        <span
+                            class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Profesional</span>
+                        <p class="font-body-lg text-body-lg text-on-surface font-semibold">Dra. Lucía Torres</p>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Odontología • CMP: 12345</p>
+                    </div>
+                </div>
+                <div class="space-y-md mb-xl">
+                    <h4 class="font-label-md text-label-md font-bold text-primary flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-secondary text-[20px]">medication</span>
+                        Medicamentos
+                    </h4>
+                    <div class="flex flex-col gap-md">
+                        <div class="p-md bg-surface-container-lowest border border-outline-variant/30 rounded-xl">
+                            <p class="font-label-md text-label-md font-bold text-on-surface">Clorhexidina (Enjuague
+                                bucal)</p>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">Usar 2 veces al día
+                                por 5 días.</p>
+                        </div>
+                        <div class="p-md bg-surface-container-lowest border border-outline-variant/30 rounded-xl">
+                            <p class="font-label-md text-label-md font-bold text-on-surface">Ibuprofeno 400mg</p>
+                            <p class="font-body-md text-body-md text-on-surface-variant mt-1 italic">1 tableta cada 8
+                                horas si hay dolor.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="mt-lg flex flex-col items-center justify-center py-md border-t border-dashed border-outline-variant/50">
+                    <div class="w-32 h-16 opacity-30 mb-2">
+                        <svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-width="2"
+                            viewbox="0 0 100 40">
+                            <path d="M10 30 Q 30 10 50 30 T 90 20" stroke-linecap="round"></path>
+                        </svg>
+                    </div>
+                    <div class="text-center">
+                        <div class="h-[1px] w-48 bg-outline-variant mx-auto mb-1"></div>
+                        <p class="font-label-sm text-label-sm text-outline">Sello Digital - MINSA Salud</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-lg bg-surface-container-highest flex flex-col sm:flex-row gap-md">
+                <button
+                    class="flex-1 bg-primary text-on-primary py-md rounded-xl font-label-md font-bold shadow-md active:scale-95 transition-all flex items-center justify-center gap-sm"
+                    onclick="showToast('info', 'Descargando Receta en PDF...')">
+                    <span class="material-symbols-outlined text-[20px]">download</span> Descargar PDF
+                </button>
+                <button
+                    class="sm:px-xl border border-outline text-on-surface py-md rounded-xl font-label-md active:scale-95 transition-all"
+                    onclick="closeModal('prescription-modal')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <div class="fixed inset-0 z-[400] hidden" id="summary-modal">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('summary-modal')"></div>
+        <div
+            class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-2xl md:h-auto bg-surface md:rounded-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in duration-200 shadow-2xl">
+            <div
+                class="p-lg border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-lowest">
+                <div class="flex items-center gap-md">
+                    <span class="material-symbols-outlined text-primary">analytics</span>
+                    <h3 class="font-headline-md text-headline-md text-primary">Resumen de Consulta</h3>
+                </div>
+                <button
+                    class="material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-colors"
+                    onclick="closeModal('summary-modal')">close</button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-lg space-y-lg">
+                <div class="flex justify-between items-center">
+                    <div class="flex flex-col">
+                        <span
+                            class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Profesional</span>
+                        <p class="font-subtitle-lg text-subtitle-lg text-primary">Dra. Lucía Torres</p>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Odontología • Sede Central</p>
+                    </div>
+                    <div
+                        class="bg-success-container text-on-success-container px-md py-1 rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[14px]">task_alt</span>Estado: Completada
+                    </div>
+                </div>
+                <div class="bg-surface-container-low rounded-xl p-md border border-outline-variant/20">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                        <div>
+                            <span class="font-label-sm text-label-sm text-outline block mb-xs uppercase">Motivo</span>
+                            <p class="font-body-md text-body-md text-on-surface">Control de rutina</p>
+                        </div>
+                        <div>
+                            <span
+                                class="font-label-sm text-label-sm text-outline block mb-xs uppercase">Diagnóstico</span>
+                            <p class="font-body-md text-body-md text-on-surface">Paciente estable, se observa mejora en
+                                los niveles de salud bucal y general.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-md">
+                    <h4 class="font-label-md text-label-md font-bold text-primary flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-secondary text-[20px]">medication</span>
+                        Medicamentos Recetados
+                    </h4>
+                    <div class="flex flex-col gap-sm">
+                        <div
+                            class="flex items-center justify-between p-md bg-surface-container-lowest border border-outline-variant/30 rounded-lg">
+                            <div class="flex items-center gap-md">
+                                <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-primary">pill</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-label-md font-bold text-on-surface">Losartán 50mg</p>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant">1 tableta cada 24h
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-primary/5 border-l-4 border-primary p-md rounded-r-lg">
+                    <h4 class="font-label-sm text-label-sm text-primary font-bold mb-xs">Indicaciones Médicas</h4>
+                    <p class="font-body-md text-body-md text-on-surface">Continuar con dieta equilibrada y realizar
+                        limpieza profunda cada 6 meses.</p>
+                </div>
+            </div>
+            <div class="p-lg bg-surface-container-highest flex gap-md">
+                <button
+                    class="flex-1 bg-primary text-on-primary py-md rounded-xl font-label-md font-bold shadow-md active:scale-95 transition-all flex items-center justify-center gap-sm"
+                    onclick="openPrescriptionModal()">
+                    <span class="material-symbols-outlined text-[20px]">prescriptions</span> Ver Receta Médica
+                </button>
+                <button
+                    class="px-xl border border-outline text-on-surface py-md rounded-xl font-label-md active:scale-95 transition-all"
+                    onclick="closeModal('summary-modal')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    <button
+        class="fixed bottom-[100px] right-margin-mobile md:right-margin-tablet z-40 bg-primary text-on-primary p-4 rounded-2xl shadow-lg flex items-center gap-sm hover:scale-105 active:scale-95 transition-all duration-200"
+        onclick="openNewAppointmentModal()">
+        <span class="material-symbols-outlined">add</span>
+        <span class="font-label-md text-label-md font-bold pr-1">Nueva Cita</span>
+    </button>
+    <nav
+        class="fixed bottom-0 w-full h-[80px] z-50 pb-safe bg-surface/90 backdrop-blur-md border-t border-outline-variant/30 shadow-lg">
+        <div class="flex justify-around items-center w-full px-base h-full max-w-7xl mx-auto">
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors w-16 h-12 rounded-full cursor-pointer"
+                onclick="navigate('home.html')">
+                <span class="material-symbols-outlined">home</span>
+                <span class="font-label-sm text-label-sm">Inicio</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors w-16 h-12 rounded-full cursor-pointer"
+                onclick="navigate('medica.html')">
+                <span class="material-symbols-outlined">medication</span>
+                <span class="font-label-sm text-label-sm">Medicinas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center bg-primary-fixed text-primary rounded-full px-4 py-1 transition-all cursor-pointer"
+                onclick="navigate('citas.html')">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+                <span class="font-label-sm text-label-sm">Citas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors w-16 h-12 rounded-full cursor-pointer"
+                onclick="navigate('alertas.html')">
+                <span class="material-symbols-outlined">warning</span>
+                <span class="font-label-sm text-label-sm">Alertas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors w-16 h-12 rounded-full cursor-pointer"
+                onclick="navigate('login.html')">
+                <span class="material-symbols-outlined">person</span>
+                <span class="font-label-sm text-label-sm">Perfil</span>
+            </a>
+        </div>
+    </nav>
+    <div class="fixed inset-0 z-[300] hidden" id="new-appointment-modal">
+        <div class="modal-overlay absolute inset-0" onclick="closeModal('new-appointment-modal')"></div>
+        <div class="absolute inset-0 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-xl md:h-[90dvh] bg-surface md:rounded-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in slide-in-from-bottom-8 duration-300 shadow-2xl"
+            id="new-appointment-content">
+            <div
+                class="p-lg border-b border-outline-variant/30 flex justify-between items-center bg-primary text-on-primary">
+                <div class="flex items-center gap-md">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <h3 class="font-headline-md text-headline-md">Nueva Cita</h3>
+                </div>
+                <button
+                    class="material-symbols-outlined p-2 hover:bg-white/10 rounded-full transition-colors active:scale-95"
+                    onclick="closeModal('new-appointment-modal')">close</button>
+            </div>
+            <div class="px-lg pt-md bg-surface-container-lowest">
+                <div class="flex items-center justify-between">
+                    <div class="flex flex-col items-center gap-xs flex-1">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors duration-300 bg-primary text-on-primary"
+                            id="step-indicator-1">1</div>
+                        <span class="text-[10px] uppercase font-bold text-primary">Esp.</span>
+                    </div>
+                    <div class="h-[2px] bg-outline-variant/30 flex-1 mb-5"></div>
+                    <div class="flex flex-col items-center gap-xs flex-1">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors duration-300 bg-surface-container text-outline"
+                            id="step-indicator-2">2</div>
+                        <span class="text-[10px] uppercase font-bold text-outline">Doctor</span>
+                    </div>
+                    <div class="h-[2px] bg-outline-variant/30 flex-1 mb-5"></div>
+                    <div class="flex flex-col items-center gap-xs flex-1">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors duration-300 bg-surface-container text-outline"
+                            id="step-indicator-3">3</div>
+                        <span class="text-[10px] uppercase font-bold text-outline">Fecha</span>
+                    </div>
+                    <div class="h-[2px] bg-outline-variant/30 flex-1 mb-5"></div>
+                    <div class="flex flex-col items-center gap-xs flex-1">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors duration-300 bg-surface-container text-outline"
+                            id="step-indicator-4">4</div>
+                        <span class="text-[10px] uppercase font-bold text-outline">Confirmar</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-1 overflow-y-auto p-lg bg-surface-container-lowest" id="appointment-steps">
+            </div>
+            <div class="p-lg bg-surface-container-highest flex gap-md" id="appointment-footer">
+                <button
+                    class="flex-1 border border-outline text-on-surface py-md rounded-xl font-label-md hover:bg-surface-container transition-colors active:scale-95"
+                    onclick="closeModal('new-appointment-modal')">Cancelar</button>
+                <button
+                    class="flex-1 bg-primary text-on-primary py-md rounded-xl font-label-md font-bold shadow-md hover:brightness-110 transition-all active:scale-95 hidden"
+                    id="next-step-btn" onclick="nextStep()">Siguiente</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function navigate(url) {
+            window.location.href = url;
+        }
+
+        let currentStep = 1;
+        let selectedSpecialty = '';
+        let selectedDoctor = null;
+        let selectedDateNum = null;
+        let selectedTimeStr = null;
+
+        // Arreglo optimizado con fotos de perfil reales y cobertura para todas las especialidades
+        const doctorsList = [
+            { name: 'Dr. Carlos Mendoza', specialty: 'Cardiología', avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=256&q=80' },
+            { name: 'Dr. Ricardo Santos', specialty: 'Medicina General', avatar: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=256&q=80' },
+            { name: 'Dra. Elena Rostova', specialty: 'Dermatología', avatar: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=256&q=80' },
+            { name: 'Dra. Ana Silva', specialty: 'Pediatría', avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=256&q=80' },
+            { name: 'Dra. Lucía Torres', specialty: 'Odontología', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80' },
+            { name: 'Dr. Roberto Quiroz', specialty: 'Nutrición', avatar: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=256&q=80' }
+        ];
+
+        let proximasCitas = [
+            {
+                doctor: 'Dr. Carlos Mendoza',
+                specialty: 'Cardiología',
+                date: '24 Oct 2026',
+                time: '09:30 AM',
+                avatar: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=256&q=80',
+                countdown: 'En 2 días',
+                reason: 'Control de rutina'
+            }
+        ];
+
+        function openPrepareModal() {
+            document.getElementById('prepare-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openNewAppointmentModal() {
+            currentStep = 1;
+            selectedSpecialty = '';
+            selectedDoctor = null;
+            selectedDateNum = null;
+            selectedTimeStr = null;
+            renderStep();
+            document.getElementById('new-appointment-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+
+            const prepareVisible = !document.getElementById('prepare-modal').classList.contains('hidden');
+            const prescriptionVisible = !document.getElementById('prescription-modal').classList.contains('hidden');
+            const summaryVisible = !document.getElementById('summary-modal').classList.contains('hidden');
+            const newAppointmentVisible = !document.getElementById('new-appointment-modal').classList.contains('hidden');
+
+            if (!prepareVisible && !prescriptionVisible && !summaryVisible && !newAppointmentVisible) {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function showToast(type, message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: { bg: 'bg-white', text: 'text-success', icon: 'check_circle', border: 'border-success/30' },
+                error: { bg: 'bg-white', text: 'text-error', icon: 'error', border: 'border-error/30' },
+                info: { bg: 'bg-white', text: 'text-primary', icon: 'info', border: 'border-primary/30' }
+            };
+            const config = colors[type] || colors.info;
+            toast.className = `toast flex items-center gap-md p-md rounded-xl border ${config.border} ${config.bg} max-w-full`;
+
+            const iconSpan = document.createElement('span');
+            iconSpan.className = `material-symbols-outlined ${config.text}`;
+            iconSpan.textContent = config.icon;
+
+            const textP = document.createElement('p');
+            textP.className = 'font-label-md text-on-surface flex-1';
+            textP.textContent = message;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'material-symbols-outlined text-outline-variant hover:text-on-surface text-[18px]';
+            closeBtn.textContent = 'close';
+            closeBtn.onclick = () => toast.remove();
+
+            toast.appendChild(iconSpan);
+            toast.appendChild(textP);
+            toast.appendChild(closeBtn);
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('toast-out');
+                setTimeout(() => toast.remove(), 200);
+            }, 4000);
+        }
+
+        function switchTab(tabId) {
+            const tabs = ['proximas', 'historial', 'canceladas'];
+            tabs.forEach(id => {
+                const btn = document.getElementById('tab-' + id);
+                if (id === tabId) {
+                    btn.className = "whitespace-nowrap px-lg py-sm rounded-full font-label-md text-label-md transition-all active:scale-95 bg-primary text-on-primary shadow-md";
+                } else {
+                    btn.className = "whitespace-nowrap px-lg py-sm rounded-full font-label-md text-label-md transition-all active:scale-95 bg-surface-container text-on-surface-variant hover:bg-surface-container-high";
+                }
+            });
+            renderContent(tabId);
+        }
+
+        function renderContent(tabId) {
+            const grid = document.getElementById('appointments-grid');
+
+            // 1. Desvanecer el estado actual
+            grid.style.opacity = '0';
+
+            setTimeout(() => {
+                // 2. Mientras está oculto, volvemos a renderizar los Skeletons para la transición
+                grid.innerHTML = `
+            <div class="skeleton-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col gap-md animate-pulse w-full">
+                <div class="flex justify-between items-start"><div class="flex gap-md w-full"><div class="w-14 h-14 rounded-xl bg-surface-container-high shrink-0"></div><div class="flex-1 space-y-2 pt-1"><div class="h-4 bg-surface-container-high rounded w-3/4"></div><div class="h-6 bg-surface-container-high rounded-md w-1/2"></div></div></div><div class="h-6 bg-surface-container-high rounded-full w-24 shrink-0"></div></div>
+                <div class="grid grid-cols-2 gap-sm bg-surface-container-lowest rounded-lg p-sm"><div class="h-5 bg-surface-container-high rounded w-5/6"></div><div class="h-5 bg-surface-container-high rounded w-5/6"></div></div>
+                <div class="flex gap-sm"><div class="h-9 bg-surface-container-high rounded-lg flex-1"></div><div class="h-9 bg-surface-container-high rounded-lg w-28"></div></div>
+            </div>
+            <div class="skeleton-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col gap-md animate-pulse w-full hidden md:flex">
+                <div class="flex justify-between items-start"><div class="flex gap-md w-full"><div class="w-14 h-14 rounded-xl bg-surface-container-high shrink-0"></div><div class="flex-1 space-y-2 pt-1"><div class="h-4 bg-surface-container-high rounded w-3/4"></div><div class="h-6 bg-surface-container-high rounded-md w-1/2"></div></div></div><div class="h-6 bg-surface-container-high rounded-full w-24 shrink-0"></div></div>
+                <div class="grid grid-cols-2 gap-sm bg-surface-container-lowest rounded-lg p-sm"><div class="h-5 bg-surface-container-high rounded w-5/6"></div><div class="h-5 bg-surface-container-high rounded w-5/6"></div></div>
+                <div class="flex gap-sm"><div class="h-9 bg-surface-container-high rounded-lg flex-1"></div><div class="h-9 bg-surface-container-high rounded-lg w-28"></div></div>
+            </div>
+            <div class="skeleton-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col gap-md animate-pulse w-full hidden lg:flex">
+                <div class="flex justify-between items-start"><div class="flex gap-md w-full"><div class="w-14 h-14 rounded-xl bg-surface-container-high shrink-0"></div><div class="flex-1 space-y-2 pt-1"><div class="h-4 bg-surface-container-high rounded w-3/4"></div><div class="h-6 bg-surface-container-high rounded-md w-1/2"></div></div></div><div class="h-6 bg-surface-container-high rounded-full w-24 shrink-0"></div></div>
+                <div class="grid grid-cols-2 gap-sm bg-surface-container-lowest rounded-lg p-sm"><div class="h-5 bg-surface-container-high rounded w-5/6"></div><div class="h-5 bg-surface-container-high rounded w-5/6"></div></div>
+                <div class="flex gap-sm"><div class="h-9 bg-surface-container-high rounded-lg flex-1"></div><div class="h-9 bg-surface-container-high rounded-lg w-28"></div></div>
+            </div>
+        `;
+                grid.style.opacity = '1'; // Mostrar esqueleto animándose
+
+                // 3. Simulamos un retraso de red (Ej. 650ms) antes de inyectar la data real
+                setTimeout(() => {
+                    grid.style.opacity = '0';
+
+                    setTimeout(() => {
+                        grid.innerHTML = '';
+
+                        if (tabId === 'proximas') {
+                            if (proximasCitas.length === 0) {
+                                grid.innerHTML = '<div class="col-span-full py-xl text-center text-outline">No tienes citas programadas.</div>';
+                            } else {
+                                proximasCitas.forEach(cita => {
+                                    const card = document.createElement('div');
+                                    card.className = 'appointment-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col';
+
+                                    let countdownHTML = '';
+                                    if (cita.countdown) {
+                                        countdownHTML = `<div class="animate-pulse-soft bg-on-tertiary-container/10 text-on-tertiary-container px-2 py-1 rounded-md font-label-sm text-[11px] flex items-center gap-1 border border-on-tertiary-container/20"><span class="material-symbols-outlined text-[14px]">timer</span><span></span></div>`;
+                                    }
+
+                                    card.innerHTML = `
+                            <div class="flex justify-between items-start">
+                                <div class="flex gap-md">
+                                    <div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container-low">
+                                        <img class="w-full h-full object-cover" src="">
+                                    </div>
+                                    <div>
+                                        <h3 class="font-subtitle-lg text-subtitle-lg text-on-surface"></h3>
+                                        <div class="flex items-center gap-sm mt-1">
+                                            <span class="font-label-md text-label-md text-primary bg-primary-fixed/30 px-sm py-1 rounded-md"></span>
+                                            ${countdownHTML}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-success-container text-on-success-container px-md py-1 rounded-full font-label-sm text-label-sm flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-[14px]">check_circle</span>Confirmada
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-sm bg-surface-container-lowest rounded-lg p-sm mt-md">
+                                <div class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary">calendar_today</span><span class="font-label-md text-label-md"></span></div>
+                                <div class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary">schedule</span><span class="font-label-md text-label-md"></span></div>
+                            </div>
+                            <div class="flex gap-sm mt-md">
+                                <button class="flex-1 bg-primary text-on-primary font-label-md py-sm rounded-lg hover:brightness-110 active:scale-[0.98]" onclick="openPrepareModal()">Prepararse</button>
+                                <button class="px-md border border-outline text-on-surface py-sm rounded-lg hover:bg-surface-container" onclick="showToast('info', 'Función próximamente')">Reprogramar</button>
+                            </div>`;
+
+                                    card.querySelector('img').src = cita.avatar;
+                                    card.querySelector('h3').textContent = cita.doctor;
+                                    card.querySelector('.bg-primary-fixed\\/30').textContent = cita.specialty;
+                                    if (cita.countdown) {
+                                        card.querySelector('.animate-pulse-soft span:not(.material-symbols-outlined)').textContent = cita.countdown;
+                                    }
+                                    const gridSpans = card.querySelectorAll('.grid span.font-label-md');
+                                    gridSpans[0].textContent = cita.date;
+                                    gridSpans[1].textContent = cita.time;
+
+                                    grid.appendChild(card);
+                                });
+                            }
+                        } else if (tabId === 'historial') {
+                            grid.innerHTML = `
+                    <div class="appointment-card bg-white rounded-xl p-md pill-shadow border border-outline-variant/20 flex flex-col">
+                        <div class="flex justify-between items-start">
+                            <div class="flex gap-md">
+                                <div class="w-14 h-14 rounded-xl overflow-hidden bg-surface-container-low">
+                                    <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80">
+                                </div>
+                                <div>
+                                    <h3 class="font-subtitle-lg text-subtitle-lg text-on-surface">Dra. Lucía Torres</h3>
+                                    <p class="font-label-md text-primary bg-primary-fixed/30 px-sm py-1 rounded-md mt-1 inline-block">Odontología</p>
+                                </div>
+                            </div>
+                            <div class="bg-success-container text-on-success-container px-md py-1 rounded-full font-label-sm text-label-sm flex items-center gap-xs border border-success/20">
+                                <span class="material-symbols-outlined text-[14px]">task_alt</span>Completada
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-xs mt-md text-outline">
+                            <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                            <span class="font-label-md">16 de Octubre, 2023 • 10:00 AM</span>
+                        </div>
+                        <div class="flex gap-sm mt-md">
+                            <button class="flex-1 bg-primary-fixed text-primary font-label-md py-sm rounded-lg hover:brightness-105 active:scale-[0.98] flex items-center justify-center gap-xs" onclick="openSummaryModal()">
+                                <span class="material-symbols-outlined text-[18px]">analytics</span> Ver resumen
+                            </button>
+                            <button class="flex-1 bg-surface-container-highest text-on-surface font-label-md py-sm rounded-lg hover:bg-surface-container-high active:scale-[0.98] flex items-center justify-center gap-xs" onclick="openPrescriptionModal()">
+                                <span class="material-symbols-outlined text-[18px]">prescriptions</span> Ver receta
+                            </button>
+                        </div>
+                    </div>`;
+                        } else {
+                            grid.innerHTML = '<div class="col-span-full py-xl text-center text-outline">No hay citas canceladas.</div>';
+                        }
+
+                        grid.style.opacity = '1'; // Mostrar la data real mapeada
+                    }, 150);
+                }, 650); // Tiempo en milisegundos que se muestra el skeleton
+            }, 150);
+        }
+
+        function updateStepIndicators() {
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.getElementById(`step-indicator-${i}`);
+                const span = indicator.nextElementSibling;
+                if (i < currentStep) {
+                    indicator.className = "w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 bg-success text-on-success";
+                    indicator.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span>';
+                    span.className = "text-[10px] uppercase font-bold text-success";
+                } else if (i === currentStep) {
+                    indicator.className = "w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 bg-primary text-on-primary ring-4 ring-primary/20";
+                    indicator.innerHTML = i;
+                    span.className = "text-[10px] uppercase font-bold text-primary";
+                } else {
+                    indicator.className = "w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 bg-surface-container text-outline";
+                    indicator.innerHTML = i;
+                    span.className = "text-[10px] uppercase font-bold text-outline";
+                }
+            }
+        }
+
+        function renderStep() {
+            const container = document.getElementById('appointment-steps');
+            const nextBtn = document.getElementById('next-step-btn');
+            updateStepIndicators();
+
+            container.innerHTML = '';
+            nextBtn.classList.add('hidden');
+
+            if (currentStep === 1) {
+                container.innerHTML = `<h4 class="font-subtitle-lg text-primary mb-lg">Selecciona una Especialidad</h4>
+                <div class="grid grid-cols-2 gap-md">
+                    ${['Cardiología', 'Medicina General', 'Dermatología', 'Pediatría', 'Odontología', 'Nutrición'].map(opt => `<button class="p-md rounded-xl border border-outline-variant/30 bg-white hover:border-primary hover:text-primary transition-all text-left font-label-md active:scale-95" onclick="selectSpecialty('${opt}')">${opt}</button>`).join('')}
+                </div>`;
+            } else if (currentStep === 2) {
+                // Modificado para que Medicina General pueda visualizar de forma integral o cruzada al staff completo si corresponde
+                const filteredDocs = doctorsList.filter(d => d.specialty === selectedSpecialty || selectedSpecialty === 'Medicina General');
+                container.innerHTML = `<h4 class="font-subtitle-lg text-primary mb-lg">Selecciona un Doctor</h4>
+                <div class="space-y-md">
+                    ${filteredDocs.map(doc => `
+                    <button class="w-full p-md rounded-xl border border-outline-variant/30 bg-white hover:border-primary transition-all flex items-center gap-md active:scale-[0.98]" onclick="selectDoctor('${doc.name}', '${doc.avatar}')">
+                        <div class="w-14 h-14 rounded-xl bg-surface-container-high overflow-hidden"><img src="${doc.avatar}" class="w-full h-full object-cover"></div>
+                        <div class="text-left"><span class="font-body-md font-bold text-on-surface block">${doc.name}</span><span class="font-label-sm text-outline">${doc.specialty} • Disponible hoy</span></div>
+                    </button>`).join('')}
+                </div>`;
+            } else if (currentStep === 3) {
+                container.innerHTML = `<h4 class="font-subtitle-lg text-primary mb-lg">Fecha y Hora</h4>
+                <div class="calendar-grid text-center font-bold text-[10px] text-outline uppercase mb-2"><div>Lun</div><div>Mar</div><div>Mie</div><div>Jue</div><div>Vie</div><div>Sab</div><div>Dom</div></div>
+                <div class="calendar-grid mb-xl" id="modal-calendar"></div>
+                <div id="time-selector" class="hidden">
+                    <h5 class="font-label-md text-on-surface-variant mb-md">Horarios Disponibles</h5>
+                    <div class="grid grid-cols-3 gap-sm">
+                        ${['08:00 AM', '09:30 AM', '11:00 AM', '02:30 PM', '04:00 PM', '05:30 PM'].map(t => `
+                            <button class="time-chip py-3 border border-outline-variant/30 rounded-xl font-label-md bg-white hover:border-primary active:scale-95" onclick="selectTime(this, '${t}')">${t}</button>
+                        `).join('')}
+                    </div>
+                </div>`;
+
+                const calGrid = document.getElementById('modal-calendar');
+                for (let offset = 0; offset < 3; offset++) {
+                    const blank = document.createElement('div');
+                    blank.className = 'calendar-day disabled';
+                    calGrid.appendChild(blank);
+                }
+
+                for (let i = 1; i <= 31; i++) {
+                    const day = document.createElement('div');
+                    day.className = `calendar-day ${i < 24 ? 'disabled' : ''} ${i === 24 ? 'today' : ''}`;
+                    day.textContent = i;
+                    if (i >= 24) day.onclick = () => selectDay(day, i);
+                    calGrid.appendChild(day);
+                }
+                nextBtn.classList.remove('hidden');
+                nextBtn.disabled = true;
+                nextBtn.classList.add('opacity-50');
+                nextBtn.textContent = 'Siguiente';
+            } else if (currentStep === 4) {
+                container.innerHTML = `<h4 class="font-subtitle-lg text-primary mb-lg">Motivo de Consulta</h4>
+                <textarea id="consult-reason" class="w-full h-40 rounded-xl border border-outline-variant/30 p-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-body-md" placeholder="Describe brevemente tus síntomas..."></textarea>
+                <div class="mt-lg p-md bg-primary-fixed/20 rounded-xl flex items-start gap-md">
+                    <span class="material-symbols-outlined text-primary">info</span>
+                    <p class="font-label-sm text-on-surface-variant">Tu información es privada y solo será visible para el personal médico asignado.</p>
+                </div>`;
+                nextBtn.classList.remove('hidden');
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-50');
+                nextBtn.textContent = 'Confirmar Cita';
+            }
+        }
+
+        function selectSpecialty(opt) {
+            selectedSpecialty = opt;
+            currentStep = 2;
+            renderStep();
+        }
+
+        function selectDoctor(name, avatar) {
+            selectedDoctor = { name, avatar };
+            currentStep = 3;
+            renderStep();
+        }
+
+        function selectDay(el, day) {
+            document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedDateNum = day;
+            document.getElementById('time-selector').classList.remove('hidden');
+            checkStep3();
+        }
+
+        function selectTime(el, time) {
+            document.querySelectorAll('.time-chip').forEach(c => c.className = "time-chip py-3 border border-outline-variant/30 rounded-xl font-label-md bg-white hover:border-primary active:scale-95");
+            el.className = "time-chip py-3 border border-primary bg-primary text-on-primary rounded-xl font-label-md active:scale-95";
+            selectedTimeStr = time;
+            checkStep3();
+        }
+
+        function checkStep3() {
+            if (selectedDateNum && selectedTimeStr) {
+                const nextBtn = document.getElementById('next-step-btn');
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-50');
+            }
+        }
+
+        function nextStep() {
+            if (currentStep === 4) {
+                const reasonElement = document.getElementById('consult-reason');
+                const typedReason = reasonElement ? reasonElement.value.trim() : 'Control de rutina';
+
+                const newCita = {
+                    doctor: selectedDoctor.name,
+                    specialty: selectedSpecialty,
+                    date: `${selectedDateNum} Oct 2026`,
+                    time: selectedTimeStr,
+                    avatar: selectedDoctor.avatar,
+                    countdown: selectedDateNum === 24 ? 'Hoy' : `En ${selectedDateNum - 24} días`,
+                    reason: typedReason
+                };
+                proximasCitas.unshift(newCita);
+                closeModal('new-appointment-modal');
+                showToast('success', '¡Cita agendada correctamente!');
+                switchTab('proximas');
+            } else {
+                currentStep++;
+                renderStep();
+            }
+        }
+
+        function openSummaryModal() {
+            document.getElementById('summary-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openPrescriptionModal() {
+            document.getElementById('summary-modal').classList.add('hidden');
+            document.getElementById('prescription-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderContent('proximas');
+        });
+    </script>
+</body>
+
+</html>

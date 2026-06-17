@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+    <title>Perfil - MINSA Salud</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .safe-pb {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.4s ease forwards;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface": "#faf9fe",
+                        "secondary-container": "#5e97fe",
+                        "surface-dim": "#dad9de",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-fixed": "#ffdad7",
+                        "success": "#2D8A39",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "background": "#faf9fe",
+                        "success-container": "#002809",
+                        "on-primary-fixed-variant": "#2e457a",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "surface-bright": "#faf9fe",
+                        "surface-container-low": "#f4f3f8",
+                        "on-success-container": "#009e3d",
+                        "primary-container": "#00327d",
+                        "tertiary-container": "#4c0005",
+                        "surface-variant": "#e3e2e7",
+                        "tertiary": "#210001",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#475d93",
+                        "secondary-fixed": "#d8e2ff",
+                        "outline": "#757780",
+                        "on-secondary-fixed": "#001a41",
+                        "secondary": "#095bbf",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#1a1c1f",
+                        "surface-container": "#eeedf2",
+                        "on-primary-container": "#7287c1",
+                        "surface-card": "#FFFFFF",
+                        "on-surface-variant": "#44464f",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "on-secondary-fixed-variant": "#004494",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-secondary-container": "#002f6a",
+                        "on-background": "#1a1c1f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000924",
+                        "inverse-primary": "#b1c5ff",
+                        "outline-variant": "#c4c6d3",
+                        "on-primary-fixed": "#001946",
+                        "surface-container-high": "#e8e7ec",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary-container": "#fc4042",
+                        "surface-container-highest": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "margin-tablet": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "subtitle-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+
+    <header
+        class="fixed top-0 w-full h-[64px] z-40 bg-surface/90 dark:bg-surface-container/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-margin-mobile md:px-margin-tablet max-w-7xl mx-auto left-0 right-0">
+
+        <div id="skeleton-navbar"
+            class="flex items-center justify-between w-full animate-pulse absolute left-0 px-margin-mobile md:px-margin-tablet">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-outline-variant/30"></div>
+                <div class="h-6 bg-outline-variant/30 w-24 rounded"></div>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-outline-variant/30"></div>
+        </div>
+
+        <div id="content-navbar"
+            class="flex items-center justify-between w-full opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="flex items-center gap-3">
+                <button
+                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors"
+                    onclick="window.history.back()">
+                    <span class="material-symbols-outlined text-on-surface">arrow_back</span>
+                </button>
+                <h1 class="text-headline-md font-bold text-primary">Mi Perfil</h1>
+            </div>
+            <button
+                class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors"
+                id="open-edit-profile-btn">
+                <span class="material-symbols-outlined text-primary">edit</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="pt-[64px] pb-[100px] min-h-screen max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet">
+
+        <section class="mt-lg mb-xl relative min-h-[300px]">
+
+            <div id="skeleton-user-card"
+                class="animate-pulse absolute inset-0 w-full flex flex-col items-center text-center">
+                <div class="w-32 h-32 rounded-full bg-outline-variant/30 border-4 border-surface-card shadow-md mb-4">
+                </div>
+                <div class="h-7 bg-outline-variant/30 w-48 rounded mb-3"></div>
+                <div class="flex items-center gap-2 mb-lg">
+                    <div class="h-6 bg-outline-variant/30 w-24 rounded-full"></div>
+                    <div class="h-6 bg-outline-variant/30 w-28 rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-md w-full">
+                    <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-[68px]"></div>
+                    <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-[68px]"></div>
+                    <div class="bg-surface-card p-md rounded-xl border border-outline-variant/20 h-[68px]"></div>
+                </div>
+            </div>
+
+            <div id="content-user-card"
+                class="opacity-0 pointer-events-none transition-opacity duration-300 w-full flex flex-col items-center text-center">
+                <div class="relative group mb-4">
+                    <img alt="Foto de perfil de Carlos"
+                        class="w-32 h-32 rounded-full object-cover border-4 border-surface-card shadow-md"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuATG6yWu7DltN8xeckTSpbhlXbfI6YENqRSyDFNBuaEOvhQg3CzC3NjtwYWX_tXtfcmObqvolEu6YW-8u9nL3qafC4xPZCyuYzG1O7YY40qzaCEcGV8aA14n7Ryeo1uAgzwUUxP2WJxs4Br2b7IOG8EP93oGNu2ex-6IVXwhMzEoyKua8sMi7WRotLsndjvOYqRqWpWwvBtsTsLAAY--2XhZj31ZO7Y4h3Rlnqrs3mBDjR07mkQ8iNHkOCDhuFnsUl_0GW_XA4CWtQh">
+                    <button
+                        class="absolute bottom-0 right-0 bg-secondary text-on-secondary w-9 h-9 rounded-full flex items-center justify-center shadow-md border-2 border-surface-card hover:bg-primary transition-colors">
+                        <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                    </button>
+                </div>
+
+                <h2 class="text-headline-md font-bold text-on-surface" id="profile-display-name">Carlos Mendoza Torres
+                </h2>
+
+                <div class="flex items-center gap-2 mb-lg flex-wrap justify-center">
+                    <span
+                        class="inline-flex items-center gap-1 bg-success-container/10 text-success px-3 py-1 rounded-full text-label-sm font-medium">
+                        <span class="material-symbols-outlined text-[14px] font-bold">verified</span> Asegurado Activo
+                    </span>
+                    <span
+                        class="inline-flex items-center gap-1 bg-primary-container/10 text-on-primary-container px-3 py-1 rounded-full text-label-sm font-medium">
+                        Paciente - Minsa
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-md w-full text-left">
+                    <div
+                        class="bg-surface-card p-md rounded-xl border border-outline-variant/20 flex items-center gap-3 shadow-sm">
+                        <span class="material-symbols-outlined text-outline">badge</span>
+                        <div>
+                            <p class="text-label-sm text-on-surface-variant">DNI / Documento</p>
+                            <p class="text-body-lg font-semibold text-on-surface" id="profile-display-dni">45781293</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-card p-md rounded-xl border border-outline-variant/20 flex items-center gap-3 shadow-sm">
+                        <span class="material-symbols-outlined text-outline">mail</span>
+                        <div>
+                            <p class="text-label-sm text-on-surface-variant">Correo Electrónico</p>
+                            <p class="text-body-lg font-semibold text-on-surface truncate max-w-[200px] md:max-w-none"
+                                id="profile-display-email">carlos.mendoza@email.com</p>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-card p-md rounded-xl border border-outline-variant/20 flex items-center gap-3 shadow-sm">
+                        <span class="material-symbols-outlined text-outline">call</span>
+                        <div>
+                            <p class="text-label-sm text-on-surface-variant">Teléfono Móvil</p>
+                            <p class="text-body-lg font-semibold text-on-surface" id="profile-display-phone">+51 987 654
+                                321</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-md">
+            <h3 id="title-settings"
+                class="font-subtitle-lg text-subtitle-lg text-on-surface/20 animate-pulse select-none px-xs">
+                Configuración de la cuenta</h3>
+
+            <div class="relative min-h-[320px]">
+                <div id="skeleton-menu"
+                    class="bg-surface-card rounded-xl border border-outline-variant/20 overflow-hidden divide-y divide-outline-variant/20 absolute w-full animate-pulse">
+                    <div class="h-20 w-full bg-surface-card"></div>
+                    <div class="h-20 w-full bg-surface-card"></div>
+                    <div class="h-20 w-full bg-surface-card"></div>
+                    <div class="h-20 w-full bg-surface-card"></div>
+                </div>
+
+                <div id="content-menu"
+                    class="bg-surface-card rounded-xl border border-outline-variant/20 overflow-hidden divide-y divide-outline-variant/20 shadow-sm opacity-0 pointer-events-none transition-opacity duration-300">
+                    <button
+                        class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-container/10 text-primary flex items-center justify-center">
+                                <span class="material-symbols-outlined">person_outline</span>
+                            </div>
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface">Datos Personales</h4>
+                                <p class="text-label-sm text-on-surface-variant">Actualiza tu información básica de
+                                    contacto</p>
+                            </div>
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+                    </button>
+
+                    <button
+                        class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+                                <span class="material-symbols-outlined">clinical_notes</span>
+                            </div>
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface">Ficha Médica de Emergencia</h4>
+                                <p class="text-label-sm text-on-surface-variant">Grupo sanguíneo, alergias y contactos
+                                    clave</p>
+                            </div>
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+                    </button>
+
+                    <button
+                        class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center">
+                                <span class="material-symbols-outlined">notifications_active</span>
+                            </div>
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface">Preferencias de Alertas</h4>
+                                <p class="text-label-sm text-on-surface-variant">Configura canales de recordatorios y
+                                    avisos</p>
+                            </div>
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+                    </button>
+
+                    <button
+                        class="w-full flex items-center justify-between p-md hover:bg-surface-container-low transition-colors text-left group">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-outline-variant/30 text-on-surface flex items-center justify-center">
+                                <span class="material-symbols-outlined">security</span>
+                            </div>
+                            <div>
+                                <h4 class="text-body-lg font-semibold text-on-surface">Seguridad y Cuenta</h4>
+                                <p class="text-label-sm text-on-surface-variant">Cambio de contraseña y accesos
+                                    biométricos</p>
+                            </div>
+                        </div>
+                        <span
+                            class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-xl text-center relative min-h-[90px]">
+            <div id="skeleton-logout"
+                class="w-full h-14 bg-outline-variant/20 border border-outline-variant/20 rounded-xl animate-pulse absolute">
+            </div>
+
+            <div id="content-logout"
+                class="opacity-0 pointer-events-none transition-opacity duration-300 w-full absolute">
+                <button id="logout-btn"
+                    class="w-full h-14 bg-error-container/20 border border-error/30 text-error rounded-xl font-body-lg font-bold hover:bg-error-container/40 transition-colors flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined">logout</span> Cerrar Sesión de la Cuenta
+                </button>
+                <p class="text-label-sm text-on-surface-variant mt-md">MINSA Salud Digital v2.4.1 (Producción)</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="edit-profile-modal"
+        class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-end md:items-center justify-center hidden p-0 md:p-margin-tablet">
+        <div
+            class="bg-surface-container-lowest w-full max-w-2xl rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col max-h-[90vh] md:max-h-[85vh] overflow-hidden">
+            <div class="px-lg py-md border-b border-outline-variant/40 flex items-center justify-between bg-surface">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">manage_accounts</span>
+                    <h3 class="text-headline-md font-bold text-on-surface">Configuración General</h3>
+                </div>
+                <button
+                    class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant transition-colors"
+                    id="close-edit-modal-btn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="flex border-b border-outline-variant/30 overflow-x-auto no-scrollbar bg-surface/50">
+                <button data-target="tab-personal"
+                    class="tab-btn px-lg py-md font-label-md text-secondary border-b-2 border-secondary whitespace-nowrap font-semibold">Personales</button>
+                <button data-target="tab-medical"
+                    class="tab-btn px-lg py-md font-label-md text-on-surface-variant border-b-2 border-transparent whitespace-nowrap hover:text-on-surface">Ficha
+                    Médica</button>
+                <button data-target="tab-preferences"
+                    class="tab-btn px-lg py-md font-label-md text-on-surface-variant border-b-2 border-transparent whitespace-nowrap hover:text-on-surface">Notificaciones</button>
+                <button data-target="tab-security"
+                    class="tab-btn px-lg py-md font-label-md text-on-surface-variant border-b-2 border-transparent whitespace-nowrap hover:text-on-surface">Seguridad</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-lg space-y-lg">
+                <div id="tab-personal" class="tab-content space-y-md">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        <div class="space-y-xs">
+                            <label class="text-label-sm font-semibold text-on-surface-variant">Nombre Completo</label>
+                            <input type="text" id="input-name"
+                                class="w-full rounded-xl border-outline-variant bg-surface/50 p-md text-body-md focus:border-secondary focus:ring-secondary"
+                                value="Carlos Mendoza Torres">
+                        </div>
+                        <div class="space-y-xs">
+                            <label class="text-label-sm font-semibold text-on-surface-variant">Número de DNI</label>
+                            <input type="text" id="input-dni"
+                                class="w-full rounded-xl border-outline-variant bg-surface/30 p-md text-body-md text-on-surface-variant/70 cursor-not-allowed"
+                                value="45781293" disabled>
+                        </div>
+                        <div class="space-y-xs">
+                            <label class="text-label-sm font-semibold text-on-surface-variant">Correo
+                                Electrónico</label>
+                            <input type="email" id="input-email"
+                                class="w-full rounded-xl border-outline-variant bg-surface/50 p-md text-body-md focus:border-secondary focus:ring-secondary"
+                                value="carlos.mendoza@email.com">
+                        </div>
+                        <div class="space-y-xs">
+                            <label class="text-label-sm font-semibold text-on-surface-variant">Teléfono Móvil</label>
+                            <input type="tel" id="input-phone"
+                                class="w-full rounded-xl border-outline-variant bg-surface/50 p-md text-body-md focus:border-secondary focus:ring-secondary"
+                                value="+51 987 654 321">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-medical" class="tab-content space-y-md hidden">
+                    <div
+                        class="p-md bg-tertiary-fixed/20 rounded-xl flex items-start gap-3 border border-tertiary-fixed/40">
+                        <span class="material-symbols-outlined text-on-tertiary-fixed font-bold">info</span>
+                        <p class="text-label-md text-on-tertiary-fixed">Esta información es vital para los cuerpos de
+                            emergencia médica en caso de incidentes críticos.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                        <div class="space-y-xs">
+                            <label class="text-label-sm font-semibold text-on-surface-variant">Grupo Sanguíneo</label>
+                            <select class="w-full rounded-xl border-outline-variant bg-surface/50 p-md text-body-md">
+                                <option>O Positivo (O+)</option>
+                                <option>O Negativo (O-)</option>
+                                <option>A Positivo (A+)</option>
+                                <option selected>B Positivo (B+)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-xs">
+                            <label class="text-label-sm font-semibold text-on-surface-variant">Contacto de
+                                Emergencia</label>
+                            <input type="text"
+                                class="w-full rounded-xl border-outline-variant bg-surface/50 p-md text-body-md"
+                                value="María Torres (Madre) - 912 345 678">
+                        </div>
+                        <div class="space-y-xs md:col-span-2">
+                            <label class="text-label-sm font-semibold text-on-surface-variant">Alergias
+                                Conocidas</label>
+                            <input type="text"
+                                class="w-full rounded-xl border-outline-variant bg-surface/50 p-md text-body-md"
+                                value="Penicilina, Polvo, Mariscos">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-preferences" class="tab-content space-y-md hidden">
+                    <div class="divide-y divide-outline-variant/30">
+                        <div class="flex items-center justify-between py-md">
+                            <div>
+                                <h5 class="text-body-lg font-semibold text-on-surface">Alertas por Mensaje SMS</h5>
+                                <p class="text-label-sm text-on-surface-variant">Recordatorios críticos de medicinas
+                                    directo al móvil</p>
+                            </div>
+                            <input type="checkbox" checked
+                                class="rounded-full text-secondary focus:ring-secondary w-10 h-6">
+                        </div>
+                        <div class="flex items-center justify-between py-md">
+                            <div>
+                                <h5 class="text-body-lg font-semibold text-on-surface">Notificaciones Push de Citas</h5>
+                                <p class="text-label-sm text-on-surface-variant">Avisos en tiempo real con cambios
+                                    horaria y confirmación</p>
+                            </div>
+                            <input type="checkbox" checked
+                                class="rounded-full text-secondary focus:ring-secondary w-10 h-6">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-security" class="tab-content space-y-md hidden">
+                    <div class="space-y-md">
+                        <button
+                            class="w-full bg-surface-variant/40 hover:bg-surface-variant/70 transition-colors p-md rounded-xl text-left flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">lock_reset</span>
+                                <span class="text-body-md font-medium text-on-surface">Cambiar Contraseña de
+                                    Acceso</span>
+                            </div>
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                        <button
+                            class="w-full bg-surface-variant/40 hover:bg-surface-variant/70 transition-colors p-md rounded-xl text-left flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">fingerprint</span>
+                                <span class="text-body-md font-medium text-on-surface">Autenticación Biométrica
+                                    (FaceID/Huella)</span>
+                            </div>
+                            <input type="checkbox" checked
+                                class="rounded-full text-secondary focus:ring-secondary w-10 h-6">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-lg py-md border-t border-outline-variant/40 flex justify-end gap-md bg-surface">
+                <button
+                    class="px-lg py-3 border border-outline rounded-xl text-label-md font-semibold hover:bg-surface-variant/20 transition-colors"
+                    id="cancel-edit-btn">Cancelar</button>
+                <button
+                    class="px-lg py-3 bg-secondary text-on-secondary rounded-xl text-label-md font-semibold hover:bg-secondary/90 transition-colors"
+                    id="save-profile-btn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"
+        class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-xl shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50 flex items-center gap-md">
+        <span id="toast-icon" class="material-symbols-outlined text-success">check_circle</span>
+        <span id="toast-message" class="text-label-md">Operación exitosa</span>
+    </div>
+
+    <nav
+        class="fixed bottom-0 w-full h-[80px] z-40 pb-safe bg-surface/90 dark:bg-surface-container/90 backdrop-blur-md border-t border-outline-variant/30 shadow-lg">
+        <div class="w-full h-full max-w-7xl mx-auto relative flex items-center">
+
+            <div id="skeleton-tabs" class="absolute inset-0 flex justify-around items-center px-base animate-pulse">
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+                <div class="w-12 h-12 rounded-full bg-outline-variant/30"></div>
+            </div>
+
+            <div id="content-tabs"
+                class="w-full flex justify-around items-center px-base opacity-0 pointer-events-none transition-opacity duration-300">
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 cursor-pointer"
+                    onclick="Maps('home.html')">
+                    <span class="material-symbols-outlined">home</span>
+                    <span class="text-label-sm mt-1">Inicio</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 cursor-pointer"
+                    onclick="Maps('medica.html')">
+                    <span class="material-symbols-outlined">medication</span>
+                    <span class="text-label-sm mt-1">Medicinas</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 cursor-pointer"
+                    onclick="Maps('citas.html')">
+                    <span class="material-symbols-outlined">calendar_today</span>
+                    <span class="text-label-sm mt-1">Citas</span>
+                </a>
+                <a class="flex flex-col items-center justify-center text-on-surface-variant rounded-full px-4 py-1 cursor-pointer"
+                    onclick="Maps('alertas.html')">
+                    <span class="material-symbols-outlined">warning</span>
+                    <span class="text-label-sm mt-1">Alertas</span>
+                </a>
+                <a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 cursor-pointer"
+                    onclick="Maps('perfil.html')">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+                    <span class="text-label-sm mt-1">Perfil</span>
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <script>
+        function Maps(url) { window.location.href = url; }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // SIMULADOR CENTRAL DE SKELETON SCREEN (1.5s)
+            setTimeout(() => {
+                // 1. Ocultar todos los Skeletons
+                document.getElementById('skeleton-navbar').classList.add('hidden');
+                document.getElementById('skeleton-user-card').classList.add('hidden');
+                document.getElementById('skeleton-menu').classList.add('hidden');
+                document.getElementById('skeleton-logout').classList.add('hidden');
+                document.getElementById('skeleton-tabs').classList.add('hidden');
+
+                // 2. Limpiar Texto Estático de Título de Configuración
+                const title = document.getElementById('title-settings');
+                if (title) title.className = "font-subtitle-lg text-subtitle-lg text-on-surface px-xs";
+
+                // 3. Revelar componentes e interfaces reales
+                revealElement('content-navbar');
+                revealElement('content-user-card');
+                revealElement('content-menu');
+                revealElement('content-logout');
+                revealElement('content-tabs');
+            }, 1500);
+        });
+
+        function revealElement(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove('opacity-0', 'pointer-events-none');
+                el.classList.add('opacity-100', 'animate-fade-in-up');
+            }
+        }
+
+        // --- MANEJO DE TOASTS ---
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+            msg.textContent = message;
+            if (type === 'success') { icon.textContent = 'check_circle'; icon.className = 'material-symbols-outlined text-success'; }
+            else if (type === 'info') { icon.textContent = 'info'; icon.className = 'material-symbols-outlined text-secondary'; }
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }, 3000);
+        }
+
+        // --- APERTURA Y CIERRE DEL MODAL DE CONFIGURACIÓN ---
+        const modal = document.getElementById('edit-profile-modal');
+        document.getElementById('open-edit-profile-btn').onclick = () => { modal.classList.remove('hidden'); document.body.style.overflow = 'hidden'; };
+        document.getElementById('close-edit-modal-btn').onclick = () => { modal.classList.add('hidden'); document.body.style.overflow = ''; };
+        document.getElementById('cancel-edit-btn').onclick = () => { modal.classList.add('hidden'); document.body.style.overflow = ''; };
+
+        // --- SISTEMA DE TABS DENTRO DEL MODAL ---
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => {
+            tab.onclick = () => {
+                tabs.forEach(t => { t.classList.remove('text-secondary', 'border-secondary', 'font-semibold'); t.classList.add('text-on-surface-variant', 'border-transparent'); });
+                tab.classList.add('text-secondary', 'border-secondary', 'font-semibold');
+                tab.classList.remove('text-on-surface-variant', 'border-transparent');
+                contents.forEach(c => c.classList.add('hidden'));
+                document.getElementById(tab.getAttribute('data-target')).classList.remove('hidden');
+            };
+        });
+
+        // --- GUARDAR CAMBIOS ---
+        document.getElementById('save-profile-btn').onclick = () => {
+            const newName = document.getElementById('input-name').value.trim();
+            const newEmail = document.getElementById('input-email').value.trim();
+            const newPhone = document.getElementById('input-phone').value.trim();
+            if (!newName || !newEmail || !newPhone) { showToast('Por favor, completa todos los campos obligatorios.', 'info'); return; }
+            document.getElementById('profile-display-name').textContent = newName;
+            document.getElementById('profile-display-email').textContent = newEmail;
+            document.getElementById('profile-display-phone').textContent = newPhone;
+            modal.classList.add('hidden'); document.body.style.overflow = '';
+            showToast('Configuración actualizada de inmediato.');
+        };
+
+        // --- ASIGNACIÓN DE CLICKS A LOS MENÚS ---
+        document.querySelector('.relative.group button').onclick = () => showToast('Abriendo selector de archivos...');
+        const configButtons = document.querySelectorAll('section.space-y-md button');
+        configButtons[0].onclick = () => document.getElementById('open-edit-profile-btn').click();
+        configButtons[1].onclick = () => { document.getElementById('open-edit-profile-btn').click(); document.querySelector('[data-target=\"tab-medical\"]').click(); };
+        configButtons[2].onclick = () => { document.getElementById('open-edit-profile-btn').click(); document.querySelector('[data-target=\"tab-preferences\"]').click(); };
+        configButtons[3].onclick = () => { document.getElementById('open-edit-profile-btn').click(); document.querySelector('[data-target=\"tab-security\"]').click(); };
+
+        // --- LÓGICA MODIFICADA PARA CERRAR SESIÓN ---
+        document.getElementById('logout-btn').onclick = function () {
+            this.disabled = true;
+            this.innerHTML = '<span class=\"material-symbols-outlined animate-spin\">sync</span> Cerrando sesión...';
+            this.classList.add('opacity-80', 'cursor-not-allowed');
+            showToast('Sesión cerrada con éxito. Redirigiendo al Login...', 'info');
+            setTimeout(() => { window.location.href = 'index.html'; }, 2000);
+        };
+    </script>
+</body>
+
+</html>

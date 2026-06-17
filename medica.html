@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MINSA Salud - Mis Medicamentos</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface": "#faf9fe",
+                        "secondary-container": "#5e97fe",
+                        "surface-dim": "#dad9de",
+                        "on-tertiary-fixed": "#410004",
+                        "tertiary-fixed": "#ffdad7",
+                        "success": "#2D8A39",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "background": "#faf9fe",
+                        "success-container": "#002809",
+                        "on-primary-fixed-variant": "#2e457a",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "on-tertiary-fixed-variant": "#930013",
+                        "surface-bright": "#faf9fe",
+                        "surface-container-low": "#f4f3f8",
+                        "on-success-container": "#009e3d",
+                        "primary-container": "#00327d",
+                        "tertiary-container": "#4c0005",
+                        "surface-variant": "#e3e2e7",
+                        "tertiary": "#210001",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#475d93",
+                        "secondary-fixed": "#d8e2ff",
+                        "outline": "#757780",
+                        "on-secondary-fixed": "#001a41",
+                        "secondary": "#095bbf",
+                        "primary-fixed": "#dae2ff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-surface": "#1a1c1f",
+                        "surface-container": "#eeedf2",
+                        "on-primary-container": "#7287c1",
+                        "surface-card": "#FFFFFF",
+                        "on-surface-variant": "#44464f",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "on-secondary-fixed-variant": "#004494",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-secondary-container": "#002f6a",
+                        "on-background": "#1a1c1f",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#000924",
+                        "inverse-primary": "#b1c5ff",
+                        "outline-variant": "#c4c6d3",
+                        "on-primary-fixed": "#001946",
+                        "surface-container-high": "#e8e7ec",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary-container": "#fc4042",
+                        "surface-container-highest": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "margin-tablet": "32px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "subtitle-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "30px", "letterSpacing": "0", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["34px", { "lineHeight": "41px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "subtitle-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "body-lg": ["17px", { "lineHeight": "24px", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "0", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #faf9fe;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes toast-in {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-animate {
+            animation: toast-in 0.3s ease-out forwards;
+        }
+
+        .circular-progress {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.6s ease;
+            stroke-linecap: round;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen pb-[100px] pt-[80px]">
+
+    <!-- ================= ESQUELETO DE CARGA (SKELETON SCREEN) ================= -->
+    <div id="skeleton-screen"
+        class="fixed inset-0 z-[100] bg-background overflow-y-auto pb-[100px] pt-[80px] hide-scrollbar transition-opacity duration-300">
+        <div
+            class="fixed top-0 w-full h-[64px] bg-surface border-b border-outline-variant/30 flex items-center justify-between px-margin-mobile max-w-7xl mx-auto left-0 right-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-surface-container-highest animate-pulse"></div>
+                <div class="w-32 h-6 bg-surface-container-highest rounded-full animate-pulse"></div>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest animate-pulse"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet py-lg space-y-lg">
+            <div class="space-y-md">
+                <div class="w-56 h-9 bg-surface-container-highest rounded-xl animate-pulse"></div>
+                <div class="w-full h-12 bg-surface-container-highest rounded-xl animate-pulse"></div>
+            </div>
+
+            <div class="flex gap-2 overflow-hidden pb-2">
+                <div class="w-24 h-10 bg-surface-container-highest rounded-full shrink-0 animate-pulse"></div>
+                <div class="w-24 h-10 bg-surface-container-highest rounded-full shrink-0 animate-pulse"></div>
+                <div class="w-28 h-10 bg-surface-container-highest rounded-full shrink-0 animate-pulse"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+                <div
+                    class="bg-surface-card p-md rounded-xl h-[240px] border border-outline-variant/30 flex flex-col justify-between animate-pulse">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-full bg-surface-container-low"></div>
+                            <div class="w-20 h-6 bg-surface-container-low rounded-full"></div>
+                        </div>
+                        <div class="w-3/4 h-6 bg-surface-container-low rounded-lg mb-3"></div>
+                        <div class="w-1/2 h-4 bg-surface-container-low rounded-md"></div>
+                    </div>
+                    <div class="w-full h-12 bg-surface-container-low rounded-lg"></div>
+                </div>
+                <div
+                    class="bg-surface-card p-md rounded-xl h-[240px] border border-outline-variant/30 flex flex-col justify-between animate-pulse">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-full bg-surface-container-low"></div>
+                            <div class="w-16 h-6 bg-surface-container-low rounded-full"></div>
+                        </div>
+                        <div class="w-2/3 h-6 bg-surface-container-low rounded-lg mb-3"></div>
+                        <div class="w-1/2 h-4 bg-surface-container-low rounded-md"></div>
+                    </div>
+                    <div class="w-full h-12 bg-surface-container-low rounded-lg"></div>
+                </div>
+                <div
+                    class="bg-surface-card p-md rounded-xl h-[240px] border border-outline-variant/30 flex flex-col justify-between animate-pulse">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-full bg-surface-container-low"></div>
+                            <div class="w-24 h-6 bg-surface-container-low rounded-full"></div>
+                        </div>
+                        <div class="w-1/2 h-6 bg-surface-container-low rounded-lg mb-3"></div>
+                        <div class="w-1/2 h-4 bg-surface-container-low rounded-md"></div>
+                    </div>
+                    <div class="w-full h-12 bg-surface-container-low rounded-lg"></div>
+                </div>
+            </div>
+
+            <div
+                class="bg-surface-container-highest p-md rounded-xl h-40 flex items-center justify-between animate-pulse">
+                <div class="flex-1 space-y-3">
+                    <div class="w-48 h-6 bg-surface-dim rounded-lg"></div>
+                    <div class="w-5/6 h-4 bg-surface-dim rounded-md"></div>
+                    <div class="w-full h-3 bg-surface-dim rounded-full"></div>
+                </div>
+                <div class="w-24 h-24 rounded-full bg-surface-dim ml-4 shrink-0"></div>
+            </div>
+        </div>
+
+        <div
+            class="fixed bottom-0 w-full h-[80px] bg-surface border-t border-outline-variant/30 flex justify-around items-center left-0 right-0">
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+            <div class="w-8 h-8 rounded-lg bg-surface-container-highest animate-pulse"></div>
+        </div>
+    </div>
+
+    <!-- ================= CONTENIDO DE LA APLICACIÓN REAL ================= -->
+    <div id="app-content" class="hidden opacity-0 transition-opacity duration-500">
+        <div class="fixed bottom-[90px] left-1/2 -translate-x-1/2 z-[100] px-6 py-3 bg-inverse-surface text-inverse-on-surface rounded-full shadow-lg flex items-center gap-2 hidden toast-animate"
+            id="success-toast">
+            <span class="material-symbols-outlined text-success">check_circle</span>
+            <span class="font-label-md" id="toast-message">Dosis registrada exitosamente</span>
+        </div>
+
+        <header
+            class="fixed top-0 w-full h-[64px] z-[60] bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm flex items-center justify-between px-margin-mobile md:px-margin-tablet max-w-7xl mx-auto left-0 right-0">
+            <a class="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer"
+                onclick="navigate('home.html')">
+                <div
+                    class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant/20">
+                    <img alt="MINSA Logo" class="w-8 h-8"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJg7RNWcsRrvD03KOszX-Xhx-75Kr2Smzq8rfjb_lINngDk1QpuR1acVa7MPv5E_h8NZXWWfYzZUAafPtmtx9csGGqNRjd5eT6SgRunVgNn2frYx3Q8jmSdZmPrMRXMV90X-RcNjw8UE0y853XF3FhEQ2f2sEdxcRDZQ6EoUcNFnEuroYLv7Hjc1_z92CnbmxhX05yAlb3hUd4IP2QQ295tnbeBQmkeEMcXZ5x77O2xO3cbhomrAtr_-qTRTVjl6n8FVjVGUE-NvtW" />
+                </div>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary">MINSA Salud</h1>
+            </a>
+            <div class="relative">
+                <button
+                    class="material-symbols-outlined text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-100 relative"
+                    id="notification-btn">
+                    notifications
+                    <span
+                        class="absolute top-1 right-1 w-4 h-4 bg-error text-white text-[10px] font-bold rounded-full flex items-center justify-center hidden"
+                        id="notif-badge">4</span>
+                </button>
+                <div class="absolute top-12 right-0 w-[280px] md:w-[320px] bg-surface-card border border-outline-variant rounded-xl shadow-xl overflow-hidden hidden scale-95 opacity-0 transition-all duration-200 origin-top-right z-[70]"
+                    id="notif-panel">
+                    <div
+                        class="p-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+                        <h3 class="font-label-md text-primary font-bold">Notificaciones</h3>
+                        <button class="text-secondary font-label-sm hover:underline" id="clear-notifs">Limpiar</button>
+                    </div>
+                    <div class="max-h-[400px] overflow-y-auto" id="notif-list">
+                        <div
+                            class="p-4 border-b border-outline-variant/30 hover:bg-surface-container-lowest transition-colors flex gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-secondary text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;">schedule</span>
+                            </div>
+                            <div>
+                                <p class="font-label-md text-on-surface">Próximas dosis</p>
+                                <p class="text-on-surface-variant font-label-sm">Amoxicilina a las 14:30 PM</p>
+                            </div>
+                        </div>
+                        <div
+                            class="p-4 border-b border-outline-variant/30 hover:bg-surface-container-lowest transition-colors flex gap-3">
+                            <div
+                                class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-error text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;">event</span>
+                            </div>
+                            <div>
+                                <p class="font-label-md text-on-surface">Medicamentos por vencer</p>
+                                <p class="text-on-surface-variant font-label-sm">Losartán vence en 2 días</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3 text-center bg-surface-container-lowest">
+                        <button class="text-on-surface-variant font-label-sm hover:text-primary transition-colors">Ver
+                            todas
+                            las actividades</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-tablet py-lg">
+            <section class="mb-lg">
+                <h2 class="font-headline-xl text-headline-xl text-primary mb-md">Mis Medicamentos</h2>
+                <div class="relative group">
+                    <span
+                        class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+                    <input
+                        class="w-full h-12 pl-12 pr-4 bg-surface-card border border-outline-variant rounded-xl focus:ring-2 focus:ring-secondary focus:border-secondary transition-all outline-none text-body-md clinical-shadow group-hover:shadow-md"
+                        id="search-input" placeholder="Buscar medicamento..." type="text" />
+                </div>
+            </section>
+
+            <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-lg pb-2" id="filter-bar">
+                <button
+                    class="filter-btn px-6 py-2 rounded-full bg-secondary text-on-secondary font-label-md transition-transform active:scale-95"
+                    data-filter="todos">Todos</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full bg-surface-card text-on-surface-variant border border-outline-variant font-label-md hover:bg-surface-container-low transition-all active:scale-95"
+                    data-filter="activo">Activos</button>
+                <button
+                    class="filter-btn px-6 py-2 rounded-full bg-surface-card text-on-surface-variant border border-outline-variant font-label-md hover:bg-surface-container-low transition-all active:scale-95"
+                    data-filter="vencer">Por vencer</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md" id="medication-grid">
+                <article
+                    class="bg-surface-card p-md rounded-xl clinical-shadow border border-outline-variant/30 hover:shadow-md transition-all flex flex-col justify-between medication-card"
+                    data-id="1" data-name="Amoxicilina" data-status="activo">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-secondary"
+                                    style="font-variation-settings: 'FILL' 1;">medication</span>
+                            </div>
+                            <span
+                                class="status-badge px-3 py-1 rounded-full bg-success-container/10 text-on-success-container font-label-sm">En
+                                curso</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-primary">Amoxicilina</h3>
+                        <p class="text-on-surface-variant font-body-md mb-2">500mg • Cada 8 horas</p>
+                        <div class="flex items-center gap-2 text-outline font-label-md mb-6">
+                            <span class="material-symbols-outlined text-[18px]">schedule</span>
+                            <span class="next-dose-label">Próxima dosis: 14:30 PM</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full py-3 bg-secondary text-on-secondary font-label-md rounded-lg active:scale-95 transition-all flex items-center justify-center gap-2 shadow-sm action-btn disabled:opacity-50 disabled:bg-surface-container-highest disabled:text-on-surface-variant disabled:cursor-not-allowed">
+                        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                        <span class="btn-text">Registrar</span>
+                    </button>
+                </article>
+                <article
+                    class="bg-surface-card p-md rounded-xl clinical-shadow border border-outline-variant/30 hover:shadow-md transition-all flex flex-col justify-between medication-card"
+                    data-id="2" data-name="Paracetamol" data-status="sos">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-full bg-tertiary-fixed/30 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-on-tertiary-container"
+                                    style="font-variation-settings: 'FILL' 1;">medical_services</span>
+                            </div>
+                            <span
+                                class="status-badge px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm">S.O.S</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-primary">Paracetamol</h3>
+                        <p class="text-on-surface-variant font-body-md mb-2">1g • Según necesidad</p>
+                        <div class="flex items-center gap-2 text-outline font-label-md mb-6">
+                            <span class="material-symbols-outlined text-[18px]">info</span>
+                            <span class="next-dose-label">Usar solo en caso de fiebre</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full py-3 bg-secondary text-on-secondary font-label-md rounded-lg active:scale-95 transition-all flex items-center justify-center gap-2 shadow-sm action-btn">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                        <span class="btn-text">Tomar dosis</span>
+                    </button>
+                </article>
+                <article
+                    class="bg-surface-card p-md rounded-xl clinical-shadow border border-outline-variant/30 hover:shadow-md transition-all flex flex-col justify-between medication-card"
+                    data-id="3" data-name="Losartán" data-status="vencer">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div
+                                class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary"
+                                    style="font-variation-settings: 'FILL' 1;">pill</span>
+                            </div>
+                            <span
+                                class="status-badge px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm">Por
+                                vencer (2d)</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md text-primary">Losartán</h3>
+                        <p class="text-on-surface-variant font-body-md mb-2">50mg • Diario (Mañana)</p>
+                        <div class="flex items-center gap-2 text-outline font-label-md mb-6">
+                            <span class="material-symbols-outlined text-[18px]">event</span>
+                            <span class="next-dose-label">Vence el 15/10/2023</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full py-3 bg-secondary text-on-secondary font-label-md rounded-lg active:scale-95 transition-all flex items-center justify-center gap-2 shadow-sm action-btn">
+                        <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                        <span class="btn-text">Registrar</span>
+                    </button>
+                </article>
+            </div>
+
+            <article
+                class="mt-xl bg-primary-container p-md rounded-xl clinical-shadow w-full flex flex-col md:flex-row items-center gap-lg">
+                <div class="flex-1 w-full order-2 md:order-1">
+                    <h4 class="font-headline-md text-headline-md text-white mb-2">Estado de Adherencia</h4>
+                    <p class="text-on-primary-container font-body-md mb-4" id="adherence-text">Tu adherencia está en
+                        38%.
+                        Recuerda registrar tus dosis a tiempo.</p>
+                    <div class="w-full bg-white/20 h-3 rounded-full overflow-hidden">
+                        <div class="bg-secondary-container h-full transition-all duration-500" id="adherence-bar"
+                            style="width: 38%;"></div>
+                    </div>
+                </div>
+                <div class="w-32 h-32 relative shrink-0 order-1 md:order-2 flex items-center justify-center">
+                    <svg class="circular-progress w-full h-full" viewbox="0 0 100 100">
+                        <circle class="stroke-white/10" cx="50" cy="50" fill="transparent" r="42" stroke-width="8">
+                        </circle>
+                        <circle class="progress-ring-circle stroke-secondary-container" cx="50" cy="50"
+                            fill="transparent" id="adherence-circle" r="42" stroke-dasharray="263.89"
+                            stroke-dashoffset="163.61" stroke-width="8"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-white font-headline-md" id="adherence-percentage">38%</span>
+                    </div>
+                </div>
+            </article>
+
+            <div class="hidden flex flex-col items-center justify-center py-12 text-center" id="no-results">
+                <span class="material-symbols-outlined text-6xl text-outline mb-4">search_off</span>
+                <p class="font-headline-md text-primary">No se encontraron medicamentos</p>
+                <p class="text-on-surface-variant font-body-md">Prueba con otros términos o filtros</p>
+            </div>
+        </main>
+
+        <nav
+            class="fixed bottom-0 w-full h-[80px] z-50 pb-safe bg-surface/90 backdrop-blur-md border-t border-outline-variant/30 shadow-lg flex justify-around items-center w-full px-base left-0 right-0">
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200 cursor-pointer"
+                onclick="navigate('home.html')">
+                <span class="material-symbols-outlined">home</span>
+                <span class="font-label-sm text-label-sm">Inicio</span>
+            </a>
+            <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-200 cursor-pointer"
+                onclick="navigate('medica.html')">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medication</span>
+                <span class="font-label-sm text-label-sm">Medicinas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200 cursor-pointer"
+                onclick="navigate('citas.html')">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <span class="font-label-sm text-label-sm">Citas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200 cursor-pointer"
+                onclick="navigate('alertas.html')">
+                <span class="material-symbols-outlined">warning</span>
+                <span class="font-label-sm text-label-sm">Alertas</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 transition-colors active:scale-90 duration-200 cursor-pointer"
+                onclick="navigate('login.html')">
+                <span class="material-symbols-outlined">person</span>
+                <span class="font-label-sm text-label-sm">Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- ================= CONTROLADORES DE CICLO DE VIDA Y LOGICA ORIGINAL ================= -->
+    <script>
+        // Transición de ciclo de vida del Skeleton Screen
+        window.addEventListener('DOMContentLoaded', () => {
+            const skeleton = document.getElementById('skeleton-screen');
+            const content = document.getElementById('app-content');
+
+            setTimeout(() => {
+                if (skeleton && content) {
+                    skeleton.classList.add('opacity-0');
+                    content.classList.remove('hidden');
+                    setTimeout(() => {
+                        content.classList.add('opacity-100');
+                        skeleton.remove();
+                    }, 300);
+                }
+            }, 1800); // Duración fija de la simulación de carga asíncrona
+        });
+
+        // --- NAVEGACIÓN VINCULADA ---
+        function navigate(url) {
+            window.location.href = url;
+        }
+
+        // State management
+        const state = {
+            medications: {
+                '1': { id: '1', name: 'Amoxicilina', dosesToday: 3, dosesTaken: 2 },
+                '2': { id: '2', name: 'Paracetamol', sos: true, taken: false },
+                '3': { id: '3', name: 'Losartán', dosesToday: 1, dosesTaken: 0 },
+                '4': { id: '4', name: 'Ibuprofeno', dosesToday: 3, dosesTaken: 1 },
+                '5': { id: '5', name: 'Omeprazol', dosesToday: 1, dosesTaken: 0 }
+            }
+        };
+
+        function updateAdherence() {
+            let totalDoses = 0;
+            let takenDoses = 0;
+
+            Object.values(state.medications).forEach(med => {
+                if (!med.sos) {
+                    totalDoses += med.dosesToday;
+                    takenDoses += med.dosesTaken;
+                }
+            });
+
+            const percentage = totalDoses > 0 ? Math.round((takenDoses / totalDoses) * 100) : 100;
+
+            const bar = document.getElementById('adherence-bar');
+            if (bar) bar.style.width = `${percentage}%`;
+
+            const circle = document.getElementById('adherence-circle');
+            const percentageText = document.getElementById('adherence-percentage');
+            const radius = 42;
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (percentage / 100) * circumference;
+            if (circle) circle.style.strokeDashoffset = offset;
+            if (percentageText) percentageText.innerText = `${percentage}%`;
+
+            const text = document.getElementById('adherence-text');
+            if (text) {
+                if (percentage >= 90) {
+                    text.innerText = `Has cumplido con el ${percentage}% de tus tomas hoy. ¡Excelente trabajo!`;
+                } else if (percentage >= 70) {
+                    text.innerText = `Llevas un ${percentage}% de adherencia. ¡Sigue así, falta poco!`;
+                } else {
+                    text.innerText = `Tu adherencia está en ${percentage}%. Recuerda registrar tus dosis a tiempo.`;
+                }
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('success-toast');
+            const msg = document.getElementById('toast-message');
+            msg.innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const card = this.closest('.medication-card');
+                const medId = card.getAttribute('data-id');
+                const med = state.medications[medId];
+
+                if (med.sos) {
+                    med.taken = true;
+                } else {
+                    med.dosesTaken++;
+                }
+
+                const originalHTML = this.innerHTML;
+                this.disabled = true;
+                this.classList.replace('bg-secondary', 'bg-success');
+                this.innerHTML = '<span class="material-symbols-outlined">check</span> Registrado';
+
+                const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                showToast(`Dosis de ${med.name} registrada a las ${timestamp}`);
+
+                const badge = card.querySelector('.status-badge');
+                const nextLabel = card.querySelector('.next-dose-label');
+
+                if (med.sos) {
+                    badge.classList.replace('bg-surface-container-high', 'bg-success-container/10');
+                    badge.classList.replace('text-on-surface-variant', 'text-on-success-container');
+                    badge.innerText = 'Tomado hoy';
+                    nextLabel.innerText = `Última dosis: ${timestamp}`;
+                } else {
+                    if (med.dosesTaken >= med.dosesToday) {
+                        badge.classList.replace('bg-success-container/10', 'bg-primary-container/10');
+                        badge.classList.replace('text-on-success-container', 'text-primary');
+                        badge.innerText = 'Completado hoy';
+                        nextLabel.innerText = 'Próxima dosis: Mañana';
+                    } else {
+                        nextLabel.innerText = `Próxima dosis: en 4 horas`;
+                    }
+                }
+
+                updateAdherence();
+
+                setTimeout(() => {
+                    if (!med.sos && med.dosesTaken < med.dosesToday) {
+                        this.disabled = false;
+                        this.classList.replace('bg-success', 'bg-secondary');
+                        this.innerHTML = originalHTML;
+                    }
+                }, 5000);
+            });
+        });
+
+        const searchInput = document.getElementById('search-input');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const medicationCards = document.querySelectorAll('.medication-card');
+        const noResults = document.getElementById('no-results');
+        const medGrid = document.getElementById('medication-grid');
+
+        function filterMedications() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeFilter = document.querySelector('.filter-btn.bg-secondary').getAttribute('data-filter');
+            let visibleCount = 0;
+
+            medicationCards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                const status = card.getAttribute('data-status');
+                const matchesSearch = name.includes(searchTerm);
+                const matchesFilter = activeFilter === 'todos' || status === activeFilter || (activeFilter === 'activo' && status === 'sos');
+
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+                medGrid.classList.add('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                medGrid.classList.remove('hidden');
+            }
+        }
+
+        if (searchInput) searchInput.addEventListener('input', filterMedications);
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-secondary', 'text-on-secondary');
+                    b.classList.add('bg-surface-card', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                });
+                btn.classList.add('bg-secondary', 'text-on-secondary');
+                btn.classList.remove('bg-surface-card', 'text-on-surface-variant', 'border', 'border-outline-variant');
+                filterMedications();
+            });
+        });
+
+        const notifBtn = document.getElementById('notification-btn');
+        const notifPanel = document.getElementById('notif-panel');
+        const notifBadge = document.getElementById('notif-badge');
+        const clearBtn = document.getElementById('clear-notifs');
+        const notifList = document.getElementById('notif-list');
+
+        if (notifBtn) {
+            notifBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = notifPanel.classList.contains('hidden');
+                if (isHidden) {
+                    notifPanel.classList.remove('hidden');
+                    setTimeout(() => notifPanel.classList.remove('scale-95', 'opacity-0'), 10);
+                    if (notifBadge) notifBadge.classList.add('hidden');
+                } else {
+                    notifPanel.classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => notifPanel.classList.add('hidden'), 200);
+                }
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (notifPanel && !notifPanel.contains(e.target) && !notifBtn.contains(e.target)) {
+                notifPanel.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => notifPanel.classList.add('hidden'), 200);
+            }
+        });
+
+        if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+                if (notifList) {
+                    notifList.innerHTML = `
+                    <div class="p-8 text-center text-outline">
+                        <span class="material-symbols-outlined text-4xl block mb-2">notifications_off</span>
+                        <p class="font-label-md">No tienes notificaciones</p>
+                    </div>
+                `;
+                }
+            });
+        }
+
+        updateAdherence();
+    </script>
+</body>
+
+</html>

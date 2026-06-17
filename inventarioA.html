@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .clinical-shadow {
+            box-shadow: 0 20px 40px -10px rgba(15, 118, 110, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        [v-cloak] {
+            display: none;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-slide-up {
+            animation: slideInUp 0.3s ease-out forwards;
+        }
+
+        .active-nav-bg {
+            background: #a3faef;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#005c55",
+                        "primary-container": "#0f766e",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#a3faef",
+                        "secondary": "#006b5f",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-surface-variant": "#3e4947",
+                        "outline": "#6e7977",
+                        "outline-variant": "#bdc9c6",
+                        "error": "#ba1a1a",
+                        "warning-amber": "#f59e0b",
+                        "success-emerald": "#10b981",
+                        "info-sky": "#0ea5e9",
+                        "surface-card": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary": "#7f4025"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "xxl": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "base": "4px",
+                        "container-max": "1440px",
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body": ["Hanken Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface min-h-screen flex flex-col overflow-x-hidden" style="padding-bottom: 0px;"
+    x-data="inventoryApp()">
+    <header class="bg-surface border-b border-outline-variant/50 sticky top-0 z-40">
+        <div
+            class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-2">
+            <div class="flex items-center gap-4">
+                <div
+                    class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest border border-outline-variant">
+                    <img alt="Perfil Clínico" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcG8-qUKFYwZoDE3yydJRJZSlyu1nxf5J0iwoMY6qnZ6Ko7FVzTot1Xm_leK9p5UjdUV6LQL5XNin-IwiRnDpk6ox91R_H2JeR2KkDtkKWCepjfYIE7xMpb3g1f3Ldug60k9ViiEpl48h_aontpqgIYb5qWpIOR9KE1VOB-DPe9LE8xMBNVHsadnTJ5520ZaxlnH6Wu3bvJ0BhPGkgrEy_MNhHBCvjwvu2OAZp5rMlbBfMfJA5FtY0lO6UmGeom4XK5p9cGM6xW1Js">
+                </div>
+                <h1 class="md:text-2xl font-bold text-primary-container text-lg">MINSA - Sistema Inteligente</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button @click="refreshData()"
+                    class="hidden md:flex items-center gap-2 px-4 py-2 bg-surface-container hover:bg-surface-container-high text-primary font-semibold rounded-xl transition-all active:scale-95">
+                    <span :class="refreshing ? 'animate-spin' : ''"
+                        class="material-symbols-outlined text-[20px] leading-none">refresh</span> Actualizar
+                </button>
+                <button
+                    class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-high rounded-full transition-colors leading-none"
+                    data-icon="settings">settings</button>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg pb-32">
+        <section class="mb-stack-lg space-y-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="flex-grow max-w-2xl">
+                    <label
+                        class="text-xs font-bold text-on-surface-variant mb-2 block uppercase tracking-widest">Categoría
+                        Farmacéutica</label>
+                    <div class="relative group">
+                        <span
+                            class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-on-surface-variant">search</span>
+                        <input
+                            class="w-full bg-white border border-outline-variant rounded-xl pl-12 pr-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all clinical-shadow placeholder:text-outline/60 py-3"
+                            placeholder="Buscar por nombre, lote o fabricante..." type="text" x-model="searchQuery">
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2 min-w-max">
+                    <label
+                        class="text-xs font-bold text-on-surface-variant uppercase tracking-widest tracking-wider">Filtros
+                        Operativos</label>
+                    <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2">
+                        <template x-for="cat in categories">
+                            <button
+                                :class="activeCategory === cat ? 'bg-primary text-white' : 'bg-white border border-outline-variant text-on-surface-variant'"
+                                @click="activeCategory = cat"
+                                class="px-4 py-2 rounded-full font-bold text-xs whitespace-nowrap transition-all"
+                                x-text="cat"></button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-stack-lg gap-4">
+            <div class="glass-card rounded-xxl clinical-shadow border-l-4 border-primary p-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Total SKU
+                            Gestionados</p>
+                        <h2 class="text-4xl font-bold text-on-surface mt-2 leading-tight" x-text="kpis.total"></h2>
+                    </div>
+                    <div class="p-3 bg-primary/10 rounded-2xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-3xl">inventory_2</span>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center gap-2 text-xs font-medium text-primary">
+                    <span class="material-symbols-outlined text-sm">trending_up</span> Actualizado en tiempo real
+                </div>
+            </div>
+            <div class="glass-card rounded-xxl clinical-shadow border-l-4 border-error p-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Niveles Críticos
+                        </p>
+                        <h2 class="text-4xl font-bold text-error mt-2 leading-tight" x-text="kpis.critical"></h2>
+                    </div>
+                    <div class="p-3 bg-error/10 rounded-2xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-error text-3xl">warning</span>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center gap-2 text-xs font-medium text-error">
+                    <span class="material-symbols-outlined text-sm">error</span> Requiere reposición inmediata
+                </div>
+            </div>
+            <div class="glass-card rounded-xxl clinical-shadow border-l-4 border-warning-amber p-4">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Lotes por Expirar
+                        </p>
+                        <h2 class="text-4xl font-bold text-warning-amber mt-2 leading-tight" x-text="kpis.expiring">
+                        </h2>
+                    </div>
+                    <div class="p-3 bg-warning-amber/10 rounded-2xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-warning-amber text-3xl">event_busy</span>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-center gap-2 text-xs font-medium text-warning-amber">
+                    <span class="material-symbols-outlined text-sm">notification_important</span> Revisar protocolos de
+                    rotación
+                </div>
+            </div>
+        </section>
+        <section class="glass-card rounded-xxl clinical-shadow overflow-hidden">
+            <div
+                class="py-5 border-b border-outline-variant/30 flex flex-col sm:flex-row justify-between items-center gap-4 px-4 py-4">
+                <div class="flex items-center gap-3">
+                    <h3 class="text-xl font-bold text-on-surface">Registro de Inventario</h3>
+                    <span class="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold"
+                        x-text="`VIVE (${filteredInventory.length})`"></span>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-2 text-on-surface-variant font-bold text-sm bg-white border border-outline-variant px-4 py-2.5 rounded-xl transition-all hover:bg-surface-container">
+                        <span class="material-symbols-outlined text-[18px]">filter_list</span> Filtrar
+                    </button>
+                    <button
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-2 text-on-surface-variant font-bold text-sm bg-white border border-outline-variant px-4 py-2.5 rounded-xl transition-all hover:bg-surface-container">
+                        <span class="material-symbols-outlined text-[18px]">file_download</span> Exportar
+                    </button>
+                </div>
+            </div>
+            <div class="overflow-x-auto min-h-[400px]">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low text-left">
+                            <th
+                                class="px-6 py-5 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest text-on-surface">
+                                Medicamento</th>
+                            <th
+                                class="px-6 py-5 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest text-on-surface">
+                                Categoría</th>
+                            <th
+                                class="px-6 py-5 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest hidden md:table-cell text-on-surface">
+                                Lote</th>
+                            <th
+                                class="px-6 py-5 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest text-on-surface">
+                                Nivel Stock</th>
+                            <th
+                                class="px-6 py-5 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest hidden lg:table-cell text-on-surface">
+                                Vencimiento</th>
+                            <th
+                                class="px-6 py-5 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest text-on-surface">
+                                Estado</th>
+                            <th
+                                class="px-6 py-5 text-[11px] font-bold text-on-surface-variant uppercase tracking-widest text-right text-on-surface">
+                                Operación</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/20">
+                        <template :key="item.id" x-for="item in filteredInventory">
+                            <tr class="hover:bg-white/50 transition-colors group">
+                                <td class="px-6 py-5">
+                                    <div class="flex items-center gap-4">
+                                        <div :class="item.colorClass"
+                                            class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm">
+                                            <span :class="item.iconColor" class="material-symbols-outlined text-2xl"
+                                                x-text="item.icon"></span>
+                                        </div>
+                                        <div>
+                                            <p class="font-bold text-on-surface text-base" x-text="item.name"></p>
+                                            <p class="text-xs text-outline font-semibold" x-text="item.type"></p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <span
+                                        class="px-3 py-1 bg-surface-container rounded-lg text-xs font-bold text-primary-container"
+                                        x-text="item.category"></span>
+                                </td>
+                                <td class="px-6 py-5 text-sm text-on-surface-variant font-mono hidden md:table-cell"
+                                    x-text="item.lot"></td>
+                                <td class="px-6 py-5">
+                                    <div class="flex flex-col gap-2 w-32">
+                                        <div class="flex justify-between text-[10px] font-bold text-on-surface-variant">
+                                            <span x-text="item.stock"></span>
+                                            <span x-text="item.unit"></span>
+                                        </div>
+                                        <div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                                            <div :class="getBarColor(item.stock)"
+                                                :style="`width: ${Math.min(100, (item.stock/1500)*100)}%`"
+                                                class="h-full transition-all duration-1000"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td
+                                    class="px-6 py-5 text-sm font-semibold text-on-surface-variant hidden lg:table-cell">
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-sm opacity-50">calendar_today</span>
+                                        <span x-text="item.expiry"></span>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <span :class="getStatusClass(item.stock)"
+                                        class="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 w-fit">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                        <span x-text="getStatusLabel(item.stock)"></span>
+                                    </span>
+                                </td>
+                                <td class="px-6 py-5 text-right">
+                                    <div class="flex justify-end gap-1">
+                                        <button @click="openEditModal(item)"
+                                            class="p-2 text-outline hover:text-primary hover:bg-primary/10 rounded-xl transition-all material-symbols-outlined">edit</button>
+                                        <button @click="deleteItem(item.id)"
+                                            class="p-2 text-outline hover:text-error hover:bg-error/10 rounded-xl transition-all material-symbols-outlined">delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                        <tr x-show="filteredInventory.length === 0" style="display: none;">
+                            <td class="px-6 py-32 text-center" colspan="7">
+                                <div class="flex flex-col items-center gap-4 opacity-40">
+                                    <span class="material-symbols-outlined text-6xl">inventory_2</span>
+                                    <p class="text-lg font-semibold">No se encontraron resultados para su búsqueda</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div
+                class="px-6 py-4 bg-surface-container-low/50 border-t border-outline-variant/30 flex items-center justify-between">
+                <span class="text-xs font-bold text-on-surface-variant"
+                    x-text="`MOSTRANDO ${filteredInventory.length} DE ${inventory.length} MEDICAMENTOS`"></span>
+                <div class="flex gap-3">
+                    <button
+                        class="p-2 rounded-xl border border-outline-variant bg-white hover:bg-surface-container transition-all active:scale-90 material-symbols-outlined"
+                        data-icon="chevron_left">chevron_left</button>
+                    <button
+                        class="p-2 rounded-xl border border-outline-variant bg-white hover:bg-surface-container transition-all active:scale-90 material-symbols-outlined"
+                        data-icon="chevron_right">chevron_right</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <nav
+        class="fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant/30 flex justify-around items-center py-2 px-margin-mobile z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+        <a href="index.html"
+            class="flex flex-col items-center gap-1 transition-all text-on-surface-variant justify-center">
+            <div class="px-5 py-1 rounded-full transition-colors flex items-center justify-center">
+                <i class="ti text-xl ti-layout-grid"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Dashboard</span>
+        </a>
+        <a href="citasA.html"
+            class="flex flex-col items-center gap-1 transition-all text-on-surface-variant justify-center">
+            <div class="px-5 py-1 rounded-full transition-colors flex items-center justify-center">
+                <i class="ti text-xl ti-calendar"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Citas</span>
+        </a>
+        <a href="inventarioA.html" class="flex flex-col items-center gap-1 transition-all text-primary justify-center">
+            <div class="px-5 py-1 rounded-full transition-colors bg-primary/10 flex items-center justify-center">
+                <i class="ti text-xl ti-package"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Inventario</span>
+        </a>
+        <a href="alertasA.html"
+            class="flex flex-col items-center gap-1 transition-all text-on-surface-variant justify-center">
+            <div class="px-5 py-1 rounded-full transition-colors flex items-center justify-center">
+                <i class="ti text-xl ti-bell"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Alertas</span>
+        </a>
+        <a href="reportesA.html"
+            class="flex flex-col items-center gap-1 transition-all text-on-surface-variant justify-center">
+            <div class="px-5 py-1 rounded-full transition-colors flex items-center justify-center">
+                <i class="ti text-xl ti-chart-bar"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Reportes</span>
+        </a>
+        <a href="perfilA.html"
+            class="flex flex-col items-center gap-1 transition-all text-on-surface-variant justify-center">
+            <div class="px-5 py-1 rounded-full transition-colors flex items-center justify-center">
+                <i class="ti text-xl ti-user"></i>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Perfil</span>
+        </a>
+    </nav>
+
+    <button @click="openAddModal()"
+        class="fixed right-6 md:bottom-12 md:right-12 w-16 h-16 rounded-2xl bg-primary text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all z-40 group ring-4 ring-white bottom-24">
+        <span class="material-symbols-outlined text-[36px] flex items-center justify-center" data-icon="add">add</span>
+        <div
+            class="absolute right-full mr-4 bg-primary-container text-white px-4 py-2 rounded-xl text-xs font-bold shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap translate-x-2 group-hover:translate-x-0">
+            Registrar Medicamento
+        </div>
+    </button>
+    <div class="fixed inset-0 z-50 flex items-center justify-center px-4" x-show="showAddModal"
+        x-transition:enter="transition ease-out duration-300" x-transition:enter-end="opacity-100 scale-100"
+        x-transition:enter-start="opacity-0 scale-95" style="display: none;">
+        <div @click="showAddModal = false" class="absolute inset-0 bg-on-surface/40 backdrop-blur-md"></div>
+        <div class="relative bg-white w-full max-w-lg rounded-[32px] shadow-2xl overflow-hidden animate-slide-up">
+            <div
+                class="px-8 py-6 flex justify-between items-center border-b border-outline-variant/30 bg-surface-container-low">
+                <div>
+                    <h2 class="text-xl font-bold text-on-surface"
+                        x-text="isEditing ? 'Editar Medicamento' : 'Nuevo Ingreso de Stock'">Nuevo Ingreso de Stock</h2>
+                    <p class="text-xs text-on-surface-variant font-medium"
+                        x-text="isEditing ? 'Modifique los datos necesarios del registro' : 'Complete los datos para el registro oficial'">
+                        Complete los datos para el registro oficial</p>
+                </div>
+                <button @click="showAddModal = false"
+                    class="p-2 hover:bg-outline-variant/20 rounded-full transition-colors">
+                    <span class="material-symbols-outlined text-on-surface-variant">close</span>
+                </button>
+            </div>
+            <div class="p-8 space-y-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Nombre del
+                        Medicamento</label>
+                    <input
+                        class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 focus:ring-2 focus:ring-primary transition-all text-sm font-semibold"
+                        placeholder="Ej: Paracetamol Complex" type="text" x-model="currentItem.name">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label
+                            class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Categoría</label>
+                        <select
+                            class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 focus:ring-2 focus:ring-primary transition-all text-sm font-semibold"
+                            x-model="currentItem.category">
+                            <option>Analgésicos</option>
+                            <option>Antibióticos</option>
+                            <option>Antidiabéticos</option>
+                            <option>Gastrointestinales</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Stock
+                            Actual</label>
+                        <input
+                            class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 focus:ring-2 focus:ring-primary transition-all text-sm font-semibold"
+                            placeholder="0" type="number" x-model="currentItem.stock">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Código de
+                            Lote</label>
+                        <input
+                            class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 focus:ring-2 focus:ring-primary transition-all text-sm font-semibold"
+                            placeholder="LOT-0000" type="text" x-model="currentItem.lot">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Fecha de
+                            Vencimiento</label>
+                        <input
+                            class="w-full bg-surface-container-low border-none rounded-xl py-4 px-5 focus:ring-2 focus:ring-primary transition-all text-sm font-semibold"
+                            placeholder="15 Dic, 2025" type="text" x-model="currentItem.expiry">
+                    </div>
+                </div>
+            </div>
+            <div class="p-8 bg-surface-container-low flex gap-4">
+                <button @click="showAddModal = false"
+                    class="flex-1 py-4 border-2 border-outline-variant text-on-surface-variant rounded-2xl font-bold hover:bg-white transition-colors active:scale-95">Descartar</button>
+                <button @click="saveMedicine()"
+                    class="flex-1 py-4 bg-primary text-white rounded-2xl font-bold shadow-lg shadow-primary/30 hover:bg-primary-container transition-all active:scale-95"
+                    x-text="isEditing ? 'Guardar Cambios' : 'Registrar Lote'">Registrar Lote</button>
+            </div>
+        </div>
+    </div>
+    <div @click="toast.show = false"
+        class="fixed bottom-32 md:bottom-12 left-1/2 -translate-x-1/2 z-[60] bg-primary-container text-white px-8 py-4 rounded-2xl flex items-center gap-4 shadow-2xl animate-slide-up ring-4 ring-white/20"
+        x-show="toast.show" style="display: none;">
+        <span class="material-symbols-outlined text-success-emerald text-3xl" x-text="toast.icon">verified</span>
+        <div>
+            <p class="font-bold text-sm" x-text="toast.message"></p>
+            <p class="text-[10px] opacity-70 uppercase font-bold tracking-tighter">Sistema de Inventario MINSA</p>
+        </div>
+    </div>
+    <script defer="" src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        function inventoryApp() {
+            return {
+                searchQuery: '',
+                activeCategory: 'Todos',
+                showAddModal: false,
+                isEditing: false,
+                refreshing: false,
+                currentItem: { id: null, name: '', category: 'Analgésicos', stock: '', lot: '', expiry: '', type: 'Tabletas', unit: 'unidades' },
+                toast: { show: false, message: '', icon: 'verified' },
+                categories: ['Todos', 'Analgésicos', 'Antibióticos', 'Antidiabéticos', 'Gastrointestinales'],
+                inventory: [
+                    { id: 1, name: 'Paracetamol 500mg', category: 'Analgésicos', type: 'Tabletas', lot: 'LOT-PR-2024-05', stock: 1240, unit: 'unidades', expiry: '15 Dic, 2025', icon: 'medication', colorClass: 'bg-primary/10', iconColor: 'text-primary' },
+                    { id: 2, name: 'Amoxicilina 875mg', category: 'Antibióticos', type: 'Cápsulas', lot: 'LOT-AM-2024-11', stock: 8, unit: 'cajas', expiry: '20 Oct, 2024', icon: 'medication', colorClass: 'bg-error/10', iconColor: 'text-error' },
+                    { id: 3, name: 'Metformina 850mg', category: 'Antidiabéticos', type: 'Tabletas', lot: 'LOT-MT-2024-02', stock: 450, unit: 'unidades', expiry: '12 Ene, 2025', icon: 'medication', colorClass: 'bg-warning-amber/10', iconColor: 'text-warning-amber' },
+                    { id: 4, name: 'Ibuprofeno 400mg', category: 'Analgésicos', type: 'Jarabe', lot: 'LOT-IB-2024-08', stock: 15, unit: 'frascos', expiry: '05 Nov, 2024', icon: 'medication', colorClass: 'bg-primary/10', iconColor: 'text-primary' },
+                    { id: 5, name: 'Insulina Glargina', category: 'Antidiabéticos', type: 'Viales', lot: 'LOT-IN-2024-01', stock: 0, unit: 'unidades', expiry: 'CADUCADO', icon: 'vaccines', colorClass: 'bg-error/10', iconColor: 'text-error' },
+                    { id: 6, name: 'Omeprazol 20mg', category: 'Gastrointestinales', type: 'Cápsulas', lot: 'LOT-OM-2024-09', stock: 1100, unit: 'unidades', expiry: '28 Mar, 2026', icon: 'medication', colorClass: 'bg-primary/10', iconColor: 'text-primary' },
+                ],
+                get filteredInventory() {
+                    return this.inventory.filter(item => {
+                        const matchesSearch = item.name.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+                            item.lot.toLowerCase().includes(this.searchQuery.toLowerCase());
+                        const matchesCategory = this.activeCategory === 'Todos' || item.category === this.activeCategory;
+                        return matchesSearch && matchesCategory;
+                    });
+                },
+                get kpis() {
+                    const total = this.inventory.length;
+                    const critical = this.inventory.filter(i => i.stock < 20 && i.stock > 0).length;
+                    const expiring = this.inventory.filter(i => i.expiry.includes('2024') || i.expiry === 'CADUCADO').length;
+                    return { total, critical, expiring };
+                },
+                getStatusLabel(stock) {
+                    if (stock === 0) return 'Agotado';
+                    if (stock < 20) return 'Crítico';
+                    return 'Suficiente';
+                },
+                getStatusClass(stock) {
+                    if (stock === 0) return 'bg-error/20 text-error';
+                    if (stock < 20) return 'bg-warning-amber/20 text-warning-amber';
+                    return 'bg-success-emerald/10 text-success-emerald';
+                },
+                getBarColor(stock) {
+                    if (stock === 0) return 'bg-error';
+                    if (stock < 20) return 'bg-warning-amber';
+                    return 'bg-success-emerald';
+                },
+                openAddModal() {
+                    this.isEditing = false;
+                    this.currentItem = { id: null, name: '', category: 'Analgésicos', stock: '', lot: `LOT-${Math.floor(Math.random() * 9000)}`, expiry: '12 Dic, 2025', type: 'Nuevo Registro', unit: 'unidades' };
+                    this.showAddModal = true;
+                },
+                openEditModal(item) {
+                    this.isEditing = true;
+                    this.currentItem = JSON.parse(JSON.stringify(item));
+                    this.showAddModal = true;
+                },
+                saveMedicine() {
+                    if (!this.currentItem.name) return;
+
+                    if (this.isEditing) {
+                        const index = this.inventory.findIndex(i => i.id === this.currentItem.id);
+                        if (index !== -1) {
+                            this.inventory[index] = { ...this.currentItem, stock: parseInt(this.currentItem.stock) };
+                            this.showToast('Registro actualizado correctamente');
+                        }
+                    } else {
+                        const newId = this.inventory.length > 0 ? Math.max(...this.inventory.map(i => i.id)) + 1 : 1;
+                        this.inventory.unshift({
+                            ...this.currentItem,
+                            id: newId,
+                            stock: parseInt(this.currentItem.stock) || 0,
+                            icon: 'medication',
+                            colorClass: 'bg-primary/10',
+                            iconColor: 'text-primary'
+                        });
+                        this.showToast('Nuevo medicamento registrado');
+                    }
+                    this.showAddModal = false;
+                },
+                deleteItem(id) {
+                    if (confirm('¿Está seguro de que desea eliminar este registro de inventario?')) {
+                        this.inventory = this.inventory.filter(i => i.id !== id);
+                        this.showToast('Medicamento eliminado del sistema', 'delete');
+                    }
+                },
+                refreshData() {
+                    this.refreshing = true;
+                    setTimeout(() => {
+                        this.refreshing = false;
+                        this.showToast('Inventario sincronizado con central', 'sync_saved_locally');
+                    }, 1000);
+                },
+                showToast(msg, icon = 'verified') {
+                    this.toast.message = msg;
+                    this.toast.icon = icon;
+                    this.toast.show = true;
+                    setTimeout(() => { this.toast.show = false; }, 3500);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
